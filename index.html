@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Physics Review · Interactive edition</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1190px;padding:0 5%;background:#fcf9f0;color:#211f1b;font:12pt/1.55 "Times New Roman",Times,serif;--red:#87263e;--blue:#244666;color-scheme:light}
+header,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0 13px;border-bottom:3px double;font-size:29px;letter-spacing:-1px}
+header svg{width:46px;vertical-align:middle;margin-right:10px}
+small,.tag,footer{font:600 11px/1.6 Arial,sans-serif;letter-spacing:1.45px;text-transform:uppercase;color:var(--red)}
+nav{justify-content:flex-start;border-bottom:1px solid #cfc7b9;gap:0 26px}
+button{font:inherit;background:none;border:0;padding:13px 0 10px;cursor:pointer;color:inherit;border-bottom:3px solid transparent}
+button[aria-pressed=true],button:hover{color:var(--red);border-color:currentColor}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;padding:44px 0 32px}
+article,aside{min-width:0}h1,h2,p{margin:0 0 16px}h1{font-size:clamp(34px,4vw,49px);font-weight:400;letter-spacing:-1.4px;line-height:1.06;margin:14px 0 24px;text-wrap:balance}h2{font-size:24px;line-height:1.18;font-weight:normal;margin:10px 0 20px}
+aside{border-left:1px solid #cfc7b9;padding-left:9%}
+.eq{font-size:20px;text-align:center;margin:25px 0;overflow:auto;padding:5px 0}
+math{font-size:1.08em}blockquote{margin:24px 0 0;border-left:2px solid var(--blue);padding:0 0 0 17px}
+blockquote p{margin:8px 0}blockquote small{color:var(--blue)}
+cite{color:#665d50;font-size:14px}summary{cursor:pointer;color:var(--blue);padding:10px 0}
+details{margin-top:15px;border-top:1px solid #d5cebe}
+#plot{width:100%;display:block;margin-bottom:14px;overflow:visible}
+input{width:100%;accent-color:var(--red);margin:16px 0;cursor:pointer}
+output{font-size:24px;color:var(--red)}#value{font-size:32px;line-height:1.15;color:var(--red);font-variant-numeric:tabular-nums;margin:14px 0 8px}
+#reset{font-size:15px;color:var(--blue);padding:0}
+footer{border-top:1px solid;padding:18px 0 30px;color:#635c52;font-size:10px}
+table{border-collapse:collapse;width:100%;max-width:650px;margin:14px 0}td,th{text-align:left;border-bottom:1px solid #d5cebe;padding:7px 3px}
+#bench{padding-bottom:24px}#bench summary{font-size:20px}
+@media(max-width:760px){main{display:block;padding:26px 0}aside{border:0;border-top:1px solid #cfc7b9;margin-top:20px;padding:25px 0 0}nav{gap:0 14px;font-size:15px}header{font-size:23px}header small{font-size:9px}header svg{width:32px}}
+@media(prefers-reduced-motion:no-preference){header svg{animation:orbit 40s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}main{animation:appear .35s ease-out}@keyframes appear{from{opacity:0;transform:translateY(6px)}}}
+</style>
+<header><div><svg viewBox="-26 -26 52 52" aria-hidden="true" id="seal"></svg><b>Physics</b> <i>Review</i></div><small>Interactive edition</small></header>
+<nav aria-label="Select example"><button aria-pressed="true">01 Pendulum</button><button>02 Hamiltonian</button><button>03 Spin</button></nav>
+<main>
+<article>
+<div class="tag" id="field"></div><h1 id="title"></h1>
+<p id="setup"></p><div class="eq" id="formula"></div>
+<p><b>Claim.</b> <span id="claim"></span></p>
+<blockquote><small id="kind"></small><p id="quote"></p><cite id="model"></cite></blockquote>
+<details id="proof"><summary>Read the derivation</summary><div id="why"></div></details>
+</article>
+<aside>
+<div class="tag">Trace consequences · live calculation</div>
+<h2 id="question"></h2>
+<svg id="plot" viewBox="0 0 380 195" role="img"></svg>
+<div class="line"><label for="slider" id="variable"></label><output for="slider" id="inputValue"></output></div>
+<input type="range" id="slider">
+<div class="line"><span id="metric"></span><button id="reset">Reset ↺</button></div>
+<div id="value" aria-live="polite"></div><p id="verdict"></p>
+</aside></main>
+<details id="bench"><summary>Benchmark 01 · 18 paired cases</summary>
+<p>How often did each method give the right diagnosis with a sound physical reason?</p>
+<table><thead><tr><th>Method</th><th>Full</th><th>Partial</th><th>Wrong</th></tr></thead><tbody>
+<tr><td>Direct Gemini</td><td>14</td><td>2</td><td>2</td></tr>
+<tr><td>Physics Review</td><td>10</td><td>6</td><td>2</td></tr></tbody></table>
+<p>Direct review scored higher in five pairs, Physics Review in one. Twelve tied. Both missed a missing relative phase and an unspecified conductor charge. In one case Physics Review unnecessarily required a static field to apply Gauss’s law.</p>
+<p>Each pair used the same model. Across pairs we used Flash Lite (13), Helium (4) and Flash (1). Of 69 attempts, 31 failed and two readable responses remained unpaired. Three response protocols were used. The case author scored anonymized summaries and notes. Writing style could reveal the method. This small synthetic pilot covers Review Paper only. It cannot establish performance on full manuscripts.</p>
+</details>
+<footer><span>Recorded AI excerpts · edited for typesetting</span><span>Calculations run on your device · no API calls</span></footer>
+<noscript>Enable JavaScript to explore the three examples.</noscript>
+<script>
+const el=id=>document.getElementById(id), slider=el('slider'), tabs=[...document.querySelectorAll('nav button')];
+const examples=[
+{field:'01 / Classical mechanics',title:'How far can a pendulum swing?',setup:'For an ideal pendulum released at angle θ₀, let a = cos(θ₀/2). Lima and Arun approximate the period using the small-angle period T₀ as a reference.',
+formula:'<math><mstyle displaystyle="true"><mfrac><msub><mi>T</mi><mtext>log</mtext></msub><msub><mi>T</mi><mn>0</mn></msub></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mi>ln</mi><mi>a</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></mfrac></mstyle></math>',
+claim:'At 90°, the relative error stays below 0.25%.',kind:'AI review · numerical claim',quote:'“Evaluating T<sub>log</sub>/T₀ against T<sub>exact</sub>/T₀ = 1/M(1, cos(θ₀/2)) confirms that the relative error is +0.043% at 60° and +0.249% at 90°, satisfying the sub-0.25% accuracy claim.”',model:'Gemini 3.6 Flash · archived pendulum review',
+why:'<p>The exact normalized period is the reciprocal of the arithmetic–geometric mean of 1 and a. Starting with those numbers, replace them simultaneously by their arithmetic and geometric means. Their common limit is M.</p><p>The plotted error is 100 × (−M ln(a)/(1−a) − 1). At zero amplitude the limiting error is zero.</p><p>Based on Lima &amp; Arun (2006), arXiv:physics/0510206. The review used a reconstruction.</p>',
+question:'When does the error cross 0.25%?',variable:'Release angle θ₀',metric:'Relative period error',min:0,max:125,start:90,step:.1,top:1.3,ref:.25,unit:'%',format:x=>+x.toFixed(1)+'°',
+calc:x=>{if(!x)return 0;let a=Math.cos(x*Math.PI/360),u=1,v=a;for(let i=0;i<10;i++)[u,v]=[(u+v)/2,Math.sqrt(u*v)];return 100*(-u*Math.log(a)/(1-a)-1)},
+result:y=>y.toFixed(4)+'%',explain:y=>y<.25?'Below the dashed threshold at this angle. Try increasing the angle to 91°.':'Above the threshold here. The claim at 90° still stands.'},
+{field:'02 / Hamiltonian mechanics',title:'A different law of motion',setup:'Suppose a particle moves in a smooth, time-independent potential. Add a quartic term to its Lagrangian, with positive mass m and α > 0.',
+formula:'<i>L</i> = ½<i>mv</i>² + ¼<i>αmv</i>⁴ − <i>U</i>(<i>x</i>)',
+claim:'The conserved energy contains ¾αmv⁴, three times the quartic term in the Lagrangian.',
+kind:'AI review · consistent',quote:'“… Tracing line 5 under standard inferred Euler-Lagrange dynamics (v = ẋ, U ∈ C¹) yields exact agreement with line 6 and gives the downstream prediction m(1+3αv²)ẍ = −U′(x) …”',model:'Gemini Helium · archived review, case 03',
+why:'<p>Momentum is p = ∂L/∂v = mv + αmv³. The Hamiltonian evaluated along the motion is H = pv − L = ½mv² + ¾αmv⁴ + U. Time translation symmetry conserves H.</p><p>Differentiate p in time to get m(1 + 3αv²)ẍ = −U′. Compare accelerations at the same nonzero force.</p>',
+question:'How does speed change the response to a fixed force?',variable:'Scaled speed √α |v|',metric:'Acceleration relative to F/m',min:0,max:2,start:1,step:.01,top:1,ref:.5,unit:'',format:x=>x.toFixed(2),calc:x=>1/(1+3*x*x),result:y=>(100*y).toFixed(2)+'%',explain:y=>'The effective inertia is '+(1/y).toFixed(2)+' times m. The dashed line marks half the usual acceleration.'},
+{field:'03 / Quantum mechanics',title:'A missing factor of two',setup:'An isolated spin starts in the positive eigenstate of σₓ. It evolves under a constant Hamiltonian with ω > 0.',
+formula:'<i>H</i> = ℏ<i>ω</i>σ<sub>z</sub> &emsp; <i>t</i><sub>∗</sub> = π/(2<i>ω</i>)',
+claim:'At t∗ the probability of measuring positive spin along x is ½.',
+kind:'AI review · internal conflict',quote:'“… the energy splitting between the σ<sub>z</sub> eigenstates is 2ℏω, which causes the relative phase to accumulate at rate 2ω, driving the state to the orthogonal state |−x⟩ at t∗, yielding a probability of 0 rather than 1/2.”',model:'Gemini 3.8 Flash · archived review, case 09',
+why:'<p>The two z components acquire phases −ωt and +ωt. Their relative phase is 2ωt. Projecting onto the initial state gives the amplitude (exp(−iωt) + exp(iωt))/2 = cos(ωt).</p><p>At t∗ the relative phase is π. The two contributions cancel exactly.</p>',
+question:'At what time is the probability actually ½?',variable:'Time in units of t∗',metric:'Probability P(+x)',min:0,max:2,start:1,step:.01,top:1,ref:.5,unit:'',format:x=>x.toFixed(2)+' t∗',calc:x=>Math.cos(Math.PI*x/2)**2,result:y=>(100*y).toFixed(2)+'%',explain:(y,x)=>'P(+x) = cos²(ωt). '+(x===1?'At t∗ the spin is in |−x⟩. Try 0.50 t∗.':Math.abs(y-.5)<1e-10?'Here the probability matches the dashed line.':'The dashed line marks the claimed probability.')}
+];
+let current;
+function draw(){
+ const c=current,x=+slider.value,y=c.calc(x),X=t=>42+316*t/c.max,Y=t=>160-145*t/c.top;
+ el('inputValue').textContent=c.format(x);slider.setAttribute('aria-valuetext',c.format(x));
+ el('value').textContent=c.result(y);el('verdict').textContent=c.explain(y,x);
+ const path=Array.from({length:241},(_,i)=>{const t=i*c.max/240;return X(t)+','+Y(c.calc(t))}).join(' ');
+ const text=(u,v,s,anchor='end')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+anchor+'" font-size="13" fill="#534d42">'+s+'</text>';
+ el('plot').innerHTML='<path d="M42 15V160H358" fill="none" stroke="#938c7c"/>'+
+ [0,c.ref,c.top].map(t=>text(36,Y(t)+4,t+c.unit)).join('')+
+ [0,c.max/2,c.max].map(t=>text(X(t),182,c.format(t),'middle')).join('')+
+ '<path d="M42 '+Y(c.ref)+'H358" stroke="#8b2540" stroke-dasharray="4 4"/><polyline fill="none" stroke="#244666" stroke-width="2.4" points="'+path+'"/><path stroke="#87263e" opacity=".45" d="M'+X(x)+' 160V'+Y(y)+'"/><circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5" stroke="white" fill="#87263e"/>';
+ el('plot').setAttribute('aria-label',c.metric+' at '+c.format(x)+': '+c.result(y))
+}
+function select(i){
+ current=examples[i];tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ for(const key of ['field','title','setup','formula','claim','kind','quote','model','why','question','variable','metric'])el(key).innerHTML=current[key];
+ el('proof').open=false;
+ for(const k of ['min','max','step'])slider[k]=current[k];
+ slider.value=current.start;draw()
+}
+tabs.forEach((b,i)=>b.onclick=()=>select(i));slider.oninput=draw;
+el('reset').onclick=()=>{slider.value=current.start;draw()};
+el('seal').innerHTML=Array.from({length:17},(_,i)=>'<ellipse rx="23" ry="11" transform="rotate('+i*6+')" fill="none" stroke="#87263e" stroke-width=".65"/>').join('');
+select(0);
+</script></html>
