@@ -1,13 +1,22 @@
 # Physics Review
-An interactive reading companion for physics manuscripts.
 
-Open **index.html** in a modern browser. Select an example, compare the claim with a recorded referee note, then move the slider to test a consequence. Open the derivation to reproduce the calculation.
+[Open the interactive demo](https://vexthorne.github.io/physics-review-demo/)
 
-* **Pendulum** — check a published approximation near its accuracy threshold. Adapted from Lima and Arun, [physics/0510206](https://arxiv.org/abs/physics/0510206).
-* **Hamiltonian** — explore how a quartic velocity term changes acceleration.
-* **Spin** — find a factor-of-two error and predict the measurement outcome.
+Physics Review is an AI reviewer you can question. In VS Code, researchers select a passage from a LaTeX manuscript, trace a claim back to its assumptions and inspect a proposed test. The researcher decides what to revise.
 
-The examples are condensed for this edition. AI excerpts come from previous Gemini reviews and are typeset for readability. The plots evaluate explicit formulas in your browser. No live model, installation, manuscript upload or credentials are required. The interactive examples illustrate selected steps only.
+## Try six papers
 
-## Pilot results
-On 18 synthetic pairs, direct Gemini scored 14 full, 2 partial and 2 incorrect. Physics Review scored 10 full, 6 partial and 2 incorrect. The demo includes method details and limitations. This pilot does not establish superiority or evaluate the complete research workflow.
+1. **Trace a premise** — [Dwarf galaxies](https://arxiv.org/abs/astro-ph/0005194v2). Which assumption lets us predict how a satellite changes size?
+2. **Reproduce a finding** — [Young’s experiment](https://arxiv.org/abs/quant-ph/0201026v2). Compare a numerical integral with the printed formula.
+3. **Question the AI** — [Bouncing ball](https://arxiv.org/abs/physics/0210092v1). Can an estimate change if the inputs and formula stay fixed?
+4. **Change a rule** — [Ising chain](https://arxiv.org/abs/1907.11701v1). Remove a link and flip a spin.
+5. **Check a number** — [Atwood’s machine](https://arxiv.org/abs/1710.01263v1). Recalculate a string’s mass and compare two fall times.
+6. **Test a limit** — [Simple pendulum](https://arxiv.org/abs/physics/0510206v3). Vary the release angle and watch the approximation error.
+
+## What the demo shows
+
+Open `index.html` in a browser. The illustrations and calculations run locally with no installation, API key or manuscript upload. The notes summarize saved AI responses. We designed the interactive checks for this demo. The VS Code extension remains private.
+
+The searchable archive contains one selected observation from each of 32 Physics Review reports on 22 distinct papers. **Study results** describes the paired comparison with direct prompts, including incomplete runs and the limits of a single blind assessment. The pilot does not establish superior scientific accuracy.
+
+Created by **M. Fatih Öner** · Physics, İzmir Institute of Technology

@@ -1,109 +1,1094 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Physics Review · Interactive edition</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See how Physics Review helps students and researchers explore a changed assumption, check a claim and challenge an AI prediction in six interactive examples and a searchable archive.">
+<title>Physics Review — An AI reviewer you can question</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1190px;padding:0 5%;background:#fcf9f0;color:#211f1b;font:12pt/1.55 "Times New Roman",Times,serif;--red:#87263e;--blue:#244666;color-scheme:light}
-header,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{padding:24px 0 13px;border-bottom:3px double;font-size:29px;letter-spacing:-1px}
-header svg{width:46px;vertical-align:middle;margin-right:10px}
-small,.tag,footer{font:600 11px/1.6 Arial,sans-serif;letter-spacing:1.45px;text-transform:uppercase;color:var(--red)}
-nav{justify-content:flex-start;border-bottom:1px solid #cfc7b9;gap:0 26px}
-button{font:inherit;background:none;border:0;padding:13px 0 10px;cursor:pointer;color:inherit;border-bottom:3px solid transparent}
-button[aria-pressed=true],button:hover{color:var(--red);border-color:currentColor}
-main{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;padding:44px 0 32px}
-article,aside{min-width:0}h1,h2,p{margin:0 0 16px}h1{font-size:clamp(34px,4vw,49px);font-weight:400;letter-spacing:-1.4px;line-height:1.06;margin:14px 0 24px;text-wrap:balance}h2{font-size:24px;line-height:1.18;font-weight:normal;margin:10px 0 20px}
-aside{border-left:1px solid #cfc7b9;padding-left:9%}
-.eq{font-size:20px;text-align:center;margin:25px 0;overflow:auto;padding:5px 0}
-math{font-size:1.08em}blockquote{margin:24px 0 0;border-left:2px solid var(--blue);padding:0 0 0 17px}
-blockquote p{margin:8px 0}blockquote small{color:var(--blue)}
-cite{color:#665d50;font-size:14px}summary{cursor:pointer;color:var(--blue);padding:10px 0}
-details{margin-top:15px;border-top:1px solid #d5cebe}
-#plot{width:100%;display:block;margin-bottom:14px;overflow:visible}
-input{width:100%;accent-color:var(--red);margin:16px 0;cursor:pointer}
-output{font-size:24px;color:var(--red)}#value{font-size:32px;line-height:1.15;color:var(--red);font-variant-numeric:tabular-nums;margin:14px 0 8px}
-#reset{font-size:15px;color:var(--blue);padding:0}
-footer{border-top:1px solid;padding:18px 0 30px;color:#635c52;font-size:10px}
-table{border-collapse:collapse;width:100%;max-width:650px;margin:14px 0}td,th{text-align:left;border-bottom:1px solid #d5cebe;padding:7px 3px}
-#bench{padding-bottom:24px}#bench summary{font-size:20px}
-@media(max-width:760px){main{display:block;padding:26px 0}aside{border:0;border-top:1px solid #cfc7b9;margin-top:20px;padding:25px 0 0}nav{gap:0 14px;font-size:15px}header{font-size:23px}header small{font-size:9px}header svg{width:32px}}
-@media(prefers-reduced-motion:no-preference){header svg{animation:orbit 40s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}main{animation:appear .35s ease-out}@keyframes appear{from{opacity:0;transform:translateY(6px)}}}
+:root{color-scheme:light;--paper:#fbf8f0;--ink:#202622;--wine:#8b283b;--line:#d6d1c3;--mute:#66665c;--teal:#17665f;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--serif:"Times New Roman",Times,serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:12pt/1.5 var(--serif);-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,figure,blockquote{margin:0}
+[hidden]{display:none!important}
+button,a,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{color:inherit;text-underline-offset:4px}
+button{border:0;padding:0;cursor:pointer;background:none;font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #007972;outline-offset:4px}
+button:hover,a:hover{color:var(--wine)}
+button:disabled{opacity:.4;cursor:default}
+small,button,a,summary{font-family:var(--sans)}
+svg{display:block;max-width:100%}
+.icon{display:inline-block;width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.shell{max-width:1350px;width:90%;margin:auto;min-height:100svh;display:flex;flex-direction:column}
+header,footer,.links,.brand,.actions,.tool,.row,.legend,.topline{display:flex;align-items:center}
+header,footer,.row,.topline{justify-content:space-between}
+header{min-height:88px;border-bottom:1.5px solid var(--ink);gap:16px}
+.brand{font: bold clamp(24px,2.25vw,35px)/1 var(--serif);letter-spacing:-1.1px;white-space:nowrap;gap:12px}
+.brand i{font-weight:400}
+#seal{width:49px;height:49px;color:var(--wine);transition:transform 1s}
+.brand:hover #seal{transform:rotate(55deg)}
+.links{gap:26px;font:500 14px var(--sans);white-space:nowrap}.links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.links a{border:1px solid #958f80;border-radius:30px;padding:10px 17px}
+.links a:hover{border-color:var(--wine)}
+main{display:grid;grid-template-columns:46% 48%;justify-content:space-between;align-items:center;flex:1;padding:clamp(30px,4.3vh,60px) 0}
+article{padding:8px 0;align-self:center;min-width:0}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:clamp(4px,.8vw,13px);max-width:475px;margin-bottom:clamp(28px,5vh,62px)}
+.steps button{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;font-weight:500;min-height:36px}
+.steps span{font:italic 17px var(--serif);border:1px solid var(--line);border-radius:50%;width:29px;height:29px;display:grid;place-items:center;padding-right:2px}
+.steps b{flex:1;height:1px;background:var(--line)}
+.steps [aria-current],.steps button:hover{color:var(--wine)}
+.steps [aria-current]{font-weight:650}
+.steps [aria-current] span{background:var(--wine);color:#fff;border-color:var(--wine)}
+.steps button:hover span{border-color:var(--wine)}
+.eyebrow{font:600 11px/1.45 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--mute)}
+h1{font:400 clamp(48px,5.25vw,80px)/.995 var(--serif);letter-spacing:-.047em;margin:0 0 22px}
+h1 i{color:var(--wine);font-weight:400}
+h1:focus{outline:none}
+.lede{font-size:clamp(19px,1.51vw,23px);line-height:1.45;max-width:46ch;color:#3f453e;text-wrap:pretty}
+.excerpt{margin:29px 0 0;padding:4px 0 3px 21px;border-left:2px solid #bbac93}
+.excerpt .eyebrow{display:flex;gap:8px;flex-wrap:wrap}
+.excerpt blockquote{font-size:clamp(20px,1.62vw,25px);line-height:1.7;margin:6px 0 5px}
+sub,sup{font-size:.68em;line-height:0}
+mark{background:linear-gradient(transparent 12%,#f0e0ae 12% 95%,transparent 95%);color:inherit;padding:0 .08em}
+mark button{font:inherit;border-bottom:1px dashed #895f26;line-height:1.24}
+.source{font:italic 16px/1.4 var(--serif);text-decoration:none;color:var(--mute)}
+.source .icon{width:14px}
+.actions{margin-top:30px;gap:23px;flex-wrap:wrap}
+.primary{display:inline-flex;justify-content:center;align-items:center;gap:22px;background:var(--wine);color:#fffaf2;font-size:15px;font-weight:550;min-height:50px;padding:13px 21px;border-radius:5px;transition:background .2s}
+.primary:hover{background:#65172a;color:white}
+.primary .icon{transition:transform .2s}
+.primary:hover .icon{transform:translateX(3px)}
+.quiet{color:var(--mute);font-size:14px;text-decoration:underline}
+.note{margin-top:22px;border-left:2px solid var(--wine);padding:1px 0 1px 18px;font-size:18px}
+.note .eyebrow{color:var(--wine)}
+.note h3{font-size:20px;line-height:1.22;margin:8px 0}
+.calc{margin:8px 0;line-height:1.45;font-size:clamp(20px,1.6vw,25px)}
+.calc strong{color:var(--wine);white-space:nowrap}
+.note small{display:block;font-size:13px;color:var(--mute)}
+.stage{position:relative;min-width:0;border:1px solid #d5cfbf;background:#f5f1e6;border-radius:6px;overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#6a65472b .8px,transparent .95px);background-size:16px 16px;mask-image:linear-gradient(transparent,#000 12%,#000 80%,transparent 94%)}
+.topline{position:relative;padding:20px 24px 0;gap:5px}
+.topline .eyebrow{color:#575a51}
+#time{font:500 16px/1.2 ui-monospace,Menlo,monospace;letter-spacing:-.03em;color:var(--wine)}
+#drawing{width:100%;height:clamp(390px,57vh,585px);position:relative;overflow:visible}
+#drawing text{font-family:var(--serif);fill:#323933}
+#drawing .tag{font:500 14px var(--sans);fill:var(--mute)}
+#drawing .number{font-weight:bold;font-size:22px}
+#drawing .wine{fill:var(--wine)}
+#drawing .teal{fill:var(--teal)}
+#drawing .ruler{font:12px var(--sans);fill:#747466}
+.tool{position:relative;border-top:1px solid #d6cfbe;padding:14px 20px;gap:12px;justify-content:space-between;background:#f9f6ec;font:14px var(--sans)}
+.tool button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px}
+#play{color:white;background:var(--ink);border-radius:24px;padding:0 18px;min-width:111px;font-weight:550}
+#play:hover{background:var(--wine)}
+#play .icon{width:14px;fill:currentColor;stroke:none}
+#reset{min-width:32px}
+#speed{border:1px solid #c4bfaf;border-radius:22px;padding:0 12px;font-size:13px}
+#speed[aria-pressed=true]{border-color:var(--wine);color:var(--wine);background:#f3e6e4}
+#scrub{flex:1;width:60px;min-width:35px}
+input[type=range]{cursor:pointer;accent-color:var(--wine);margin:0;height:28px}
+figcaption{text-align:center;margin-top:10px;color:var(--mute);font:italic 16px var(--serif)}
+figcaption b{font:600 11px var(--sans);letter-spacing:.09em;padding-right:7px}
+footer{gap:12px;padding:20px 0;border-top:1px solid #b2ab9b;font:13px/1.5 var(--sans);color:var(--mute)}
+footer button{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--ink)}
+footer button:hover{text-decoration:underline}
+.readout{margin-top:24px;border-top:1px solid var(--line)}
+.row{gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font:15px/1.4 var(--sans)}
+.row span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-right:10px}
+.row:nth-child(2) span:before{background:var(--wine)}
+.row b{font:normal 21px/1.15 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.finding{margin-top:19px;font-size:19px;line-height:1.4}
+.finding strong{color:var(--wine);font-weight:normal;font-style:italic;font-size:1.25em}
+.slider{margin:23px 0 0}
+.slider label{font:500 14px var(--sans);display:flex;justify-content:space-between;align-items:center}
+.slider output{color:var(--wine);font:24px var(--serif)}
+.slider input{display:block;width:100%}
+.legend{justify-content:space-between;color:var(--mute);font:13px var(--sans)}
+#explore .readout{margin-top:16px}
+#explore .actions{margin-top:22px}
+dialog{background:var(--paper);color:var(--ink);width:min(650px,94%);padding:0;max-height:88svh;border:1px solid var(--line);border-radius:7px;box-shadow:0 20px 100px #19181035;overscroll-behavior:contain}
+dialog::backdrop{background:#1a211eb0}
+body:has(dialog[open]){overflow:hidden}
+.dialogHead{background:var(--paper);position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:14px 6%;border-bottom:1px solid var(--line)}
+#close{font:29px/1 var(--sans);width:36px;height:36px;border:1px solid var(--line);border-radius:50%}
+.details{padding:5% 6% 7%;font-size:18px}
+.details h2{font-size:clamp(32px,4vw,43px);line-height:1.05;font-weight:400;letter-spacing:-.025em}
+.details h3{font-size:22px;line-height:1.2;margin:1.3em 0 .35em}
+.details p{margin:.65em 0}
+.details a,.details button{color:var(--wine);font-size:15px;text-decoration:underline}
+.details blockquote,.equations{margin:16px 0;padding:12px 16px;border-left:2px solid var(--wine);background:#f0ecdf;overflow-wrap:anywhere}
+.equations{font-style:italic;line-height:1.8}
+table{border-collapse:collapse;width:100%;font:14px/1.35 var(--sans);margin:24px 0}
+th,td{padding:12px 6px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+td:not(:first-child){font:21px var(--serif)}
+@media (prefers-reduced-motion:no-preference){.scene:not([hidden]),.note:not([hidden]),dialog[open]{animation:rise .4s ease-out}@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}}
+@media(max-width:1040px){.shell{width:92%}main{grid-template-columns:48% 48%}.steps button{font-size:13px;gap:5px}.steps span{width:25px;height:25px}.actions{gap:16px}.tool{padding:12px;gap:8px}#drawing{height:auto;aspect-ratio:1/1.07}}
+@media(max-width:780px){.shell{width:min(90%,580px)}header{min-height:70px}.links{gap:15px;font-size:13px}.links a{padding:8px 11px}.brand{gap:6px}#seal{width:37px;height:37px}main{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding:18px 0 23px}.steps{max-width:none;margin-bottom:22px}article{width:100%;padding:0}h1{font-size:clamp(43px,9vw,59px);margin-bottom:14px}.lede{font-size:19px}.excerpt{margin-top:20px;padding-left:15px}.excerpt blockquote{font-size:20px}.actions{margin-top:22px}.topline{padding:16px 15px 0}#drawing{height:min(94vw,435px);aspect-ratio:auto}footer{flex-wrap:wrap;padding:16px 0}.tool{gap:9px}.note{font-size:17px}.primary{min-height:46px;padding:12px 16px;gap:13px}}
+@media(max-width:500px){.steps span{width:22px;height:22px;font-size:15px}.steps button{font-size:12px}.eyebrow{font-size:10px;letter-spacing:.1em}.brand{font-size:23px}#time{font-size:14px}#play{padding:0 11px;min-width:88px;font-size:13px}#speed{font-size:12px;padding:0 8px}figcaption{font-size:14px}.row{font-size:14px}.row b{font-size:19px}.links a{padding:8px 10px}.actions{gap:12px}.quiet{font-size:13px}}
+@media(max-width:365px){#seal{display:none}.steps span{display:none}.steps{gap:6px}.steps button{font-size:13px}.tool{gap:3px}.excerpt blockquote{font-size:18px}}
+.finish{padding:14px 0 0}
+.finish button{font-size:13px;text-decoration:underline;color:var(--ink)}
+.finish button:hover{color:var(--wine)}
+.finish .legend{gap:8px;align-items:baseline}
+#timeline{position:relative;height:44px;margin:9px 1px 0;--start:0%;--end:100%;--now:0%}
+.track{position:absolute;top:10px;height:8px;left:0;right:0;background:repeating-linear-gradient(to right,#a8a391 0px 1px,transparent 1px 10%);border-bottom:1px solid #a8a391;border-right:1px solid #a8a391}
+.interval{position:absolute;top:9px;height:9px;background:#d4af656e;left:var(--start);right:calc(100% - var(--end));border-left:2px solid var(--wine);border-right:2px solid var(--teal)}
+.interval:after,.interval:before{content:"";position:absolute;top:-6px;left:-5px;border-radius:50%;width:8px;height:8px;background:var(--wine)}
+.interval:after{background:var(--teal);right:-5px;left:auto}
+#cursor{position:absolute;top:0;height:23px;left:var(--now);width:2px;background:var(--ink)}
+#timeline .legend{position:absolute;left:0;right:0;bottom:0;font-size:12px}
+#timeline .legend strong{font-weight:600;color:var(--ink)}
+@media(max-width:780px){
+ main{gap:0}article,.scene:not([hidden]){display:contents}
+ .scene .actions{margin-bottom:7px}
+ figure{margin:18px 0 0}
+ main:has(#explore:not([hidden])) figure,main:has(#investigate:not([hidden])) figure{order:1}
+ .readout,.finish,.finding,#explore .actions,#investigate .actions{order:2}
+ .steps{margin-bottom:18px}
+ .slider{margin-top:12px}
+ .row{padding:8px 0}
+ #drawing{height:min(83vw,405px)}
+ .tool{padding:9px 12px}
+}
+/* Entry view. Detailed results and the original apparatus stay one level deeper. */
+.brand{cursor:pointer}
+.brand:focus-visible{outline:2px solid var(--teal)}
+#overview{display:block;padding:0;flex:none}
+.intro{padding:clamp(24px,4.2vh,52px) 0 clamp(25px,4vh,52px)}
+.intro h1{font-size:clamp(46px,4.6vw,72px);line-height:1.05;margin:0 0 14px;letter-spacing:-.042em;text-wrap:balance}
+.intro p{font:400 clamp(16px,1.32vw,19px)/1.48 var(--sans);color:#4f554e;max-width:80ch;text-wrap:pretty}
+#overview .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.choices button{padding:16px 6px;display:flex;align-items:baseline;justify-content:center;gap:14px;position:relative;font:normal clamp(19px,1.65vw,27px)/1.15 var(--serif);letter-spacing:-.015em}
+.choices button>span:first-child{font:500 12px var(--sans);color:var(--mute);letter-spacing:.04em}
+.choices button:after{content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;background:var(--wine);transform:scaleX(0);transition:transform .25s}
+.choices button[aria-pressed=true]:after{transform:scaleX(1)}
+.choices button[aria-pressed=true],.choices button[aria-pressed=true] span{color:var(--wine)}
+.choices button[aria-pressed=true]{background:#8b283b06}
+.sample{display:grid;grid-template-columns:46% 48%;align-items:center;justify-content:space-between;margin:clamp(24px,4vh,50px) 0;gap:16px}
+.sample .story{padding:0;max-width:52ch}
+.story h2{font-size:clamp(32px,3.1vw,50px);font-weight:400;line-height:1.08;letter-spacing:-.028em;text-wrap:balance;margin:10px 0 15px}
+.story p{font-size:clamp(18px,1.46vw,22px);color:#383e38;line-height:1.4;text-wrap:pretty}
+.story .eyebrow{color:var(--mute)}
+.story .response{border-left:2px solid var(--wine);padding-left:17px;margin-top:21px}
+.story .response .eyebrow{color:var(--wine);margin:0 0 5px}
+.story .response p{font-size:clamp(17px,1.34vw,21px)}
+.story .response p b{color:var(--wine)}
+.story .actions{gap:18px;margin:24px 0 0}
+.story .primary{min-height:45px;padding:12px 17px;font-size:14px;gap:16px}
+.story p+button{margin-top:10px}
+.plate{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:stretch;background-color:#f5f1e6;background-image:radial-gradient(#7f77592b .78px,transparent .85px);background-size:15px 15px;border-radius:5px;position:relative;border:1px solid #dcd6c6;min-height:340px;padding:12px 12px 0}
+.plate>svg{display:block;width:100%;height:clamp(255px,34vh,368px);margin:auto;overflow:visible}
+.plate .label{font:italic 19px var(--serif);fill:#565546}
+.plate figcaption{margin:0 -12px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f9f6ed;border-top:1px solid #ddd6c5;min-height:57px;padding:10px 18px;border-radius:0 0 5px 5px;text-align:left}
+.plate figcaption button{font:500 14px var(--sans);color:var(--wine);min-height:32px;display:inline-flex;align-items:center;gap:6px}
+.plate figcaption button:hover{text-decoration:underline;text-underline-offset:4px}
+.plate figcaption .icon{width:15px}
+.plate figcaption output{font:italic 18px var(--serif);color:var(--ink)}
+#overview .plate figcaption>span{font-size:16px}
+#introPulley .filament{stroke:#403629;stroke-width:3;fill:none}
+#introPulley text{font-size:18px}
+#introPulley .massValue{font-size:24px;font-weight:bold;fill:var(--wine)}
+#introPulley .dist{stroke:#8e8675;stroke-width:1;fill:none}
+#magnetDrawing .link{stroke:#908168;stroke-width:4;stroke-linecap:round}
+#magnetDrawing .broken{stroke-width:2;stroke-dasharray:4 8;opacity:.45}
+#magnetDrawing .highlight{stroke:var(--wine)}
+#magnetDrawing .active{fill:var(--wine)}
+#magnetDrawing .ringCount{font:italic 25px var(--serif);fill:var(--wine)}
+#magnetDrawing .hint{font:15px var(--sans);fill:#665e53}
+#ballDrawing .guide{fill:none;stroke:#857768;stroke-width:1.4;stroke-dasharray:5 4}
+#ballDrawing .signal{fill:none;stroke:var(--wine);stroke-width:2}
+#ballDrawing .ballText{font:italic 20px var(--serif);fill:var(--wine)}
+#ballDrawing .ballTime{font:14px var(--sans);fill:#645e50}
+#ballDrawing .trace{stroke:var(--wine);stroke-width:2.5;fill:none}
+#ballDrawing .compare{stroke:var(--teal);stroke-width:2;fill:none;stroke-dasharray:5 3}
+#footerLinks{display:flex;align-items:center;flex-wrap:wrap;gap:22px}
+#home{display:flex;gap:12px;align-items:center}
+#back{color:var(--wine);font-size:14px;border-left:1px solid var(--line);padding:4px 0 4px 14px}
+#homeButton{display:flex;align-items:center}
+.details .mini{font-size:15px;color:var(--mute)}
+.details .record{font:600 11px/1.5 var(--sans);letter-spacing:.09em;color:var(--wine);text-transform:uppercase;margin-top:20px}
+#overview+.spacer{flex:1}#overview[hidden]+.spacer{display:none}#overview h1 i{white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+.sample:not([hidden]),.response:not([hidden]){animation:rise .32s ease-out}
+}
+@media(max-height:820px) and (min-width:881px){header{min-height:70px}.intro{padding:24px 0}.intro h1{font-size:clamp(43px,4.35vw,60px);margin-bottom:10px}.sample{margin:23px 0}.choices button{padding:14px 5px}footer{padding:14px 0}.plate{min-height:314px}.story h2{font-size:clamp(31px,2.85vw,40px)}}
+@media(max-width:880px){
+ .sample{grid-template-columns:48% 49%;gap:10px}
+ .choices button{gap:8px}.story .actions{gap:12px}.plate figcaption{padding:9px 10px}
+ #footerLinks{gap:16px}
+}
+@media(max-width:780px){
+ .intro{padding:24px 0}.intro h1{font-size:clamp(37px,7.1vw,51px);margin-bottom:11px}
+ .intro p{font-size:16px;line-height:1.42}.choices button{font-size:18px;padding:12px 4px;align-items:center;line-height:1.08}
+ .sample{display:flex;flex-direction:column;align-items:stretch;margin:22px 0 26px;gap:18px}
+ .sample .story{max-width:none}.story h2{font-size:32px;margin:6px 0 11px}.story .actions{margin-top:18px;gap:17px}
+ .story .response{margin-top:16px;padding-left:12px}.plate{margin:0;min-height:0}.plate>svg{height:min(56vw,285px)}
+ .plate figcaption{min-height:46px}.plate figcaption output,#overview .plate figcaption>span{font-size:15px}
+ #home{gap:7px}#back{border:0;padding:0;font-size:12px}#footerLinks{gap:20px}
+}
+@media(max-width:540px){
+ .choices button{flex-direction:column;justify-content:flex-start;font-size:17px;gap:5px;padding:10px 3px;text-wrap:balance}.choices .verb{display:block}.story .primary{padding:11px 13px;gap:10px}.story .eyebrow{font-size:10px;letter-spacing:.07em}.intro p{font-size:15px}.story p{font-size:18px}.sample{margin-top:17px}
+ .choices button>span:first-child{font-size:10px}.story .primary{font-size:14px;min-height:43px}
+ .story .actions{gap:15px}.story .actions .quiet{font-size:13px}
+ .sample .plate figcaption button{font-size:13px}
+ header:has(#back:not([hidden])) .links,.author{display:none}
+ header{gap:6px}.links{gap:12px}.links a{gap:3px}.links a .icon{width:14px}
+ #homeButton{font-size:21px}#seal{width:30px;height:30px}
+ header:has(#back:not([hidden])) #home{width:100%;justify-content:space-between}
+ #overview .plate figcaption{flex-wrap:wrap;gap:2px 12px}
+}
+@media(max-width:370px){header .links a{padding:7px 0;border:none}#seal{display:none}.links{font-size:12px;gap:10px}}
+@media(max-width:355px){.choices button{font-size:16px}.story .actions{gap:12px}.intro h1{font-size:34px}.story h2{font-size:29px}}
+.commands{border-top:1px solid var(--line);display:flex;flex-direction:column}
+.details .commands button{text-align:left;padding:10px 12px;text-decoration:none;border-bottom:1px solid var(--line);color:var(--ink)}
+.details .commands button:hover{background:#f5f0e4}
+.details .commands button[aria-pressed=true]{background:var(--ink);color:white}
+#modeNote{font-style:italic;margin-top:14px;color:var(--wine)}
+@media(max-width:430px){.intro h1{font-size:clamp(33px,9.8vw,40px)}.story .actions{gap:12px}.story .primary{padding:11px 13px;font-size:13px}.choices button{padding:9px 2px}}
+#openArchive{color:var(--wine);font:600 14px var(--sans);min-height:42px;gap:10px}
+#info:has(#archive:not([hidden])){width:min(760px,94%)}
+.filterBar,.catalogSummary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.filterBar{margin-top:20px}
+.filterBar label{flex:1;min-width:0;color:var(--mute);font:500 13px var(--sans)}
+.filterBar input,.filterBar select{display:block;background:#fffdf8;color:var(--ink);border:1px solid #a39f8e;border-radius:5px;padding:0 10px;height:43px;width:100%;margin-top:6px;font:16px var(--sans)}
+.catalogSummary{min-height:46px;color:var(--mute);font:14px var(--sans)}
+#entries details{border-top:1px solid var(--line);scroll-margin-top:80px}
+#entries details:last-child{border-bottom:1px solid var(--line)}
+#entries summary{position:relative;list-style:none;padding:15px 32px 15px 0;cursor:pointer;font:21px/1.23 var(--serif)}
+#entries summary::-webkit-details-marker{display:none}
+#entries summary::after{content:'+';position:absolute;right:3px;top:50%;transform:translateY(-50%);font:24px var(--serif);color:var(--wine)}
+#entries details[open] summary::after{content:'−'}
+#entries summary:hover,#entries details[open] summary{color:var(--wine)}
+#entries summary:focus-visible{outline:2px solid var(--teal)}
+#entries small{display:block;color:var(--mute);font:500 12px/1.4 var(--sans);margin-bottom:4px}
+#entries .reading{padding:0 0 18px}
+#entries .reading p{margin:0 0 14px;font-size:18px;line-height:1.4}
+#entries .reading b{color:var(--teal)}
+#entries .reading a{display:inline-block;line-height:1.4}
+#entries .reading small{margin:6px 0 0}
+@media(max-width:600px){.filterBar{flex-direction:column;align-items:stretch}#entries summary{font-size:19px}#entries .reading p{font-size:17px}footer{gap:8px}#footerLinks{width:100%;justify-content:space-between}#openArchive{font-size:14px}}
+.probe figcaption input{min-width:0;flex:1;accent-color:var(--wine);cursor:pointer}
+.probe figcaption output{min-width:3.3em;text-align:right}
+@media(min-width:901px){#overview .choices{grid-template-columns:repeat(6,minmax(0,1fr))}.choices button{gap:8px;font-size:clamp(17px,1.45vw,23px);line-height:1.15}}
+@media(max-width:1100px){.choices .verb{display:block}}
+@media(max-width:900px){.choices button:nth-child(n+4){border-top:1px solid var(--line)}.choices button{padding:9px 3px}}
+@media(max-width:540px){.probe figcaption label{font-size:14px}.probe figcaption input{max-width:43%}.probe figcaption output{font-size:15px}.choices button{font-size:16px;gap:2px}.choices button>span:first-child{font-size:10px}}
 </style>
-<header><div><svg viewBox="-26 -26 52 52" aria-hidden="true" id="seal"></svg><b>Physics</b> <i>Review</i></div><small>Interactive edition</small></header>
-<nav aria-label="Select example"><button aria-pressed="true">01 Pendulum</button><button>02 Hamiltonian</button><button>03 Spin</button></nav>
-<main>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</defs><defs>
+<linearGradient id="steel"><stop stop-color="#212f32"/><stop offset=".13" stop-color="#667571"/><stop offset=".27" stop-color="#c1c5b6"/><stop offset=".4" stop-color="#87948b"/><stop offset=".65" stop-color="#4b5c59"/><stop offset=".83" stop-color="#273939"/><stop offset=".95" stop-color="#637470"/><stop offset="1" stop-color="#243030"/></linearGradient>
+<linearGradient id="wheel" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#81592c"/><stop offset=".23" stop-color="#f1d397"/><stop offset=".37" stop-color="#bf8b42"/><stop offset=".53" stop-color="#805124"/><stop offset=".72" stop-color="#eec781"/><stop offset="1" stop-color="#816036"/></linearGradient>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#817c6c" stroke-width="1"/></pattern>
+<radialGradient id="cap" cx=".32" cy=".24" r=".75"><stop stop-color="#fff0bf"/><stop offset=".54" stop-color="#cb9947"/><stop offset="1" stop-color="#6c4829"/></radialGradient>
+<g id="support"><path d="M-66-95H66 M0-95V0" fill="none" stroke="#111" stroke-width="3"/></g>
+<g id="rim"><circle r="70" fill="#f5f1e6" stroke="#111" stroke-width="3"/><path d="M0-69V0" stroke="#111" stroke-width="2"/></g>
+<g id="hub"><circle r="7" fill="#111"/></g>
+<g id="weight"><path d="M0 0V18" stroke="#111" stroke-width="3"/><rect x="-29" y="17" width="58" height="58" rx="2" fill="#111"/></g>
+</defs></svg>
+<div class="shell">
+<header>
+<div id="home"><button class="brand" id="homeButton" aria-label="Physics Review, restart demo"><svg id="seal" viewBox="-26 -26 52 52" aria-hidden="true"></svg><span>Physics <i>Review</i></span></button><button id="back" hidden>← All examples</button></div>
+<div class="links"><button data-page="about">How it works</button><a href="https://github.com/vexthorne/physics-review-demo" target="_blank" rel="noopener noreferrer" title="Source code for the public demo" aria-label="GitHub · source code for the public demo">GitHub <svg class="icon" aria-hidden="true"><use href="#ext"/></svg></a></div>
+</header>
+<main id="overview">
+<div class="intro">
+<h1 tabindex="-1">An AI reviewer <i>you can question.</i></h1>
+<p>Select a passage from your physics paper in VS Code. Physics Review traces a claim back to your assumptions and suggests a test you can run yourself.</p>
+</div>
+<nav class="choices" aria-label="Try six real papers">
+<button data-case="0" aria-pressed="true" aria-controls="galaxyStory"><span>01</span><span class="choiceText">Trace <span class="verb">a premise</span></span></button>
+<button data-case="1" aria-pressed="false" aria-controls="slitsStory"><span>02</span><span class="choiceText">Reproduce <span class="verb">a finding</span></span></button>
+<button data-case="2" aria-pressed="false" aria-controls="ballStory"><span>03</span><span class="choiceText">Question <span class="verb">the AI</span></span></button>
+<button data-case="3" aria-pressed="false" aria-controls="spinStory"><span>04</span><span class="choiceText">Change <span class="verb">a rule</span></span></button>
+<button data-case="4" aria-pressed="false" aria-controls="pulleyStory"><span>05</span><span class="choiceText">Check <span class="verb">a number</span></span></button>
+<button data-case="5" aria-pressed="false" aria-controls="periodStory"><span>06</span><span class="choiceText">Test <span class="verb">a limit</span></span></button>
+</nav>
+<section class="sample" id="galaxyStory" aria-labelledby="galaxyTitle">
+<div class="story">
+<div class="eyebrow">Modified gravity · Brada &amp; Milgrom</div>
+<h2 id="galaxyTitle">Why would a galaxy shrink as it moves away?</h2>
+<p>In this model, a small galaxy shrinks as it moves away from its host. The AI cites gravity. Which <mark>extra assumption</mark> connects distance to size?</p>
+<div class="response" role="status" id="answer0" hidden>
+<div class="eyebrow">Our derivation</div>
+<p>The paper assumes the external field changes slowly. That keeps size times internal speed nearly constant. Remove that premise and gravity alone leaves the size uncertain.</p></div>
+<div class="actions"><button class="primary action" aria-controls="answer0">Find the missing step <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="galaxy">See the source</button></div>
+</div>
+<figure class="plate probe">
+<svg id="galaxyDrawing" viewBox="0 0 480 310" role="img"></svg>
+<figcaption><label for="galaxyRange">Host distance</label><input type="range" id="galaxyRange" min="100" max="200" value="150"><output id="galaxyValue" for="galaxyRange"></output></figcaption>
+</figure>
+</section>
+<section class="sample" id="slitsStory" aria-labelledby="slitsTitle" hidden>
+<div class="story">
+<div class="eyebrow">Quantum physics · Brukner &amp; Zeilinger</div>
+<h2 id="slitsTitle">Where did the factor of two come from?</h2>
+<p>A paper uses bright and dark stripes to measure interference. Both AI reviews flagged a mismatch between <mark>the integral</mark> and its stated value. Can we reproduce it?</p>
+<div class="response" role="status" id="answer1" hidden>
+<div class="eyebrow">Our calculation at equal weights</div>
+<p>With equal weights, the printed integral gives 2 and the stated formula gives 1. Adjust the balance to see when the gap disappears. The intended normalization remains open.</p></div>
+<div class="actions"><button class="primary action" aria-controls="answer1">Run the integral <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="slits">See the source</button></div>
+</div>
+<figure class="plate probe">
+<svg id="slitsDrawing" viewBox="0 0 480 310" role="img"></svg>
+<figcaption><label for="slitsRange">Left path weight</label><input type="range" id="slitsRange" min="0" max="100" value="50"><output id="slitsValue" for="slitsRange"></output></figcaption>
+</figure>
+</section>
+<section class="sample" id="ballStory" aria-labelledby="ballTitle" hidden>
+<div class="story">
+<div class="eyebrow">Gravity &nbsp; · &nbsp; Aguiar &amp; Laudares, line 96</div>
+<h2 id="ballTitle">Does the AI’s prediction follow?</h2>
+<p>Researchers estimate gravity by timing a ball’s bounces. The AI says air resistance will raise the estimate, but keeps <mark>the same timings</mark> and drop height.</p>
+<div class="response" role="status" id="answer2" hidden>
+<div class="eyebrow">Our check &nbsp; · &nbsp; Missing evidence</div>
+<p>With the same inputs and formula, the estimate <b>stays the same</b>. To test the effect of drag, we need new timings or a model that predicts them.</p>
+</div>
+<div class="actions"><button class="primary action" aria-controls="answer2">Test the prediction <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="bounce">Read the AI note</button></div>
+</div>
+<figure class="plate">
+<svg id="ballDrawing" viewBox="0 0 480 300" role="img" aria-label="A schematic bounce sequence. The spacing of successive impacts gives the times used to estimate gravity.">
+<defs><radialGradient id="redBall" cx=".31" cy=".22" r=".83"><stop stop-color="#f2b5a2"/><stop offset=".32" stop-color="#b14b4a"/><stop offset=".8" stop-color="#7d2136"/><stop offset="1" stop-color="#451829"/></radialGradient></defs>
+<text x="240" y="27" class="ballText" text-anchor="middle" id="recordTitle">One set of timings</text>
+<path d="M30 182H450v8H30Z" fill="url(#hatch)"/><path d="M30 182H450" stroke="#554936" stroke-width="1.7"/>
+<path class="guide" id="bounceArc"/>
+<g id="impacts"></g>
+<circle id="bouncing" cx="36" cy="51" r="11" fill="url(#redBall)" stroke="#561a24" stroke-width="1.5"/>
+<g id="signalOne"></g><g id="signalTwo" visibility="hidden"></g>
+<text x="240" y="288" text-anchor="middle" class="ballTime" id="compareLabel">Time between impacts</text>
+</svg>
+<figcaption><span>Illustrated timing trace</span><button id="replayBall">Replay the bounces <svg class="icon"><use href="#arrow"/></svg></button></figcaption>
+</figure>
+</section>
+<section class="sample" id="spinStory" aria-labelledby="spinTitle" hidden>
+<div class="story">
+<div class="eyebrow">Statistical physics &nbsp; · &nbsp; Wang et al., line 95</div>
+<h2 id="spinTitle">What if we open the ring?</h2>
+<p>Each magnet in this ring has two neighbours. Physics Review suggests removing <mark>one connection</mark>. Would flipping the marked magnet still take the same energy?</p>
+<div class="response" role="status" id="answer3" hidden>
+<div class="eyebrow">Our test of the AI’s suggestion</div>
+<p>The marked magnet now has one neighbour. Flipping it from the aligned position disturbs one pair instead of two, so it costs <b>half the energy</b>.</p>
+</div>
+<div class="actions"><button class="primary action" aria-controls="answer3">Open the ring <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="chain">See the reasoning</button></div>
+</div>
+<figure class="plate">
+<svg id="magnetDrawing" viewBox="0 0 480 304" role="img" aria-label="A closed ring of six aligned spins.">
+<defs><linearGradient id="needle" x2="1" y2=".4"><stop stop-color="#65182b"/><stop offset=".5" stop-color="#c05759"/><stop offset="1" stop-color="#7e253b"/></linearGradient>
+<radialGradient id="enamel" cx=".35" cy=".2" r=".85"><stop stop-color="#fffffc"/><stop offset=".8" stop-color="#f5edd8"/><stop offset="1" stop-color="#c3b28d"/></radialGradient>
+<g id="compass"><circle r="29" fill="url(#wheel)" stroke="#51402b" stroke-width="1.6"/><circle r="25" fill="url(#enamel)" stroke="#876e45"/>
+<path d="M-21 0H21M0 -22V22" stroke="#a69777" stroke-width="1"/>
+<path d="M0-22 7 0 0 4-7 0Z" fill="url(#needle)" stroke="#78223a"/><path d="M-7 0 0 22 7 0Z" fill="url(#steel)" stroke="#3c4541"/><circle r="3.5" fill="url(#cap)" stroke="#53432a"/></g>
+</defs>
+<g id="magnets"></g></svg>
+<figcaption><span id="ringCaption">Six linked spins</span><button id="toggleBond" hidden>Reconnect the ends</button><button id="flip">Flip the marked magnet</button></figcaption>
+</figure>
+</section>
+<section class="sample" id="pulleyStory" aria-labelledby="pulleyTitle" hidden>
+<div class="story">
+<div class="eyebrow">Mechanics &nbsp; · &nbsp; Lemos, line 185</div>
+<h2 id="pulleyTitle" hidden>Does the string really weigh 84 grams?</h2>
+<p>The paper reports <mark>84 g</mark>. Physics Review points back to the string length and mass per metre given just above. Do those numbers agree?</p>
+<div class="response" role="status" id="answer4" hidden>
+<div class="eyebrow">AI finding &nbsp; · &nbsp; Checked against the paper</div>
+<p>The printed values give <b>81.57 g</b>. Rounding may explain the gap. We tried both masses and got the same fall time to one decimal place.</p>
+</div>
+<div class="actions"><button class="primary action" aria-controls="answer4">Check the calculation <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="source">See the source</button></div>
+</div>
+<figure class="plate">
+<svg id="introPulley" viewBox="0 0 480 300" role="img" aria-label="Two black weights hang from a pulley. The string wraps around half the wheel.">
+<g transform="translate(240 99)">
+<g transform="scale(.89)"><use href="#support"/></g>
+<path class="filament" d="M-64 104V0 A64 64 0 0 1 64 0V104"/>
+<g id="miniWheel" transform="scale(.89)"></g>
+<use href="#weight" transform="translate(-64 104) scale(1.12)"/>
+<use href="#weight" transform="translate(64 104) scale(.89)"/>
+<path class="dist" d="M-72 68h-35l-19-19h-66M74 -11h28l22-26h70"/>
+<text x="-193" y="39" class="label">String</text><text x="123" y="-46" class="label">Pulley</text>
+<text id="gramReadout" class="massValue" x="-194" y="79">84 g?</text>
+<path id="highlightCord" d="M-64 104V0 A64 64 0 0 1 64 0V104" stroke="#8b283b" fill="none" stroke-width="3.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+</g>
+</svg>
+<figcaption><span>Atwood’s machine</span><button id="fullLab">Run the experiment <svg class="icon"><use href="#arrow"/></svg></button></figcaption>
+</figure>
+</section>
+<section class="sample" id="periodStory" aria-labelledby="periodTitle" hidden>
+<div class="story">
+<div class="eyebrow">Mechanics · Lima &amp; Arun</div>
+<h2 id="periodTitle">How far can a simple formula go?</h2>
+<p>A pendulum takes longer to swing through a wider arc. Can a shortcut predict the period to within <mark>0.25%</mark> at 90°?</p>
+<div class="response" role="status" id="answer5" hidden>
+<div class="eyebrow">Our calculation at 90°</div>
+<p>At 90° the error is just under 0.25%. Move the angle past 90° to see how quickly the gap grows. One passing test cannot establish accuracy at every angle.</p></div>
+<div class="actions"><button class="primary action" aria-controls="answer5">Compare the periods <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="period">See the source</button></div>
+</div>
+<figure class="plate probe">
+<svg id="periodDrawing" viewBox="0 0 480 310" role="img"></svg>
+<figcaption><label for="periodRange">Release angle</label><input type="range" id="periodRange" min="0" max="150" value="90"><output id="periodValue" for="periodRange"></output></figcaption>
+</figure>
+</section>
+</main>
+<div class="spacer"></div>
+<main id="lab" hidden>
 <article>
-<div class="tag" id="field"></div><h1 id="title"></h1>
-<p id="setup"></p><div class="eq" id="formula"></div>
-<p><b>Claim.</b> <span id="claim"></span></p>
-<blockquote><small id="kind"></small><p id="quote"></p><cite id="model"></cite></blockquote>
-<details id="proof"><summary>Read the derivation</summary><div id="why"></div></details>
+<nav class="steps" aria-label="Experiment chapters">
+<button data-step="0" aria-current="step"><span>1</span>Discover</button><b></b>
+<button data-step="1"><span>2</span>Investigate</button><b></b>
+<button data-step="2"><span>3</span>Explore</button>
+</nav>
+<section class="scene" id="discover">
+<h1 tabindex="-1">How much does<br>the <i>string</i> weigh?</h1>
+<p class="lede">A physics paper puts the string’s mass at <b>84 grams</b>. Follow a real Physics Review comment from the printed claim to a test you can run.</p>
+<div class="excerpt">
+<div class="eyebrow">From the paper &nbsp; · &nbsp; TeX line 185</div>
+<blockquote>“it follows that <i>m</i><sub>s</sub> = <i>λ</i> (ℓ + π<i>R</i>) = <mark><button id="mass" aria-controls="review" aria-expanded="false">0.084 kg</button></mark>.”</blockquote>
+<a class="source" href="https://arxiv.org/abs/1710.01263v1" target="_blank" rel="noopener noreferrer">N. A. Lemos, Atwood’s machine with a massive string <svg class="icon"><use href="#ext"/></svg></a>
+</div>
+<div id="review" class="note" hidden>
+<div class="eyebrow">Recorded AI review &nbsp; · &nbsp; Gemini 3.6 Flash</div>
+<h3>“Calculated string mass does not match parameter values”</h3>
+<p>Each metre of string has a mass of 20 grams. Add the 4 metres hanging down to the half circle around the pulley.</p>
+<div class="calc">20 × (4 + π × 0.025) ≈ <strong id="result"></strong></div>
+<small>The printed inputs leave a <span id="difference"></span> gap. Their precision may matter.</small>
+</div>
+<div class="actions"><button id="inspect" class="primary">Reveal the review <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="source">See the inputs</button></div>
+</section>
+<section class="scene" id="investigate" hidden>
+<h1 tabindex="-1">Does <i>2.43 grams</i><br>change the result?</h1>
+<p class="lede">Release both systems from rest. Change only the string mass in the calculation. Which 200 g weight finishes first?</p>
+<div class="readout">
+<div class="row"><span>Printed mass · 84 g</span><b id="printedTime"></b></div>
+<div class="row"><span>Recalculated · 81.57 g</span><b id="correctedTime"></b></div>
+</div>
+<div class="finish">
+<div class="legend"><span>Finish window · 10 ms</span><button id="zoom">Replay at 1/400 speed</button></div>
+<div id="timeline" aria-hidden="true"><div class="track"></div><div class="interval"></div><div id="cursor" hidden></div><div class="legend"><span>1.178 s</span><strong id="tinyGap"></strong><span>1.188 s</span></div></div>
+</div>
+<p class="finding">The recalculated system finishes <strong id="smallGap"></strong> earlier. At the paper’s precision, both times round to <b>1.2 seconds</b>.</p>
+<div class="actions"><button class="primary" data-step="2">Change the experiment <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="math">Show the maths</button></div>
+</section>
+<section class="scene" id="explore" hidden>
+<h1 tabindex="-1">When does the<br><i>string</i> matter?</h1>
+<p class="lede">Now let one string be weightless. Can you raise the 200 g weights until the finish times differ by half a second?</p>
+<div class="slider"><label for="height">String length on the 200 g side <output id="heightLabel" for="height">2.00 m</output></label>
+<input id="height" type="range" min=".5" max="2" step=".05" value="2">
+<div class="legend"><span>0.50 m · higher</span><span>2.00 m · lower</span></div></div>
+<div class="readout">
+<div class="row"><span>Weightless string</span><b id="idealTime"></b></div>
+<div class="row"><span>81.57 g string</span><b id="realTime"></b></div>
+</div>
+<p class="finding" aria-live="polite">Gap <strong id="largeGap"></strong> <span id="insight"></span></p>
+<div class="actions"><button class="primary" data-page="about">Inside Physics Review <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="math">Show the maths</button></div>
+</section>
 </article>
-<aside>
-<div class="tag">Trace consequences · live calculation</div>
-<h2 id="question"></h2>
-<svg id="plot" viewBox="0 0 380 195" role="img"></svg>
-<div class="line"><label for="slider" id="variable"></label><output for="slider" id="inputValue"></output></div>
-<input type="range" id="slider">
-<div class="line"><span id="metric"></span><button id="reset">Reset ↺</button></div>
-<div id="value" aria-live="polite"></div><p id="verdict"></p>
-</aside></main>
-<details id="bench"><summary>Benchmark 01 · 18 paired cases</summary>
-<p>How often did each method give the right diagnosis with a sound physical reason?</p>
-<table><thead><tr><th>Method</th><th>Full</th><th>Partial</th><th>Wrong</th></tr></thead><tbody>
-<tr><td>Direct Gemini</td><td>14</td><td>2</td><td>2</td></tr>
-<tr><td>Physics Review</td><td>10</td><td>6</td><td>2</td></tr></tbody></table>
-<p>Direct review scored higher in five pairs, Physics Review in one. Twelve tied. Both missed a missing relative phase and an unspecified conductor charge. In one case Physics Review unnecessarily required a static field to apply Gauss’s law.</p>
-<p>Each pair used the same model. Across pairs we used Flash Lite (13), Helium (4) and Flash (1). Of 69 attempts, 31 failed and two readable responses remained unpaired. Three response protocols were used. The case author scored anonymized summaries and notes. Writing style could reveal the method. This small synthetic pilot covers Review Paper only. It cannot establish performance on full manuscripts.</p>
-</details>
-<footer><span>Recorded AI excerpts · edited for typesetting</span><span>Calculations run on your device · no API calls</span></footer>
-<noscript>Enable JavaScript to explore the three examples.</noscript>
+<figure>
+<div class="stage">
+<div class="topline"><span class="eyebrow" id="stageTitle">Atwood’s machine</span><output id="time" aria-live="off">0.000 s</output></div>
+<svg id="drawing" viewBox="0 0 520 500" role="img" aria-labelledby="alt">
+<title id="alt">A pulley with a 200 gram weight on the left and a 100 gram weight on the right.</title>
+
+<g id="machine"></g>
+</svg>
+<div class="tool">
+<button id="play"><svg class="icon" viewBox="0 0 16 16"><path id="playIcon" d="M3 1 15 8 3 15Z"/></svg><span>Release</span></button>
+<button id="reset" title="Reset time" aria-label="Reset time"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7m-1-13v6h6"/></svg></button>
+<input id="scrub" aria-label="Elapsed time" type="range" min="0" max="10000" step="1" value="0">
+<button id="speed" aria-pressed="false" aria-label="Slow motion at one quarter speed">¼ speed</button>
+</div>
+</div>
+<figcaption id="caption"><b>FIG. 1</b> Atwood’s machine · Schematic, not to scale</figcaption>
+</figure>
+</main>
+<footer><button id="openArchive" data-page="archive">Explore 32 reviews across 22 papers <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><div id="footerLinks"><span class="author">M. Fatih Öner · İzmir Institute of Technology</span><button id="footerMethod" data-page="source" hidden>Source &amp; method</button><button data-page="study">Study results <svg class="icon"><use href="#ext"/></svg></button></div></footer>
+</div>
+<dialog id="info" aria-labelledby="dialogTitle">
+<div class="dialogHead"><span class="eyebrow" id="dialogTitle"></span><button id="close" aria-label="Close">×</button></div>
+<div class="details" id="archive" hidden>
+<h2>Explore the reviews.</h2>
+<p>We picked one observation from each of 32 saved Physics Review reports on 22 papers. Open a question to compare the AI’s reasoning with a check you can try.</p>
+<div class="filterBar">
+<label>Field<select id="area"><option value="">All fields</option></select></label>
+<label>Search<input type="search" id="term" placeholder="Try gravity or Poisson" autocomplete="off"></label>
+</div>
+<div class="catalogSummary"><span id="matches" role="status"></span><button id="clearFilters" hidden>Clear filters</button></div>
+<div id="entries"></div>
+<p class="mini">Each AI note is a paraphrase. We wrote the checks for this guide. Some are proposed tests, and none certify an entire paper. Line numbers refer to the version of the TeX source we reviewed.</p>
+<button data-page="study">How we compared the reviews →</button>
+</div>
+<div class="details" id="source" hidden>
+<h2>Start with the printed numbers.</h2>
+<p>Nivaldo A. Lemos, <i>Atwood’s machine with a massive string</i>. The line numbers here refer to the TeX source used in our review.</p>
+<a href="https://arxiv.org/abs/1710.01263v1" target="_blank" rel="noopener noreferrer">Read the original preprint on arXiv ↗</a>
+<h3>Lines 182–184 · Inputs</h3>
+<p>The two bodies have masses of 0.20 kg and 0.10 kg. The string has linear density λ = 0.02 kg/m. Its hanging sections total ℓ = 4.0 m. The pulley radius is R = 2.5 cm, or 0.025 m.</p>
+<h3>Line 185 · Claim</h3>
+<blockquote>“it follows that <i>m</i><sub>s</sub> = λ (ℓ + π<i>R</i>) = 0.084 kg.”</blockquote>
+<h3>Recorded AI review · Gemini 3.6 Flash</h3>
+<blockquote>“Using λ = 0.02 kg/m, ℓ = 4.0 m, and R = 0.025 m from lines 182-184, <i>m</i><sub>s</sub> = 0.02 × (4.0 + π × 0.025) = 0.08157 kg, whereas the text reports 0.084 kg.”</blockquote>
+<p>The review is typeset from a saved response. The author’s unrounded inputs are unknown. For example, a density of about 0.02060 kg/m would give 84 g and could itself be printed as 0.02 kg/m.</p>
+<p><button data-page="math">Reproduce the timing calculation →</button></p>
+</div>
+<div class="details" id="math" hidden>
+<h2>One equation, two questions.</h2>
+<p>Let <i>x</i> be the length of string hanging on the 200 g side. The other side has length ℓ − <i>x</i>. Start from rest at <i>x</i>₀ and stop when <i>x</i> = ℓ = 4 m. The string is uniform, does not stretch and does not slip on the pulley. We neglect friction and air drag.</p>
+<p>Use SI units, with <i>g</i> = 9.81 m/s², <i>I</i> = 1.8 × 10⁻⁶ kg m² and the <button data-page="source">paper’s printed inputs</button>. The wheel’s inertia contributes <i>I/R</i>² = 0.00288 kg.</p>
+<h3>1 · Does the discrepancy matter?</h3>
+<p>Only the mass term <i>m</i><sub>s</sub> in the inertia changes. The density stays fixed. This isolates the sensitivity to a single number. Two physical strings with identical length and density would have the same mass.</p>
+<div class="equations">D = m₁ + m₂ + I/R² + m<sub>s</sub><br>D ẍ = g [m₁ − m₂ + λ(2x − ℓ)]<br>b = √(2λg / D)<br>x(t) = (x₀ + 0.50) cosh(bt) − 0.50<br>t<sub>finish</sub> = acosh[4.50 / (x₀ + 0.50)] / b</div>
+<p>At <i>x</i>₀ = 2 m we get 1.18449 s with 84 g and 1.18077 s with the full calculated mass. The paper also rounds <i>b</i> to 1.0 s⁻¹. We keep intermediate values unrounded. The extra digits illustrate sensitivity, not experimental precision.</p>
+<h3>2 · What if the string had no mass?</h3>
+<p>Set both λ and <i>m</i><sub>s</sub> to zero. Keep the same wheel. With constant acceleration the solution becomes</p>
+<div class="equations">a = (m₁ − m₂) g / (m₁ + m₂ + I/R²)<br>x(t) = x₀ + at²/2<br>t<sub>finish</sub> = √[2(ℓ − x₀) / a]</div>
+<p>The full pulley experiment uses a shared clock and stops each system at its own finish time. It leaves space for the weights and enlarges the wheel for readability. All times are predictions.</p>
+<h3>The recorded investigation</h3>
+<blockquote>“How does varying initial position <i>x</i>₀ alter the detectable deviation between massive and massless string models?”</blockquote>
+<p>Lemos already discusses this effect. The question comes from the saved review. The interactive calculation was built for this demo.</p>
+</div>
+<div class="details" id="study" hidden>
+<h2>What we tested.</h2>
+<p>We tried 27 public arXiv papers with two providers. For each paper we compared a direct prompt with the Physics Review workflow using the same model within each pair.</p>
+<p>We obtained 18 complete Azure pairs and 14 complete Gemini pairs covering <b>22 distinct papers</b>. We excluded 22 incomplete pairs. Service failures and formatting problems may bias this sample.</p>
+<table><thead><tr><th>Out of 32 pairs</th><th>Physics<br>Review</th><th>Direct<br>prompt</th></tr></thead><tbody>
+<tr><td>First observation supported by premises, reasoning and source</td><td>19</td><td>19</td></tr>
+<tr><td>Both source passages matched automatically</td><td>15</td><td>11</td></tr>
+<tr><td>First observation offers a reproducible test</td><td>30</td><td>28</td></tr>
+<tr><td>First proposed investigation supports its predicted consequence</td><td>3</td><td>11</td></tr>
+</tbody></table>
+<h3>Where the evidence stops</h3>
+<p>One AI assessor (Astra) scored shuffled A/B responses with the workflow labels hidden. Writing style and prior familiarity could give clues. A source match confirms wording only. These preliminary scores do not establish superior scientific accuracy.</p>
+<p>Explaining a proposed consequence was a weak point. Evidence was unclear in 26 Physics Review proposals and 15 direct proposals. Unclear cases were left unresolved.</p>
+<p>The pulley example was selected because anyone can check the arithmetic. Both first observations in that pair met the reasoning criterion. The direct response examined the motion equation.</p>
+<button data-page="source">Inspect the example →</button>
+</div>
+<div class="details" id="chain" hidden>
+<h2>What changes at the ends?</h2>
+<p>W. Wang, R. Díaz-Méndez and R. Capdevila study a chain of spins. In the paper’s setup, the last spin interacts with the first, closing the ring.</p>
+<a href="https://arxiv.org/abs/1907.11701v1" target="_blank" rel="noopener noreferrer">Read the Ising chain paper ↗</a>
+<h3>TeX lines 90–95 · The premise</h3>
+<blockquote>“Periodic boundary conditions are imposed by setting <i>S</i><sub>N+1</sub> ≡ <i>S</i><sub>1</sub>.”</blockquote>
+<p class="record">Saved investigation · GPT-4.1 Mini</p>
+<blockquote>“Does the matrix recurrence generalize to open boundary conditions?”</blockquote>
+<p>The AI proposed removing the coupling between the two ends. The paper itself discusses free boundaries later. We chose a simpler question for this illustration. What does it cost to flip one end spin?</p>
+<h3>Our check · One configuration</h3>
+<p>Start with six spins pointing up, identical ferromagnetic couplings <i>J</i> &gt; 0 and zero external field. Each link contributes −<i>J</i> for two aligned spins and +<i>J</i> for opposite spins.</p>
+<p>Flipping the marked spin changes two links in the ring, costing 4<i>J</i>. In the open chain it changes just one, costing 2<i>J</i>. An interior spin still has two neighbours. This example leaves the full matrix question open.</p>
+</div>
+<div class="details" id="bounce" hidden>
+<h2>Check the reviewer’s assumptions.</h2>
+<p>C. E. Aguiar and F. Laudares use the sound of a bouncing ball to estimate gravity. Lines 49 and 96 describe the negligible-drag assumption and the estimator.</p>
+<a href="https://arxiv.org/abs/physics/0210092v1" target="_blank" rel="noopener noreferrer">Read the bouncing ball paper ↗</a>
+<p class="record">Saved investigation · Gemini 3 Flash Preview</p>
+<blockquote>“How does aerodynamic drag bias the calculated value of <i>g</i>?”</blockquote>
+<p>The AI holds “Initial height <i>h</i> and the sequence of measured <i>T</i><sub>n</sub>” fixed. It then predicts a systematically high estimate under linear drag.</p>
+<h3>The missing step</h3>
+<p>The authors fit a reference time <i>T</i>₀ from the recorded bounce intervals. Keeping the intervals and fit unchanged keeps <i>T</i>₀ unchanged. The original formula has no separate air resistance input.</p>
+<div class="equations">g<sub>estimate</sub> = 8h / T₀²<br>8 × 0.794 / 0.804² ≈ 9.83 m/s²</div>
+<p>These are the rounded inputs on lines 129 and 145. Adding drag to a physical experiment could change the bounce times. To establish a bias, predict or measure those times under drag, fit them again and compare the resulting estimate with a known gravity value.</p>
+<p class="mini">The diagram shows a schematic sequence using the fitted bounce ratio. It contains no original audio. The objection here is our analysis of the AI output, not a finding against the paper.</p>
+</div>
+<div class="details" id="about" hidden>
+<h2>From a passage to a test.</h2>
+<p>An equation on page five might depend on an assumption from page one. How can you tell whether the AI used your assumption or added its own?</p>
+<h3>1. Select the passage</h3>
+<p>Highlight the claim and its assumptions in your LaTeX file. Right-click to choose a Physics Review command.</p>
+<div class="commands" aria-label="Example of the command menu">
+<button data-mode="0" aria-pressed="true">Review Paper</button>
+<button data-mode="1" aria-pressed="false">Trace Physical Consequences</button>
+<button data-mode="2" aria-pressed="false">Review &amp; Trace</button>
+</div>
+<p id="modeNote" aria-live="polite">Check the reasoning as written. For example, does the stated rope length support the reported mass?</p>
+<h3>2. Inspect the evidence</h3>
+<p>Choose an AI provider and approve the text to send. Open the review next to your paper. Click a matched source line to compare the AI’s reasoning with what you wrote.</p>
+<h3>3. Make your own call</h3>
+<p>Try the suggested test or use <b>Challenge this review</b> to request a second opinion. Two models can share the same mistake. You decide whether to revise the paper.</p>
+<h3>About this demo</h3>
+<p>The six interactive examples come from our <button data-page="archive">archive of 32 saved reviews</button> of public arXiv papers. We condensed them into plain English and added interactive illustrations and checks for this website. The extension suggests tests. These particular animations run in your browser, without a live AI request.</p>
+<p class="mini">The <a href="https://github.com/vexthorne/physics-review-demo" target="_blank" rel="noopener noreferrer">public GitHub repository ↗</a> contains the code for the interactive demo. The VS Code extension is private.</p>
+<p>Created by <b>M. Fatih Öner</b> · Physics, İzmir Institute of Technology</p>
+<button data-page="study">See the blind comparison →</button>
+</div>
+<div class="details" id="galaxy" hidden>
+<h2>Follow the assumption</h2>
+<p class="record">Saved review · Gemini 3.1 Flash Lite</p><p>The saved review links the size prediction to the strength of gravity. The paper supplies a second relation that the AI skipped in its derivation.</p>
+<h3>TeX lines 137, 155–173</h3><p>In the external-field dominated regime, effective gravity scales with host distance R. At fixed mass, v² ∝ R/r. Line 166 adds vr ≈ constant for slow changes. Together they give r ∝ 1/R and v ∝ R.</p><p>The illustration uses ratios to an initial state. It assumes the same regime holds throughout. Rapid changes or strong internal gravity require a different calculation.</p>
+<a href="https://arxiv.org/abs/astro-ph/0005194v2" target="_blank" rel="noopener noreferrer">Read the paper on arXiv ↗</a>
+</div>
+<div class="details" id="period" hidden>
+<h2>Compare two predictions</h2>
+<p class="record">Saved review · GPT-4.1 Mini and Gemini 3 Flash Preview</p><p>The saved reviews identify the exact period and explain how a straight-line approximation gives a logarithm. We compared the two in the browser.</p>
+<h3>TeX lines 122, 150–162</h3><p>Let a = cos(θ/2). In units of the small-angle period, the approximation is −ln(a)/(1 − a). The exact ratio is 1/AGM(1, a), where AGM is the arithmetic–geometric mean. Both approach 1 at zero angle.</p><p>The display shows the absolute difference divided by the exact period. We chose the 0.25% threshold to probe the approximation. The calculation assumes an ideal pendulum with no damping.</p>
+<a href="https://arxiv.org/abs/physics/0510206v3" target="_blank" rel="noopener noreferrer">Read the paper on arXiv ↗</a>
+</div>
+<div class="details" id="slits" hidden>
+<h2>Check the normalization</h2>
+<p class="record">Saved review · Gemini 3 Flash Preview</p><p>Both the direct prompt and Physics Review flagged this step. The extension showed it as a question. We tested the printed expressions independently.</p>
+<h3>TeX lines 421–452</h3><p>Set the fringe period to 1 and write p(y) = 1 + 2ab cos(2πy), with a² + b² = 1. We numerically sum 2[p(y) − p(y + ½)]² over half a period using 512 midpoint samples.</p><p>That integral gives 8a²b². The paper reports 4a²b². The difference vanishes when one path has zero weight. This checks the printed normalization in the linked version only.</p>
+<a href="https://arxiv.org/abs/quant-ph/0201026v2" target="_blank" rel="noopener noreferrer">Read the paper on arXiv ↗</a>
+</div>
+</dialog>
 <script>
-const el=id=>document.getElementById(id), slider=el('slider'), tabs=[...document.querySelectorAll('nav button')];
-const examples=[
-{field:'01 / Classical mechanics',title:'How far can a pendulum swing?',setup:'For an ideal pendulum released at angle θ₀, let a = cos(θ₀/2). Lima and Arun approximate the period using the small-angle period T₀ as a reference.',
-formula:'<math><mstyle displaystyle="true"><mfrac><msub><mi>T</mi><mtext>log</mtext></msub><msub><mi>T</mi><mn>0</mn></msub></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mi>ln</mi><mi>a</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></mfrac></mstyle></math>',
-claim:'At 90°, the relative error stays below 0.25%.',kind:'AI review · numerical claim',quote:'“Evaluating T<sub>log</sub>/T₀ against T<sub>exact</sub>/T₀ = 1/M(1, cos(θ₀/2)) confirms that the relative error is +0.043% at 60° and +0.249% at 90°, satisfying the sub-0.25% accuracy claim.”',model:'Gemini 3.6 Flash · archived pendulum review',
-why:'<p>The exact normalized period is the reciprocal of the arithmetic–geometric mean of 1 and a. Starting with those numbers, replace them simultaneously by their arithmetic and geometric means. Their common limit is M.</p><p>The plotted error is 100 × (−M ln(a)/(1−a) − 1). At zero amplitude the limiting error is zero.</p><p>Based on Lima &amp; Arun (2006), arXiv:physics/0510206. The review used a reconstruction.</p>',
-question:'When does the error cross 0.25%?',variable:'Release angle θ₀',metric:'Relative period error',min:0,max:125,start:90,step:.1,top:1.3,ref:.25,unit:'%',format:x=>+x.toFixed(1)+'°',
-calc:x=>{if(!x)return 0;let a=Math.cos(x*Math.PI/360),u=1,v=a;for(let i=0;i<10;i++)[u,v]=[(u+v)/2,Math.sqrt(u*v)];return 100*(-u*Math.log(a)/(1-a)-1)},
-result:y=>y.toFixed(4)+'%',explain:y=>y<.25?'Below the dashed threshold at this angle. Try increasing the angle to 91°.':'Above the threshold here. The claim at 90° still stands.'},
-{field:'02 / Hamiltonian mechanics',title:'A different law of motion',setup:'Suppose a particle moves in a smooth, time-independent potential. Add a quartic term to its Lagrangian, with positive mass m and α > 0.',
-formula:'<i>L</i> = ½<i>mv</i>² + ¼<i>αmv</i>⁴ − <i>U</i>(<i>x</i>)',
-claim:'The conserved energy contains ¾αmv⁴, three times the quartic term in the Lagrangian.',
-kind:'AI review · consistent',quote:'“… Tracing line 5 under standard inferred Euler-Lagrange dynamics (v = ẋ, U ∈ C¹) yields exact agreement with line 6 and gives the downstream prediction m(1+3αv²)ẍ = −U′(x) …”',model:'Gemini Helium · archived review, case 03',
-why:'<p>Momentum is p = ∂L/∂v = mv + αmv³. The Hamiltonian evaluated along the motion is H = pv − L = ½mv² + ¾αmv⁴ + U. Time translation symmetry conserves H.</p><p>Differentiate p in time to get m(1 + 3αv²)ẍ = −U′. Compare accelerations at the same nonzero force.</p>',
-question:'How does speed change the response to a fixed force?',variable:'Scaled speed √α |v|',metric:'Acceleration relative to F/m',min:0,max:2,start:1,step:.01,top:1,ref:.5,unit:'',format:x=>x.toFixed(2),calc:x=>1/(1+3*x*x),result:y=>(100*y).toFixed(2)+'%',explain:y=>'The effective inertia is '+(1/y).toFixed(2)+' times m. The dashed line marks half the usual acceleration.'},
-{field:'03 / Quantum mechanics',title:'A missing factor of two',setup:'An isolated spin starts in the positive eigenstate of σₓ. It evolves under a constant Hamiltonian with ω > 0.',
-formula:'<i>H</i> = ℏ<i>ω</i>σ<sub>z</sub> &emsp; <i>t</i><sub>∗</sub> = π/(2<i>ω</i>)',
-claim:'At t∗ the probability of measuring positive spin along x is ½.',
-kind:'AI review · internal conflict',quote:'“… the energy splitting between the σ<sub>z</sub> eigenstates is 2ℏω, which causes the relative phase to accumulate at rate 2ω, driving the state to the orthogonal state |−x⟩ at t∗, yielding a probability of 0 rather than 1/2.”',model:'Gemini 3.8 Flash · archived review, case 09',
-why:'<p>The two z components acquire phases −ωt and +ωt. Their relative phase is 2ωt. Projecting onto the initial state gives the amplitude (exp(−iωt) + exp(iωt))/2 = cos(ωt).</p><p>At t∗ the relative phase is π. The two contributions cancel exactly.</p>',
-question:'At what time is the probability actually ½?',variable:'Time in units of t∗',metric:'Probability P(+x)',min:0,max:2,start:1,step:.01,top:1,ref:.5,unit:'',format:x=>x.toFixed(2)+' t∗',calc:x=>Math.cos(Math.PI*x/2)**2,result:y=>(100*y).toFixed(2)+'%',explain:(y,x)=>'P(+x) = cos²(ωt). '+(x===1?'At t∗ the spin is in |−x⟩. Try 0.50 t∗.':Math.abs(y-.5)<1e-10?'Here the probability matches the dashed line.':'The dashed line marks the claimed probability.')}
-];
-let current;
+"use strict";
+const pulley = (() => {
+  const g=9.81, m1=.20, m2=.10, I=1.8e-6, R=.025, length=4, density=.02;
+  const computed=density*(length+Math.PI*R), reported=.084;
+  const base=m1+m2+I/(R*R);
+  function system(x0,mass){
+    const a=(m1-m2)*g/base, b=Math.sqrt(2*density*g/(base+mass));
+    const offset=((m1-m2)/density-length)/2;
+    const finish=mass===0?Math.sqrt(2*(length-x0)/a):Math.acosh((length+offset)/(x0+offset))/b;
+    function at(t){
+      if(t>=finish)return length;
+      if(t<=0)return x0;
+      return mass===0?x0+a*t*t/2:(x0+offset)*Math.cosh(b*t)-offset;
+    }
+    return {x0,mass,finish,at};
+  }
+  return {computed,reported,system};
+})();
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {computed,reported,system}=pulley;
+const steps=[...document.querySelectorAll('.steps button')], scenes=[...document.querySelectorAll('.scene')];
+const names=['Atwood’s machine','One mass term changed','Two string models'];
+const captions=['Schematic · Release the weights to try the apparatus','Same starting point · Different mass inputs','Same starting point · With and without string mass'];
+const teal='#17665f',wine='#8b283b';
+const finishStart=1.178,windowLength=.01;
+let zooming=false,step=0,running=false,slow=false,systems=[],rigs=[],time=0,duration=0,frame=0,last=0;
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+$('seal').innerHTML=repeat(22,i=>'<ellipse rx="23" ry="11" transform="rotate('+i*8.1818+')" fill="none" stroke="currentColor" stroke-width=".78"/>');
+$('result').textContent=(computed*1000).toFixed(2)+' g';
+$('difference').textContent=((reported-computed)*1000).toFixed(2)+' g';
+function reveal(){
+  $('review').hidden=false;
+  $('mass').setAttribute('aria-expanded','true');
+  $('inspect').firstChild.data='Does it matter? ';
+  $('inspect').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+$('mass').onclick=reveal;
+$('inspect').onclick=()=>{if($('review').hidden)reveal();else chapter(1)};
+function builtRig(i){
+  const pair=step>0, cx=pair?130+i*260:260,cy=pair?115:117,r=pair?48:74;
+  const color=pair?(i?wine:teal):wine;
+  const scale=r/72, body=pair?.79:1;
+  const label=step===1?['84 g','81.57 g'][i]:['Weightless','With mass'][i];
+  const rope='M-'+r+' 0 A'+r+' '+r+' 0 0 1 '+r+' 0';
+  const wheel='<g transform="scale('+scale+')"><use href="#support"/><g id="spin'+i+'">'+
+    '<use href="#rim"/>'+
+    '</g><use href="#hub"/></g>';
+  let ropes='<path d="'+rope+'" stroke="#111" stroke-width="3" fill="none"/>';
+  let weights='';
+  for(let side=0;side<2;side++){
+    const x=side?r:-r, k=side?.79:1, sign=side?1:-1;
+    const id=i+'-'+side;
+    ropes+='<line id="cord'+id+'" x1="'+x+'" x2="'+x+'" stroke="#111" stroke-width="3"/>';
+    weights+='<g id="bob'+id+'"><g transform="scale('+(k*body)+')"><use href="#weight"/></g>';
+    if(!pair)weights+='<g transform="translate('+(sign*37)+' '+(k*48)+')"><path d="M0 0h'+(sign*23)+'" stroke="#736f62"/><text x="'+(sign*30)+'" y="6" text-anchor="'+(side?'start':'end')+'" class="number">'+(side?'100':'200')+' g</text></g>';
+    weights+='</g>';
+  }
+  let guides=pair?'<text y="-77" class="number '+(i?'wine':'teal')+'" text-anchor="middle">'+label+'</text>'+
+    '<path d="M-100 284H-2" stroke="'+color+'" stroke-dasharray="3 4"/><text id="clock'+i+'" y="369" class="number '+(i?'wine':'teal')+'" text-anchor="middle"></text>':
+    '<path d="M80-20h41l16-14h51" fill="none" stroke="#797866"/><text x="136" y="-42" class="tag">Pulley</text>'+
+    '<path d="M-80 26h-36l-26-21h-54" fill="none" stroke="#797866"/><text x="-196" y="-3" class="tag">String</text>'+
+    '<g transform="translate(0 99)">'+repeat(21,j=>'<path d="M-5 '+(j*12.6)+'h'+(j%5?8:14)+'" stroke="#8f8a77"/>'+(j%5?'':'<text x="16" y="'+(j*12.6+4)+'" class="ruler">'+j/5+' m</text>'))+
+    '<path id="pointer" d="M-17 -4l9 4-9 4Z" fill="'+wine+'"/></g>';
+  return '<g transform="translate('+cx+' '+cy+')">'+guides+ropes+wheel+weights+'</g>';
+}
+function setup(){
+  stop();zooming=false;time=0;
+  const start=step===2?Number($('height').value):2;
+  systems=(step===0?[computed]:step===1?[reported,computed]:[0,computed]).map(mass=>system(start,mass));
+  duration=Math.max(...systems.map(s=>s.finish));
+  $('stageTitle').textContent=names[step];
+  $('caption').innerHTML='<b>FIG. '+(step+1)+'</b> '+captions[step];
+  $('machine').innerHTML=(step?'<path d="M260 10v476" stroke="#c9c3b2" stroke-dasharray="3 5"/>':'')+systems.map((s,i)=>builtRig(i)).join('');
+  rigs=systems.map((s,i)=>({spin:$('spin'+i),clock:$('clock'+i),ends:[0,1].map(j=>({bob:$('bob'+i+'-'+j),cord:$('cord'+i+'-'+j)}))}));
+  if(step){
+    const gap=Math.abs(systems[1].finish-systems[0].finish);
+    const ids=step===1?['printedTime','correctedTime']:['idealTime','realTime'];
+    systems.forEach((s,i)=>{$(ids[i]).textContent=s.finish.toFixed(5)+' s'});
+    $('alt').textContent=names[step]+'. Both left weights are 200 grams. Both right weights are 100 grams. Starting length '+start.toFixed(2)+' metres on the left.';
+    if(step===1){
+      $('tinyGap').textContent=$('smallGap').textContent=(gap*1000).toFixed(2)+' ms';
+      $('timeline').style.setProperty('--start',(systems[1].finish-finishStart)/windowLength*100+'%');
+      $('timeline').style.setProperty('--end',(systems[0].finish-finishStart)/windowLength*100+'%');
+    }
+    else{
+      $('largeGap').textContent=gap.toFixed(3)+' s.';
+      $('heightLabel').textContent=start.toFixed(2)+' m';
+      $('height').setAttribute('aria-valuetext',start.toFixed(2)+' metres');
+      $('insight').textContent=gap>=.5?'Over half a second. More string on the lighter side slows the heavier weight at release.':start===2?'Start with equal lengths. Slide left to raise the 200 g weight.':'More string now hangs on the lighter side. Try raising the 200 g weight further.';
+    }
+  }else $('alt').textContent='A 200 gram weight on the left is connected over a pulley to a 100 gram weight on the right. The central scale measures the hanging length on the left.';
+  draw();
+}
 function draw(){
- const c=current,x=+slider.value,y=c.calc(x),X=t=>42+316*t/c.max,Y=t=>160-145*t/c.top;
- el('inputValue').textContent=c.format(x);slider.setAttribute('aria-valuetext',c.format(x));
- el('value').textContent=c.result(y);el('verdict').textContent=c.explain(y,x);
- const path=Array.from({length:241},(_,i)=>{const t=i*c.max/240;return X(t)+','+Y(c.calc(t))}).join(' ');
- const text=(u,v,s,anchor='end')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+anchor+'" font-size="13" fill="#534d42">'+s+'</text>';
- el('plot').innerHTML='<path d="M42 15V160H358" fill="none" stroke="#938c7c"/>'+
- [0,c.ref,c.top].map(t=>text(36,Y(t)+4,t+c.unit)).join('')+
- [0,c.max/2,c.max].map(t=>text(X(t),182,c.format(t),'middle')).join('')+
- '<path d="M42 '+Y(c.ref)+'H358" stroke="#8b2540" stroke-dasharray="4 4"/><polyline fill="none" stroke="#244666" stroke-width="2.4" points="'+path+'"/><path stroke="#87263e" opacity=".45" d="M'+X(x)+' 160V'+Y(y)+'"/><circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5" stroke="white" fill="#87263e"/>';
- el('plot').setAttribute('aria-label',c.metric+' at '+c.format(x)+': '+c.result(y))
+  systems.forEach((s,i)=>{
+    const x=s.at(time),rig=rigs[i],spacing=63;
+    rig.spin.setAttribute('transform','rotate('+(-(x-s.x0)*spacing/(step?48:74)*180/Math.PI)+')');
+    rig.ends.forEach(({cord,bob},side)=>{
+      const y=(step?32:52)+spacing*(side?4-x:x);
+      bob.setAttribute('transform','translate('+((side?1:-1)*(step?48:74))+' '+y+')');
+      cord.setAttribute('y2',y+1);
+
+    });
+    if(step)rig.clock.textContent=(time>=s.finish?'✓ ':'')+Math.min(s.finish,time).toFixed(5)+' s';
+    else $('pointer').setAttribute('transform','translate(0 '+(x*spacing)+')');
+  });
+  $('time').textContent=(zooming?'1/400 ×   ':'')+time.toFixed(zooming?5:3)+' s';
+  $('cursor').hidden=step!==1||time<finishStart;
+  if(!$('cursor').hidden)$('timeline').style.setProperty('--now',((time-finishStart)/windowLength*100)+'%');
+  $('zoom').textContent=zooming&&running?'Pause close-up':zooming&&time<duration?'Resume close-up':'Replay at 1/400 speed';
+  $('scrub').value=String(Math.round(10000*time/duration));
+  $('scrub').setAttribute('aria-valuetext',time.toFixed(4)+' seconds');
+  const label=running?'Pause':time>=duration?'Replay':time>0?'Resume':'Release';
+  if($('play').lastElementChild.textContent!==label){
+    $('play').lastElementChild.textContent=label;
+    $('playIcon').setAttribute('d',running?'M3 2h4v12H3ZM10 2h4v12h-4Z':'M3 1 15 8 3 15Z');
+  }
 }
-function select(i){
- current=examples[i];tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- for(const key of ['field','title','setup','formula','claim','kind','quote','model','why','question','variable','metric'])el(key).innerHTML=current[key];
- el('proof').open=false;
- for(const k of ['min','max','step'])slider[k]=current[k];
- slider.value=current.start;draw()
+function stop(){running=false;cancelAnimationFrame(frame)}
+function tick(now){
+  if(!running)return;
+  time=Math.min(duration,time+Math.max(0,now-last)*(zooming ? .0000025 : slow ? .00025 : .001));last=now;
+  if(time>=duration)stop();
+  draw();if(running)frame=requestAnimationFrame(tick);
 }
-tabs.forEach((b,i)=>b.onclick=()=>select(i));slider.oninput=draw;
-el('reset').onclick=()=>{slider.value=current.start;draw()};
-el('seal').innerHTML=Array.from({length:17},(_,i)=>'<ellipse rx="23" ry="11" transform="rotate('+i*6+')" fill="none" stroke="#87263e" stroke-width=".65"/>').join('');
-select(0);
-</script></html>
+$('play').onclick=()=>{
+  if(running)stop();
+  else{if(time>=duration){time=0;zooming=false}running=true;last=performance.now();frame=requestAnimationFrame(tick)}
+  draw();
+};
+$('zoom').onclick=()=>{
+  if(!zooming||time>=duration){
+    stop();time=finishStart;zooming=true;slow=false;$('speed').setAttribute('aria-pressed','false');
+  }
+  $('play').onclick();
+};
+$('speed').onclick=()=>{zooming=false;slow=!slow;$('speed').setAttribute('aria-pressed',String(slow));draw()};
+$('reset').onclick=()=>{stop();zooming=false;time=0;draw()};
+$('scrub').oninput=()=>{stop();zooming=false;time=duration*(Number($('scrub').value)/10000);draw()};
+$('height').oninput=setup;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();draw()}});
+function chapter(n){
+  step=n;
+  scenes.forEach((s,i)=>{s.hidden=i!==step;steps[i].removeAttribute('aria-current')});
+  steps[step].setAttribute('aria-current','step');
+  setup();
+  scenes[step].querySelector('h1').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
+    chapter(+button.dataset.step);
+});
+// One editorial selection per completed Physics Review run. Only public citation data and summaries.
+const readings=[
+{"field": "Quantum mechanics", "question": "Why does a two-slit calculation give twice the expected result?", "note": "The review flags a factor of two in the paper’s measure of interference. The direct prompt caught it too.", "check": "Give both paths equal weight. The printed integral gives 2, while the stated formula gives 1. Check the normalization in this version before interpreting the result.", "paper": "Young's experiment and the finiteness of information", "model": "Gemini 3 Flash Preview", "line": 443, "arxiv": "quant-ph/0201026v2"},
+{"field": "Hamiltonian mechanics", "question": "Does a time-dependent force break a conservation rule?", "note": "The AI correctly describes how a Poisson bracket evolves, then suggests that a time-dependent force might spoil the result.", "check": "Try a unit mass under a prescribed force. At a fixed time the force shifts the momentum by the same amount for every initial state. The canonical bracket stays 1.", "paper": "Steppingstones in Hamiltonian dynamics", "model": "Gemini 3 Flash Preview", "line": 351, "arxiv": "physics/0310140v2"},
+{"field": "Modified dynamics", "question": "Can a dwarf galaxy shrink as it moves away?", "note": "Under modified gravity, the AI predicts a smaller galaxy with faster internal motion as its distance from the host grows.", "check": "One equation relates speed and size. To fix both, check the extra assumption that their product stays approximately constant during slow changes in the external field.", "paper": "Dwarf satellite galaxies in the modified dynamics", "model": "Gemini 3.1 Flash Lite", "line": 45, "arxiv": "astro-ph/0005194v2"},
+{"field": "Newtonian mechanics", "question": "What makes a stone skip across water?", "note": "The review points to a model in which the water’s lift grows with the square of the stone’s speed.", "check": "Double the speed while holding angle, immersed area and lift coefficient fixed. The model predicts four times the lift. A real throw can change all three conditions.", "paper": "The physics of stone skipping", "model": "GPT-4.1 Mini", "line": 94, "arxiv": "physics/0210015v1"},
+{"field": "Electromagnetism", "question": "Can the final answer be right when a step has the wrong units?", "note": "The AI accepts a half-energy loss for a damped spring, but repeats a force integral from the paper as if it measured energy.", "check": "Force integrated over time gives impulse. Multiply by velocity before integrating to get work. Starting and ending at rest still gives half the input work as loss if the spring settles at the stated equilibrium.", "paper": "The two capacitor problem revisited: simple harmonic oscillator model approach", "model": "GPT-4.1 Mini", "line": 128, "arxiv": "1210.4155v1"},
+{"field": "Thermodynamics", "question": "Does a slower engine waste less energy?", "note": "The AI identifies an assumption about how excess entropy production falls as a heat engine spends longer in contact with a reservoir.", "check": "Double the contact time for the same branch and hold the other conditions fixed. The leading loss term should halve in the slow regime. Check whether the scaling persists at shorter times.", "paper": "Efficiency at maximum power of low dissipation Carnot engines", "model": "GPT-4.1 Mini", "line": 95, "arxiv": "1008.2464v2"},
+{"field": "Electromagnetism", "question": "Is there only one way to mimic a conducting sphere?", "note": "The AI asks whether a single imaginary dipole in the sphere can reproduce the field outside it.", "check": "Turn the source dipole from tangential to radial and check the potential everywhere on the grounded surface. A unique exterior potential does not imply a unique set of images.", "paper": "The electrostatic field of a point charge and an electrical dipole in the presence of a conducting sphere", "model": "GPT-4.1 Mini", "line": 78, "arxiv": "physics/0405122v1"},
+{"field": "Special relativity", "question": "How far can a slow-mirror argument go?", "note": "The AI questions using a low-speed derivation for light reflected from a fast mirror.", "check": "At normal incidence, take a receding mirror with negligible recoil. Compare the frequency ratio (1 − v/c)/(1 + v/c) with the paper’s result. A weak derivation can still lead to a valid limiting formula.", "paper": "Reflection from a moving mirror - a simple derivation using the photon model of light", "model": "Gemini 3.1 Flash Lite", "line": 61, "arxiv": "1207.0998v2"},
+{"field": "Modified dynamics", "question": "What changes if we rewrite a rule of motion?", "note": "The AI highlights a model where the Poisson bracket of position and momentum depends on both quantities.", "check": "Set both deformation parameters to zero to recover the ordinary rule. Then turn one back on. At fixed energy function, both rates of motion acquire the same position- or momentum-dependent factor.", "paper": "The damped harmonic oscillator at the classical limit of the Snyder-de Sitter space", "model": "GPT-4.1 Mini", "line": 136, "arxiv": "2101.01223v2"},
+{"field": "Statistical mechanics", "question": "What does it cost to add one magnet to a ring?", "note": "The review accounts for the original link that disappears when a new magnet joins the ring.", "check": "Insert a down spin between two up spins. Removing one aligned bond costs J. Adding two opposed bonds adds another 2J. At zero field, the energy rises by 3J.", "paper": "Solving the one-dimensional Ising chain via mathematical induction: An intuitive approach to the transfer matrix", "model": "Gemini 3 Flash Preview", "line": 254, "arxiv": "1907.11701v1"},
+{"field": "Analytical mechanics", "question": "Does the string really weigh 84 grams?", "note": "Physics Review finds a gap between the mass reported in the paper and the mass calculated from its stated inputs.", "check": "Multiply 0.02 kg/m by (4 + 0.025π) m to get 81.57 g. Rounded inputs could explain the gap. Both masses predict a fall time that rounds to 1.2 s.", "paper": "Atwood's machine with a massive string", "model": "Gemini 3.6 Flash", "line": 185, "arxiv": "1710.01263v1"},
+{"field": "Newtonian mechanics", "question": "Can you measure gravity by listening to a ball?", "note": "The AI relates the initial drop height to a reference time inferred from the sound of successive bounces.", "check": "Use 8 times the height divided by the squared reference time. With 0.794 m and 0.804 s the estimate is 9.83 m/s². Keeping both fixed cannot change this estimate.", "paper": "Listening to the coefficient of restitution and the gravitational acceleration of a bouncing ball", "model": "Gemini 3 Flash Preview", "line": 96, "arxiv": "physics/0210092v1"},
+{"field": "Hamiltonian mechanics", "question": "Why does an ideal orbit keep pointing the same way?", "note": "The AI notes that the paper cites conservation of the Runge–Lenz vector, which tracks the orientation of a Kepler orbit.", "check": "Differentiate the vector using the inverse-square force. The two terms should cancel. Add a small extra radial force and check whether that cancellation survives.", "paper": "Dynamical symmetries of the Kepler problem", "model": "GPT-4.1 Mini", "line": 172, "arxiv": "1309.6913v1"},
+{"field": "Analytical mechanics", "question": "Can shaking a pendulum sideways tilt its resting position?", "note": "The AI identifies a balance between gravity and the average torque produced by a rapidly moving support.", "check": "Set the drive amplitude to zero. The downward equilibrium should return. With the drive restored, a zero of the torque still needs a stability check after a small displacement.", "paper": "The Driven Pendulum at Arbitrary Drive Angle", "model": "Gemini 3.1 Flash Lite", "line": 547, "arxiv": "physics/0211047v3"},
+{"field": "Thermodynamics", "question": "Where does entropy change when two capacitors share charge?", "note": "The review adds the contributions of all four plates, accounting for the way the initial excess charge splits.", "check": "Expand the plate expression for a small charge imbalance. The linear terms cancel and the quadratic term is positive. This calculation covers the electrons in the plates, not every part of the circuit.", "paper": "Entropic considerations on the Two-Capacitor Problem", "model": "GPT-4.1 Mini", "line": 153, "arxiv": "1201.3890v3"},
+{"field": "Newtonian mechanics", "question": "How does a tiny dent change the force of a collision?", "note": "The AI identifies the elastic energy law for two spheres in contact.", "check": "Differentiate the energy, which scales as compression to the power 5/2. The force magnitude scales as compression to the power 3/2. Doubling compression multiplies the force by about 2.83.", "paper": "The Hertz contact in chain elastic collisions", "model": "GPT-4.1 Mini", "line": 168, "arxiv": "physics/0402036v1"},
+{"field": "Analytical mechanics", "question": "Does the pendulum formula fail at zero angle?", "note": "The review notices that the approximation appears to divide zero by zero as the swing gets smaller.", "check": "Write the correction as −ln(a)/(1 − a). As a approaches 1, the ratio approaches 1. The familiar small-swing period returns.", "paper": "An accurate formula for the period of a simple pendulum oscillating beyond the small-angle regime", "model": "Gemini 3 Flash Preview", "line": 153, "arxiv": "physics/0510206v3"},
+{"field": "Hamiltonian mechanics", "question": "Can a journey’s endpoint tell us the momentum?", "note": "The AI connects the change in classical action at the endpoint of a path to the final momentum.", "check": "For a free particle, the action is mass times distance squared divided by twice the travel time. Differentiate with respect to the final position at fixed time to recover momentum.", "paper": "The Hamilton-Jacobi Equation: an intuitive approach", "model": "GPT-4.1 Mini", "line": 329, "arxiv": "1910.09414v1"},
+{"field": "Statistical mechanics", "question": "How many pairs can three particles make?", "note": "The AI connects an energy shift to the number of distinct pairs in an interacting gas.", "check": "Label the particles A, B and C. The pairs AB, AC and BC each contribute once. For N particles this gives N(N − 1)/2, with no interaction shift for a single particle.", "paper": "Thermodynamics of an one-dimensional ideal gas with fractional exclusion statistics", "model": "GPT-4.1 Mini", "line": 130, "arxiv": "cond-mat/9404096v1"},
+{"field": "Quantum mechanics", "question": "Can a change of coordinates remove a driving force?", "note": "The review describes two transformations that simplify the equations for a quantum oscillator pushed by an external force.", "check": "Switch off the force and set the initial displacement and momentum shift to zero. The evolution should reduce to that of the unforced oscillator, up to an overall phase.", "paper": "Unitary approach to the quantum forced harmonic oscillator", "model": "Gemini 3.1 Flash Lite", "line": 201, "arxiv": "1409.0236v1"},
+{"field": "Special relativity", "question": "Do different observers need the same speed law?", "note": "The review argues that combining two changes of reference frame requires one shared constant in the velocity law.", "check": "Perform two successive changes of frame and compare the result with a single one. The shared constant must agree for both steps. Its numerical value still needs physical input.", "paper": "Nothing but Relativity", "model": "Gemini 3 Flash Preview", "line": 274, "arxiv": "physics/0302045v1"},
+{"field": "Analytical mechanics", "question": "What changes when we stop ignoring the string’s mass?", "note": "The AI traces how the moving string affects both the inertia of the system and the gravitational pull on each side.", "check": "Let the string density approach zero while keeping the pulley’s inertia fixed. The string terms disappear, but the rotating wheel still resists acceleration.", "paper": "Atwood's machine with a massive string", "model": "GPT-4.1 Mini", "line": 124, "arxiv": "1710.01263v1"},
+{"field": "Statistical mechanics", "question": "Can we count every possible state of a magnet chain?", "note": "The review groups spin arrangements by the directions of the first and last magnets.", "check": "Fix the ends of a four-spin chain. Each of the four endpoint choices leaves four possible interiors. That covers all 16 arrangements exactly once.", "paper": "Solving the one-dimensional Ising chain via mathematical induction: An intuitive approach to the transfer matrix", "model": "GPT-4.1 Mini", "line": 186, "arxiv": "1907.11701v1"},
+{"field": "Newtonian mechanics", "question": "Can two collisions be treated independently?", "note": "The AI notes that the model adds the elastic energies stored at two contacts and neglects the time needed for waves to cross each sphere.", "check": "Compare contact duration with the travel time of an elastic wave across the middle sphere. If those times are comparable, test the contact model against a wave calculation.", "paper": "The Hertz contact in chain elastic collisions", "model": "Gemini 3.1 Flash Lite", "line": 237, "arxiv": "physics/0402036v1"},
+{"field": "Analytical mechanics", "question": "How much slower is a pendulum with a wide swing?", "note": "The AI traces the exact period back to conservation of energy. The starting angle enters through the sine of half the angle.", "check": "Evaluate the period integral for a 90° release and compare it with the small-angle period. The ideal pendulum takes about 18% longer per swing.", "paper": "An accurate formula for the period of a simple pendulum oscillating beyond the small-angle regime", "model": "GPT-4.1 Mini", "line": 122, "arxiv": "physics/0510206v3"},
+{"field": "Hamiltonian mechanics", "question": "Does a moving system preserve area in phase space?", "note": "The review follows the paper’s argument that Hamiltonian evolution preserves the relation between positions and momenta.", "check": "Take a small rectangle of initial positions and momenta for a free particle. After a fixed time it becomes a parallelogram. Its area stays the same even as its shape changes.", "paper": "Steppingstones in Hamiltonian dynamics", "model": "GPT-4.1 Mini", "line": 261, "arxiv": "physics/0310140v2"},
+{"field": "Special relativity", "question": "Can everyday speeds determine the high-speed energy law?", "note": "The AI asks whether the proposed forms of momentum and energy uniquely determine their dependence on speed.", "check": "Add a term proportional to the fourth power of speed to a low-speed energy formula. It leaves the leading quadratic term intact. Test the modified formula against collision data in different frames.", "paper": "Elementary derivation of the expressions of momentum and energy in special relativity", "model": "GPT-4.1 Mini", "line": 86, "arxiv": "1504.07287v2"},
+{"field": "Statistical mechanics", "question": "Does an energy shift explain how particles fill states?", "note": "The AI links a shift in the energy spectrum to a proposed description of particle statistics.", "check": "Count the available states in a fixed energy window as particles are added. The shift in total energy alone does not establish how the occupations change.", "paper": "Thermodynamics of an one-dimensional ideal gas with fractional exclusion statistics", "model": "Gemini 3 Flash Preview", "line": 130, "arxiv": "cond-mat/9404096v1"},
+{"field": "Hamiltonian mechanics", "question": "When do quantum equations look classical?", "note": "The review drops a term involving the curvature of the wave’s phase to obtain the classical Hamilton–Jacobi equation.", "check": "Compare the size of the discarded term with the terms kept. A small coefficient alone gives little assurance where the phase changes sharply.", "paper": "The Hamilton-Jacobi Equation: an intuitive approach", "model": "Gemini 3.1 Flash Lite", "line": 605, "arxiv": "1910.09414v1"},
+{"field": "Special relativity", "question": "What if the mirror is light enough to recoil?", "note": "The AI suggests repeating a moving-mirror calculation with the relativistic expression for the mirror’s energy.", "check": "Start with a stationary mirror and let it recoil when it reflects one photon. Compare its gained kinetic energy with the photon’s loss, then increase the mirror mass to isolate the heavy-mirror limit.", "paper": "Reflection from a moving mirror - a simple derivation using the photon model of light", "model": "GPT-4.1 Mini", "line": 61, "arxiv": "1207.0998v2"},
+{"field": "Newtonian mechanics", "question": "Does a ball lose the same fraction of speed on every bounce?", "note": "The AI points out that a fixed rebound ratio predicts a geometric sequence of flight times when drag is negligible.", "check": "Divide each flight time by the one before it. A persistent trend suggests the simple model is missing something, but timing data alone cannot identify the cause.", "paper": "Listening to the coefficient of restitution and the gravitational acceleration of a bouncing ball", "model": "GPT-4.1 Mini", "line": 48, "arxiv": "physics/0210092v1"},
+{"field": "Special relativity", "question": "Why assume that space and time transform linearly?", "note": "The review identifies the paper’s starting point, two general functions that relate observations in different moving frames.", "check": "Translate the same physical interval to a new starting location. A quadratic position term would make the transformed interval depend on where it began. This tests one alternative, without proving full linearity.", "paper": "Nothing but Relativity", "model": "GPT-4.1 Mini", "line": 84, "arxiv": "physics/0302045v1"}
+];
+const fields=[...new Set(readings.map(r=>r.field))].sort();
+fields.forEach(name=>$('area').add(new Option(name,name)));
+function refreshReadings(){
+  const term=$('term').value.trim().toLowerCase(), field=$('area').value;
+  const list=readings.filter(r=>(!field||field===r.field)&&
+    [r.question,r.note,r.check,r.paper,r.field,r.model,r.arxiv].join(' ').toLowerCase().includes(term));
+  const total=new Set(list.map(r=>r.arxiv)).size;
+  $('clearFilters').hidden=!(term||field);
+  $('matches').textContent=list.length?list.length+' review'+(list.length===1?'':'s')+' · '+total+' paper'+(total===1?'':'s'):'No matches. Try another term.';
+  const el=(tag,txt)=>{const node=document.createElement(tag);node.textContent=txt;return node};
+  const rows=list.map(r=>{
+    const row=el('details',''),summary=el('summary','');
+    summary.append(el('small',r.field),r.question);
+    const body=el('div','');body.className='reading';
+    const note=el('p',''),test=el('p','');
+    note.append(el('b','AI note'),document.createElement('br'),r.note);
+    test.append(el('b','How to check'),document.createElement('br'),r.check);
+    const link=el('a',r.paper+' ↗');
+    link.href='https://arxiv.org/abs/'+r.arxiv;link.target='_blank';link.rel='noopener noreferrer';
+    body.append(note,test,link,el('small',r.model+' · TeX line '+r.line+' · arXiv '+r.arxiv));
+    row.append(summary,body);
+    return row;
+  });
+  $('entries').replaceChildren(...rows);
+}
+$('area').onchange=refreshReadings;
+$('term').oninput=refreshReadings;
+$('clearFilters').onclick=()=>{$('term').value='';$('area').value='';refreshReadings();$('term').focus()};
+refreshReadings();
+const titles={galaxy:'Trace a premise',period:'Test a limit',slits:'Reproduce a finding',archive:'Review archive',chain:'Opening the ring',bounce:'Questioning an AI prediction',about:'How it works',study:'Blind pilot · Benchmark 04',source:'Source & method',math:'Reproduce the calculation'};
+document.querySelectorAll('[data-page]').forEach(button=>button.onclick=()=>{
+  stop();draw();
+  const id=button.dataset.page;
+  document.querySelectorAll('.details').forEach(el=>el.hidden=el.id!==id);
+  $('dialogTitle').textContent=titles[id];
+  if(!$('info').open)$('info').showModal();
+  $('info').scrollTop=0;$('close').focus();
+});
+$('close').onclick=()=>$('info').close();
+$('info').addEventListener('click',e=>{if(e.target===$('info'))$('info').close()});
+setup();
+
+// The short tour uses saved reviews. The diagrams are local worked examples.
+const modes=[...document.querySelectorAll('[data-mode]')];
+const explanations=[
+  $('modeNote').textContent,
+  'Change a premise and specify what stays fixed. What happens if we remove one link between magnets but keep their strengths unchanged?',
+  'Check the original argument and investigate a variation. Can we recover the paper’s gravity estimate, and what data would we need to account for air resistance?'
+];
+modes.forEach((mode,i)=>mode.onclick=()=>{
+  modes.forEach(item=>item.setAttribute('aria-pressed',String(item===mode)));
+  $('modeNote').textContent=explanations[i];
+});
+const selectors=[...document.querySelectorAll('[data-case]')];
+const tour=selectors.map(button=>$(button.getAttribute('aria-controls')));
+const actions=tour.map(section=>section.querySelector('.action'));
+const ringIndex=tour.indexOf($('spinStory'));
+const initialLabels=actions.map(b=>b.firstChild.data);
+const opened=tour.map(()=>false);
+let selected=0,flipped=false,bounceFrame=0;
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const chainState=(open,flip)=>({count:open?5:6,cost:flip?(open?2:4):0});
+const estimate=(height,referenceTime)=>8*height/referenceTime**2;
+function drawRing(){
+  const open=opened[ringIndex];
+  const pts=Array.from({length:6},(_,i)=>{
+    const angle=(i-1)*Math.PI/3;
+    return [240+126*Math.cos(angle),152+126*Math.sin(angle)];
+  });
+  const {cost}=chainState(open,flipped);
+  const links=pts.map(([x,y],i)=>{
+    const [u,v]=pts[(i+1)%6];
+    const style=i===5&&open?'broken':(i===5||i===0&&flipped)?'highlight':'';
+    return '<path class="link '+style+'" d="M'+x+' '+y+' L'+u+' '+v+'"/>';
+  }).join('');
+  const spins=pts.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')">'+
+    (i===0?'<circle r="35" fill="none" stroke="'+wine+'" stroke-width="1.6" stroke-dasharray="3 3"/>':'')+
+    '<use href="#compass" transform="rotate('+(i===0&&flipped?180:0)+')"/></g>').join('');
+  const num=open?'1 neighbour':'2 neighbours';
+  $('magnets').innerHTML=links+
+    (open?'<path d="M230 32l7 19m4-19 7 19" stroke="'+wine+'" stroke-width="3"/>':'')+
+    spins+'<text class="ringCount" x="240" y="151" text-anchor="middle">'+num+'</text>'+
+    '<text class="hint" x="240" y="176" text-anchor="middle">'+(flipped?cost/2+' opposed pair'+(cost===2?'':'s'):'at the marked spin')+'</text>';
+  $('toggleBond').hidden=!open;$('ringCaption').hidden=open;
+  $('flip').textContent=flipped?'Flip it back':'Flip the marked magnet';
+  $('magnetDrawing').setAttribute('aria-label',(open?'An open chain':'A closed ring')+' of six spins. The marked spin has '+num+' and points '+(flipped?'down':'up')+'.');
+}
+function periodError(degrees){
+  const a=Math.cos(degrees*Math.PI/360);
+  let x=1,y=a;
+  for(let n=0;n<10;n++)[x,y]=[(x+y)/2,Math.sqrt(x*y)];
+  const shortcut=a===1?1:-Math.log(a)/(1-a);
+  return 100*Math.abs(shortcut*x-1);
+}
+function slitValues(w){
+  const contrast=2*Math.sqrt(w*(1-w));
+  const p=y=>1+contrast*Math.cos(2*Math.PI*y);
+  let integral=0;
+  for(let n=0;n<512;n++){
+    const y=(n+.5)/1024;
+    integral+=(p(y)-p(y+.5))**2/512;
+  }
+  return [contrast,integral,4*w*(1-w)];
+}
+function illustrate(id,show){
+  const control=$(id+'Range'), value=Number(control.value);
+  const label=(x,y,t,color='var(--ink)',size=20)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-size="'+size+'">'+t+'</text>';
+  const line=(x,y,u,v,c,width=2)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+width+'"/>';
+  const burgundy='var(--wine)',green='var(--teal)';
+  let picture='',result='',unit='';
+  if(id==='galaxy'){
+    const d=value/100;
+    unit=d.toFixed(2)+'×';
+    const stars=(x,r,color)=>Array.from({length:335},(_,k)=>{
+      const a=k*2.4,b=r*(k/335)**1.5;
+      return '<circle cx="'+(x+b*Math.cos(a))+'" cy="'+(138+b*Math.sin(a)*.78)+'" r="'+(k%4===0?1.9:1.1)+'" fill="'+color+'" opacity=".72"/>';
+    }).join('');
+    const end=100+150*d;
+    picture=label(100,39,'Host galaxy')+label(end,39,'Satellite')+stars(100,91,green)+stars(end,56/(show?d:1),burgundy)
+      +line(100,225,end,225,'#968a75')+line(100,219,100,231,'#968a75')+line(end,219,end,231,'#968a75')
+      +label((100+end)/2,250,'Distance × '+unit.slice(0,-1));
+    result=show?'Relative size × '+(1/d).toFixed(2)+'   ·   Internal speed × '+unit.slice(0,-1):'What determines the satellite’s size?';
+  }else if(id==='period'){
+    unit=value+'°';
+    const a=value*Math.PI/180,point=t=>[240+128*Math.sin(t),137+128*Math.cos(t)];
+    const arc=Array.from({length:121},(_,k)=>point(-a+2*a*k/120).join(',')).join(' ');
+    const [x,y]=point(a);
+    picture='<polyline points="'+arc+'" fill="none" stroke="#858585" stroke-width="1.6" stroke-dasharray="4 4"/>'+
+      line(240,137,240,265,'#aaa',1)+line(240,137,x,y,'#111',2.5)+
+      '<circle cx="240" cy="137" r="5" fill="#111"/><circle cx="'+x+'" cy="'+y+'" r="15" fill="#111"/>'+
+      label(240,96,unit,'#111',24);
+    const err=periodError(value);
+    result=show?'Period error '+err.toFixed(3)+'%  ·  '+(err<=.25?'within':'above')+' 0.25%':'How close is the shortcut?';
+  }else{
+    unit=value+'%';
+    const [c,sum,stated]=slitValues(value/100);
+    picture=label(240,40,'Interference pattern')+Array.from({length:400},(_,k)=>{
+      const f=(1+c*Math.cos(k*Math.PI/40))/2;
+      return '<rect x="'+(40+k)+'" y="62" width="1.1" height="82" fill="#253e3d" opacity="'+f+'"/>';
+    }).join('');
+    for(const [i,n,col,title] of [[0,sum,burgundy,'Integral'],[1,stated,green,'Paper']]){
+      const y=191+i*46;
+      picture+=label(77,y+6,title)+line(135,y,382,y,'#e1dbc9',12)+line(135,y,135+(show||i?n:0)*123,y,col,12)+label(424,y+6,show||i?n.toFixed(2):'?',col);
+    }
+    result=show?(stated?'The integral gives twice the stated value.':'Both vanish for a single path.'):'Do the two values agree?';
+  }
+  $(id+'Value').textContent=unit;
+  const svg=$(id+'Drawing');
+  svg.innerHTML=picture+label(240,293,result,burgundy,19);
+  svg.setAttribute('aria-label',unit+' · '+result);
+}
+for(const input of document.querySelectorAll('.probe input')){
+  const i=tour.indexOf(input.closest('.sample'));
+  input.oninput=()=>illustrate(input.id.replace('Range',''),opened[i]);
+}
+function changeOutcome(i,show){
+  opened[i]=show;
+  $('answer'+i).hidden=!show;
+  if(show){
+    actions[i].removeAttribute('aria-expanded');
+    actions[i].setAttribute('aria-controls',tour[(i+1)%tour.length].id);
+  }else{
+    actions[i].setAttribute('aria-expanded','false');
+    actions[i].setAttribute('aria-controls','answer'+i);
+  }
+  actions[i].firstChild.data=show?(i===tour.length-1?'Back to the start ':'Next example '):initialLabels[i];
+  if(tour[i]===$('pulleyStory')){
+    $('gramReadout').textContent=show?(computed*1000).toFixed(2)+' g':'84 g?';
+    $('highlightCord').setAttribute('stroke-dashoffset',show?'0':'1');
+    if(show&&!reduced())$('highlightCord').animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:700});
+  }else if(i===ringIndex)drawRing();
+  else if(tour[i].querySelector('.probe'))illustrate(tour[i].id.replace('Story',''),show);
+  else{
+    $('signalTwo').setAttribute('visibility',show?'visible':'hidden');
+    $('recordTitle').textContent=show?'Same fit, same estimate':'One set of timings';
+    $('compareLabel').textContent=show?'Both give '+estimate(.794,.804).toFixed(2)+' m/s²':'Time between impacts';
+  }
+}
+function choose(i,focus=false){
+  cancelAnimationFrame(bounceFrame);
+  selected=i;
+  tour.forEach((el,k)=>{
+    el.hidden=k!==i;
+    selectors[k].setAttribute('aria-pressed',String(k===i));
+  });
+  if(tour[i]===$('ballStory'))playBounce(false);
+  if(focus){
+    selectors[i].focus({preventScroll:true});
+    selectors[i].scrollIntoView({block:'nearest'});
+  }
+}
+selectors.forEach((b,i)=>b.onclick=()=>choose(i));
+actions.forEach((b,i)=>b.onclick=()=>{
+  if(opened[i]){
+    if(i===tour.length-1)$('homeButton').click();
+    else choose(i+1,true);
+    return;
+  }
+  changeOutcome(i,!opened[i]);
+  if(tour[i]===$('ballStory'))playBounce(false);
+});
+$('toggleBond').onclick=()=>{changeOutcome(ringIndex,false);actions[ringIndex].focus({preventScroll:true})};
+$('flip').onclick=()=>{flipped=!flipped;drawRing()};
+$('miniWheel').innerHTML='<use href="#rim"/><use href="#hub"/>';
+// Equal horizontal increments represent equal times. A bounce has a parabolic
+// trajectory in this height/time schematic, with each flight shortened by e.
+const epsilon=.9544;
+const flights=[1,2,3,4].map(n=>epsilon**n);
+const widthScale=406/(.5+flights.reduce((sum,v)=>sum+v,0));
+const impacts=[36+.5*widthScale];
+let arc='M36 51 Q'+(36+.25*widthScale)+' 51 '+impacts[0]+' 171';
+for(const ratio of flights){
+  const prev=impacts.at(-1),end=prev+widthScale*ratio;
+  arc+=' Q'+(prev+end)/2+' '+(171-240*ratio*ratio)+' '+end+' 171';
+  impacts.push(end);
+}
+$('bounceArc').setAttribute('d',arc);
+$('impacts').innerHTML=impacts.map(x=>'<path d="M'+x+' 181v82" stroke="#bdb29c" stroke-dasharray="2 4"/><circle cx="'+x+'" cy="182" r="3" fill="'+wine+'"/>').join('');
+const pulse='M35 0 '+impacts.map(x=>'L'+(x-9)+' 0l3-5 3 14 3-24 3 28 3-16 3 3').join(' ')+' H456';
+$('signalOne').innerHTML='<path class="signal" transform="translate(0 218)" d="'+pulse+'"/>';
+$('signalTwo').innerHTML='<path class="compare" transform="translate(0 253)" d="'+pulse+'"/>';
+function playBounce(explicit){
+  cancelAnimationFrame(bounceFrame);
+  const start=performance.now();
+  function advance(now){
+    const f=Math.min(1,Math.max(0,(now-start)/3000));
+    const x=36+406*f;
+    let y=51+120*((x-36)/(impacts[0]-36))**2;
+    if(x>=impacts[0]){
+      const i=flights.findIndex((_,n)=>x<=impacts[n+1]);
+      if(i<0)y=171;
+      else{
+        const u=(x-impacts[i])/(impacts[i+1]-impacts[i]);
+        y=171-480*flights[i]**2*u*(1-u);
+      }
+    }
+    $('bouncing').setAttribute('cx',x);
+    $('bouncing').setAttribute('cy',y);
+    if(f<1)bounceFrame=requestAnimationFrame(advance);
+  }
+  if(reduced()&&!explicit)advance(start+3000);
+  else bounceFrame=requestAnimationFrame(advance);
+}
+$('replayBall').onclick=()=>playBounce(true);
+function switchLab(on){
+  stop();cancelAnimationFrame(bounceFrame);
+  $('lab').hidden=!on;$('overview').hidden=on;
+  $('back').hidden=!on;
+  $('footerMethod').hidden=!on;
+  if(on)chapter(0);
+  else{
+    choose(selected);
+    $('overview').querySelector('h1').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+$('back').onclick=()=>switchLab(false);
+$('fullLab').onclick=()=>switchLab(true);
+$('homeButton').onclick=()=>{
+  flipped=false;selected=0;
+  document.querySelectorAll('.probe input').forEach(el=>el.value=el.defaultValue);
+  actions.forEach((b,i)=>changeOutcome(i,false));
+  $('review').hidden=true;$('mass').setAttribute('aria-expanded','false');
+  $('inspect').firstChild.data='Reveal the review ';$('height').value=2;
+  slow=false;$('speed').setAttribute('aria-pressed','false');
+  switchLab(false);
+};
+actions.forEach((b,i)=>changeOutcome(i,false));
+
+</script>
+</body>
+</html>
