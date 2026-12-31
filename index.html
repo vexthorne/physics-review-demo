@@ -275,6 +275,12 @@ td:not(:first-child){font:21px var(--serif)}
 @media(max-width:1100px){.choices .verb{display:block}}
 @media(max-width:900px){.choices button:nth-child(n+4){border-top:1px solid var(--line)}.choices button{padding:9px 3px}}
 @media(max-width:540px){.probe figcaption label{font-size:14px}.probe figcaption input{max-width:43%}.probe figcaption output{font-size:15px}.choices button{font-size:16px;gap:2px}.choices button>span:first-child{font-size:10px}}
+#periodStory .probe figcaption{flex-wrap:nowrap;gap:9px}
+#periodStory .probe input{width:0;min-width:24px}
+#periodStory .probe output{min-width:2.5em}
+#periodStory .probe button{min-width:48px;justify-content:center}
+#introPulley .filament{stroke:#263630;stroke-width:2.6}
+@media(max-width:365px){#periodStory .probe figcaption{gap:5px;padding-inline:6px}#periodStory .probe label{font-size:12px}}
 </style>
 </head>
 <body>
@@ -286,11 +292,27 @@ td:not(:first-child){font:21px var(--serif)}
 <linearGradient id="wheel" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#81592c"/><stop offset=".23" stop-color="#f1d397"/><stop offset=".37" stop-color="#bf8b42"/><stop offset=".53" stop-color="#805124"/><stop offset=".72" stop-color="#eec781"/><stop offset="1" stop-color="#816036"/></linearGradient>
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#817c6c" stroke-width="1"/></pattern>
 <radialGradient id="cap" cx=".32" cy=".24" r=".75"><stop stop-color="#fff0bf"/><stop offset=".54" stop-color="#cb9947"/><stop offset="1" stop-color="#6c4829"/></radialGradient>
-<g id="support"><path d="M-66-95H66 M0-95V0" fill="none" stroke="#111" stroke-width="3"/></g>
-<g id="rim"><circle r="70" fill="#f5f1e6" stroke="#111" stroke-width="3"/><path d="M0-69V0" stroke="#111" stroke-width="2"/></g>
-<g id="hub"><circle r="7" fill="#111"/></g>
-<g id="weight"><path d="M0 0V18" stroke="#111" stroke-width="3"/><rect x="-29" y="17" width="58" height="58" rx="2" fill="#111"/></g>
-</defs></svg>
+<g id="support">
+<path d="M-76-108H76V-96H-76Z" fill="url(#hatch)"/>
+<path d="M-76-96H76 M0-96V0" fill="none" stroke="#202622" stroke-width="3.5"/>
+</g>
+<g id="rim" stroke="#243531" fill="#f6f1e5">
+<circle r="69" stroke-width="3"/><circle r="61" stroke-width="1.5"/>
+<circle r="53" fill="none" stroke-dasharray="1.4 6.925" stroke-width="3"/>
+<path d="M-7-13L-19-42Q0-51 19-42L7-13Q0-16-7-13Z" transform="rotate(0)" stroke-width="1.4" fill="#17665f" fill-opacity=".11"/>
+<path d="M-7-13L-19-42Q0-51 19-42L7-13Q0-16-7-13Z" transform="rotate(60)" stroke-width="1.4" fill="#17665f" fill-opacity=".11"/>
+<path d="M-7-13L-19-42Q0-51 19-42L7-13Q0-16-7-13Z" transform="rotate(120)" stroke-width="1.4" fill="#17665f" fill-opacity=".11"/>
+<path d="M-7-13L-19-42Q0-51 19-42L7-13Q0-16-7-13Z" transform="rotate(180)" stroke-width="1.4" fill="#17665f" fill-opacity=".11"/>
+<path d="M-7-13L-19-42Q0-51 19-42L7-13Q0-16-7-13Z" transform="rotate(240)" stroke-width="1.4" fill="#17665f" fill-opacity=".11"/>
+<path d="M-7-13L-19-42Q0-51 19-42L7-13Q0-16-7-13Z" transform="rotate(300)" stroke-width="1.4" fill="#17665f" fill-opacity=".11"/>
+<circle cy="-65" r="4.5" fill="#8b283b" stroke="none"/></g>
+<g id="hub"><circle r="11" fill="#f6f1e5" stroke="#202622" stroke-width="2.5"/><circle r="5" fill="#202622"/></g>
+<g id="weight">
+<path d="M0 0V9M-8 17a8 8 0 1 1 16 0" stroke="#202622" stroke-width="2.7" fill="none"/>
+<path d="M-29 22L-23 16H23L29 22V69L24 74H-24L-29 69Z" fill="currentColor" stroke="#202622" stroke-width="1.4"/>
+<path d="M-28 24H28M-28 66H28" stroke="#f6f1e5" stroke-width="1.4"/>
+<rect x="-25" y="28" width="50" height="34" fill="url(#massHatch)"/></g>
+<pattern id="massHatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#fff" opacity=".2"/></pattern></defs></svg>
 <div class="shell">
 <header>
 <div id="home"><button class="brand" id="homeButton" aria-label="Physics Review, restart demo"><svg id="seal" viewBox="-26 -26 52 52" aria-hidden="true"></svg><span>Physics <i>Review</i></span></button><button id="back" hidden>← All examples</button></div>
@@ -399,21 +421,21 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="actions"><button class="primary action" aria-controls="answer4">Check the calculation <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="source">See the source</button></div>
 </div>
 <figure class="plate">
-<svg id="introPulley" viewBox="0 0 480 300" role="img" aria-label="Two black weights hang from a pulley. The string wraps around half the wheel.">
-<g transform="translate(240 99)">
-<g transform="scale(.89)"><use href="#support"/></g>
-<path class="filament" d="M-64 104V0 A64 64 0 0 1 64 0V104"/>
-<g id="miniWheel" transform="scale(.89)"></g>
-<use href="#weight" transform="translate(-64 104) scale(1.12)"/>
-<use href="#weight" transform="translate(64 104) scale(.89)"/>
-<path class="dist" d="M-72 68h-35l-19-19h-66M74 -11h28l22-26h70"/>
-<text x="-193" y="39" class="label">String</text><text x="123" y="-46" class="label">Pulley</text>
-<text id="gramReadout" class="massValue" x="-194" y="79">84 g?</text>
-<path id="highlightCord" d="M-64 104V0 A64 64 0 0 1 64 0V104" stroke="#8b283b" fill="none" stroke-width="3.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-</g>
-</svg>
-<figcaption><span>Atwood’s machine</span><button id="fullLab">Run the experiment <svg class="icon"><use href="#arrow"/></svg></button></figcaption>
-</figure>
+<svg id="introPulley" viewBox="0 0 480 310" role="img" aria-label="A 200 gram mass descends as a 100 gram mass rises. The wheel is enlarged for clarity.">
+<g transform="translate(240 79)">
+<g transform="scale(.68)"><use href="#support"/><g id="miniWheel"><use href="#rim"/></g><use href="#hub"/></g>
+<path id="miniCord" class="filament"/>
+<path id="highlightCord" stroke="#8b283b" fill="none" stroke-width="3.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+<g id="heavy"><use href="#weight" color="#8b283b" transform="scale(.81)"/><text x="-42" y="43" text-anchor="end" fill="#8b283b">200 g</text></g>
+<g id="light"><use href="#weight" color="#17665f" transform="scale(.65)"/><text x="39" y="36" fill="#17665f">100 g</text></g>
+<path d="M-54 26H-88L-110 4H-184" class="dist"/>
+<text x="-184" y="-6" class="label">String mass</text><text id="gramReadout" class="massValue" x="-184" y="34">84 g?</text>
+<path class="dist" d="M63 0H88L106-18H179"/>
+<text x="106" y="-27" class="label">Fall time</text><text id="dropTime" x="106" y="12" fill="#17665f" style="font-size:23px;font-variant-numeric:tabular-nums"></text>
+<g stroke="#827e70" stroke-width="1"><path d="M-5 66h12"/><path d="M-5 73.5h6"/><path d="M-5 81h6"/><path d="M-5 88.5h6"/><path d="M-5 96h6"/><path d="M-5 103.5h12"/><path d="M-5 111h6"/><path d="M-5 118.5h6"/><path d="M-5 126h6"/><path d="M-5 133.5h6"/><path d="M-5 141h12"/><path d="M-5 148.5h6"/><path d="M-5 156h6"/><path d="M-5 163.5h6"/><path d="M-5 171h6"/><path d="M-5 178.5h12"/><path d="M-5 186h6"/><path d="M-5 193.5h6"/><path d="M-5 201h6"/><path d="M-5 208.5h6"/><path d="M-5 216h12"/></g>
+<path id="dropPointer" d="M-21 -4L-11 0L-21 4Z" fill="#8b283b"/>
+</g></svg>
+<figcaption><button id="dropPlay">Release weights</button><button id="fullLab">Run the experiment <svg class="icon"><use href="#arrow"/></svg></button></figcaption></figure>
 </section>
 <section class="sample" id="periodStory" aria-labelledby="periodTitle" hidden>
 <div class="story">
@@ -427,7 +449,7 @@ td:not(:first-child){font:21px var(--serif)}
 </div>
 <figure class="plate probe">
 <svg id="periodDrawing" viewBox="0 0 480 310" role="img"></svg>
-<figcaption><label for="periodRange">Release angle</label><input type="range" id="periodRange" min="0" max="150" value="90"><output id="periodValue" for="periodRange"></output></figcaption>
+<figcaption><label for="periodRange">Release angle</label><input type="range" id="periodRange" min="0" max="150" value="90"><output id="periodValue" for="periodRange"></output><button id="swingPlay">Swing</button></figcaption>
 </figure>
 </section>
 </main>
@@ -686,7 +708,7 @@ function builtRig(i){
     const x=side?r:-r, k=side?.79:1, sign=side?1:-1;
     const id=i+'-'+side;
     ropes+='<line id="cord'+id+'" x1="'+x+'" x2="'+x+'" stroke="#111" stroke-width="3"/>';
-    weights+='<g id="bob'+id+'"><g transform="scale('+(k*body)+')"><use href="#weight"/></g>';
+    weights+='<g id="bob'+id+'"><g transform="scale('+(k*body)+')"><use href="#weight" color="'+(side?teal:wine)+'"/></g>';
     if(!pair)weights+='<g transform="translate('+(sign*37)+' '+(k*48)+')"><path d="M0 0h'+(sign*23)+'" stroke="#736f62"/><text x="'+(sign*30)+'" y="6" text-anchor="'+(side?'start':'end')+'" class="number">'+(side?'100':'200')+' g</text></g>';
     weights+='</g>';
   }
@@ -924,6 +946,86 @@ function slitValues(w){
   }
   return [contrast,integral,4*w*(1-w)];
 }
+// Integrate the ideal pendulum in dimensionless time, one period per orbit.
+function pendulumCycle(degrees){
+  const amplitude=degrees*Math.PI/180;
+  let a=1,b=Math.cos(amplitude/2);
+  for(let k=0;k<10;k++)[a,b]=[(a+b)/2,Math.sqrt(a*b)];
+  const period=2*Math.PI/a,dt=period/2048,samples=[amplitude];
+  let theta=amplitude,v=0;
+  for(let j=0;j<2048;j++){
+    v-=dt*Math.sin(theta)/2;
+    theta+=dt*v;
+    v-=dt*Math.sin(theta)/2;
+    samples.push(theta);
+  }
+  return {samples,ratio:1/a};
+}
+let motionFrame=0,activeButton=null,pausedAnimation=null;
+function stopIllustration(){
+  pausedAnimation=null;cancelAnimationFrame(motionFrame);
+  if(activeButton)activeButton.textContent=activeButton.dataset.play;
+  activeButton=null;
+}
+function animatePlate(button,duration,paint,elapsed=0){
+  stopIllustration();
+  const start=performance.now()-elapsed;
+  activeButton=button;
+  button.textContent='Pause';
+  function tick(now){
+    const fraction=Math.max(0,Math.min((now-start)/duration,1));
+    pausedAnimation=()=>animatePlate(button,duration,paint,fraction*duration);
+    paint(fraction);
+    if(fraction<1)motionFrame=requestAnimationFrame(tick);
+    else stopIllustration();
+  }
+  tick(start);
+}
+function dropPreview(play){
+  const s=system(2,opened[tour.indexOf($('pulleyStory'))]?computed:reported);
+  function paint(f){
+    const t=s.finish*f,dy=31*(s.at(t)-2);
+    const path='M-49 '+(96+dy)+'V0 A49 49 0 0 1 49 0V'+(96-dy);
+    $('miniCord').setAttribute('d',path);
+    $('highlightCord').setAttribute('d',path);
+    $('heavy').setAttribute('transform','translate(-49 '+(96+dy)+')');
+    $('light').setAttribute('transform','translate(49 '+(96-dy)+')');
+    $('dropPointer').setAttribute('transform','translate(0 '+(132+dy)+')');
+    $('miniWheel').setAttribute('transform','rotate('+(-dy*180/(Math.PI*49))+')');
+    $('dropTime').textContent=t.toFixed(3)+' s';
+  }
+  if(play)animatePlate($('dropPlay'),s.finish*2500,paint);
+  else paint(0);
+}
+function swingPreview(play){
+  const angle=Number($('periodRange').value);
+  const cycle=pendulumCycle(angle);
+  $('swingPlay').disabled=!angle;
+  function paint(f){
+    const theta=cycle.samples[Math.round(f*2048)];
+    $('swingArm').setAttribute('transform','rotate('+(-theta*180/Math.PI)+' 240 137)');
+  }
+  if(play&&angle)animatePlate($('swingPlay'),2600*cycle.ratio*2,f=>paint((f*2)%1));
+  else paint(0);
+}
+for(const [name,play] of [['dropPlay',dropPreview],['swingPlay',swingPreview]]){
+  const btn=$(name);
+  btn.dataset.play=btn.textContent;
+  btn.onclick=()=>{
+    if(activeButton!==btn)return play(true);
+    if(btn.textContent==='Resume')return pausedAnimation();
+    cancelAnimationFrame(motionFrame);
+    btn.textContent='Resume';
+  };
+}
+function startPreview(automatic=true){
+  stopIllustration();
+  const play=automatic&&!reduced();
+  if(tour[selected]===$('periodStory'))swingPreview(play);
+  if(tour[selected]===$('pulleyStory'))dropPreview(play);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopIllustration()});
+$('info').addEventListener('beforetoggle',stopIllustration);
 function illustrate(id,show){
   const control=$(id+'Range'), value=Number(control.value);
   const label=(x,y,t,color='var(--ink)',size=20)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-size="'+size+'">'+t+'</text>';
@@ -947,10 +1049,23 @@ function illustrate(id,show){
     const a=value*Math.PI/180,point=t=>[240+128*Math.sin(t),137+128*Math.cos(t)];
     const arc=Array.from({length:121},(_,k)=>point(-a+2*a*k/120).join(',')).join(' ');
     const [x,y]=point(a);
-    picture='<polyline points="'+arc+'" fill="none" stroke="#858585" stroke-width="1.6" stroke-dasharray="4 4"/>'+
-      line(240,137,240,265,'#aaa',1)+line(240,137,x,y,'#111',2.5)+
-      '<circle cx="240" cy="137" r="5" fill="#111"/><circle cx="'+x+'" cy="'+y+'" r="15" fill="#111"/>'+
-      label(240,96,unit,'#111',24);
+    const ghosts=Array.from({length:13},(_,k)=>{
+      const [u,v]=point(a*Math.cos(k*Math.PI/12));
+      return '<circle cx="'+u+'" cy="'+v+'" r="'+(k%12?3:13)+'" stroke="#17665f" fill="'+(k%12?'#17665f':'none')+'" opacity=".45"/>';
+    }).join('');
+    const scaleMarks=Array.from({length:31},(_,k)=>{
+      const t=(k-15)*Math.PI/18;
+      const [u,v]=point(t);
+      const d=k%3===0?11:5;
+      return line(u+5*Math.sin(t),v+5*Math.cos(t),u+(5+d)*Math.sin(t),v+(5+d)*Math.cos(t),'#95988a',1);
+    }).join('');
+    picture=scaleMarks+'<path d="M240 137 L'+arc.replaceAll(' ',' L')+' Z" fill="#17665f" opacity=".045"/>'+
+      '<polyline points="'+arc+'" fill="none" stroke="#17665f" stroke-width="1.8" stroke-dasharray="3 4"/>'+ghosts+
+      line(240,137,240,265,'#a6aa9f',1)+line(240,137,x,y,'#17665f',1.3)+
+      '<g id="swingArm" transform="rotate('+(-value)+' 240 137)">'+line(240,137,240,265,'#202622',2.7)+
+      '<circle cx="240" cy="265" r="14" fill="#8b283b" stroke="#481523" stroke-width="1.5"/><circle cx="240" cy="265" r="11" fill="url(#massHatch)" stroke="#f5f1e6" stroke-width=".9"/></g>'+
+      '<circle cx="240" cy="137" r="7" fill="#f5f1e6" stroke="#202622" stroke-width="2"/><circle cx="240" cy="137" r="3" fill="#202622"/>'+
+      label(49,129,unit,burgundy,23)+label(49,150,'release',green,17);
     const err=periodError(value);
     result=show?'Period error '+err.toFixed(3)+'%  ·  '+(err<=.25?'within':'above')+' 0.25%':'How close is the shortcut?';
   }else{
@@ -973,7 +1088,8 @@ function illustrate(id,show){
 }
 for(const input of document.querySelectorAll('.probe input')){
   const i=tour.indexOf(input.closest('.sample'));
-  input.oninput=()=>illustrate(input.id.replace('Range',''),opened[i]);
+  input.oninput=()=>{illustrate(input.id.replace('Range',''),opened[i]);if(input.id==='periodRange')startPreview(false)};
+  if(input.id==='periodRange')input.onchange=()=>startPreview();
 }
 function changeOutcome(i,show){
   opened[i]=show;
@@ -1006,6 +1122,7 @@ function choose(i,focus=false){
     selectors[k].setAttribute('aria-pressed',String(k===i));
   });
   if(tour[i]===$('ballStory'))playBounce(false);
+  startPreview();
   if(focus){
     selectors[i].focus({preventScroll:true});
     selectors[i].scrollIntoView({block:'nearest'});
@@ -1019,11 +1136,11 @@ actions.forEach((b,i)=>b.onclick=()=>{
     return;
   }
   changeOutcome(i,!opened[i]);
+  startPreview();
   if(tour[i]===$('ballStory'))playBounce(false);
 });
 $('toggleBond').onclick=()=>{changeOutcome(ringIndex,false);actions[ringIndex].focus({preventScroll:true})};
 $('flip').onclick=()=>{flipped=!flipped;drawRing()};
-$('miniWheel').innerHTML='<use href="#rim"/><use href="#hub"/>';
 // Equal horizontal increments represent equal times. A bounce has a parabolic
 // trajectory in this height/time schematic, with each flight shortened by e.
 const epsilon=.9544;
@@ -1065,7 +1182,7 @@ function playBounce(explicit){
 }
 $('replayBall').onclick=()=>playBounce(true);
 function switchLab(on){
-  stop();cancelAnimationFrame(bounceFrame);
+  stop();stopIllustration();cancelAnimationFrame(bounceFrame);
   $('lab').hidden=!on;$('overview').hidden=on;
   $('back').hidden=!on;
   $('footerMethod').hidden=!on;
