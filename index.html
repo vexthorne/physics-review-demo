@@ -191,12 +191,27 @@ td:not(:first-child){font:21px var(--serif)}
 #introPulley text{font-size:18px}
 #introPulley .massValue{font-size:24px;font-weight:bold;fill:var(--wine)}
 #introPulley .dist{stroke:#8e8675;stroke-width:1;fill:none}
-#magnetDrawing .link{stroke:#908168;stroke-width:4;stroke-linecap:round}
-#magnetDrawing .broken{stroke-width:2;stroke-dasharray:4 8;opacity:.45}
-#magnetDrawing .highlight{stroke:var(--wine)}
-#magnetDrawing .active{fill:var(--wine)}
-#magnetDrawing .ringCount{font:italic 25px var(--serif);fill:var(--wine)}
-#magnetDrawing .hint{font:15px var(--sans);fill:#665e53}
+#magnetDrawing .bond{stroke:#57756b;stroke-width:3;stroke-linecap:round;fill:none}
+#magnetDrawing .site{color:var(--teal)}
+#magnetDrawing .marked{color:var(--wine)}
+#magnetDrawing .break{stroke-dasharray:120;stroke-dashoffset:0}
+#magnetDrawing .cut{opacity:0}
+#magnetDrawing.open .cut{opacity:1}
+#magnetDrawing.open .break{stroke-dashoffset:120}
+#magnetDrawing.open .leftEnd{transform:translate(-37px,-12px)}
+#magnetDrawing.open .rightEnd{transform:translate(37px,-12px)}
+#magnetDrawing.open .leftLink{transform:skewX(18.6deg) scaleY(1.115);transform-origin:120px 155px}
+#magnetDrawing.open .rightLink{transform:skewX(-18.6deg) scaleY(1.115);transform-origin:360px 155px}
+#magnetDrawing.flipped .affected{stroke:var(--wine);stroke-width:5}
+#magnetDrawing.flipped .markedArrow{transform:rotate(180deg)}
+#magnetDrawing text{font-family:var(--serif);text-anchor:middle}
+#spinStory figcaption button{min-height:34px}
+@media(prefers-reduced-motion:no-preference){
+ #magnetDrawing .bond,#magnetDrawing .site,#magnetDrawing .markedArrow,#magnetDrawing .cut{transition:transform .58s cubic-bezier(.22,.74,.21,1),stroke .35s,stroke-width .35s,stroke-dashoffset .4s,opacity .36s}
+ #magnetDrawing .markedArrow{transition-timing-function:cubic-bezier(.28,1.35,.48,1)}
+ #magnetDrawing .markedHalo{animation:ringPulse 1.85s ease-in-out 2}
+ @keyframes ringPulse{50%{opacity:.3;transform:scale(1.13)}}
+}
 #ballDrawing .guide{fill:none;stroke:#857768;stroke-width:1.4;stroke-dasharray:5 4}
 #ballDrawing .signal{fill:none;stroke:var(--wine);stroke-width:2}
 #ballDrawing .ballText{font:italic 20px var(--serif);fill:var(--wine)}
@@ -281,6 +296,12 @@ td:not(:first-child){font:21px var(--serif)}
 #periodStory .probe button{min-width:48px;justify-content:center}
 #introPulley .filament{stroke:#263630;stroke-width:2.6}
 @media(max-width:365px){#periodStory .probe figcaption{gap:5px;padding-inline:6px}#periodStory .probe label{font-size:12px}}
+#overview .plate figcaption:has(input){flex-wrap:nowrap;gap:8px}
+#overview figcaption input{width:0;min-width:25px;flex:1;accent-color:var(--wine);cursor:pointer}
+#overview figcaption:has(input) button{min-width:50px;justify-content:center}
+#overview .story .actions{margin-top:13px}
+@media(max-width:540px){#overview .plate figcaption:has(input){padding-inline:7px;gap:5px;font-size:13px}#overview figcaption:has(input) label{font-size:13px}}
+@media(max-width:780px){.sample .story{display:contents}.sample .plate{order:1}.sample .response{order:2;margin:0}.sample .actions{order:3;margin:0!important}.sample .story>h2,.sample .story>.eyebrow{margin:0}}
 </style>
 </head>
 <body>
@@ -288,10 +309,7 @@ td:not(:first-child){font:21px var(--serif)}
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
 <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 </defs><defs>
-<linearGradient id="steel"><stop stop-color="#212f32"/><stop offset=".13" stop-color="#667571"/><stop offset=".27" stop-color="#c1c5b6"/><stop offset=".4" stop-color="#87948b"/><stop offset=".65" stop-color="#4b5c59"/><stop offset=".83" stop-color="#273939"/><stop offset=".95" stop-color="#637470"/><stop offset="1" stop-color="#243030"/></linearGradient>
-<linearGradient id="wheel" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#81592c"/><stop offset=".23" stop-color="#f1d397"/><stop offset=".37" stop-color="#bf8b42"/><stop offset=".53" stop-color="#805124"/><stop offset=".72" stop-color="#eec781"/><stop offset="1" stop-color="#816036"/></linearGradient>
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#817c6c" stroke-width="1"/></pattern>
-<radialGradient id="cap" cx=".32" cy=".24" r=".75"><stop stop-color="#fff0bf"/><stop offset=".54" stop-color="#cb9947"/><stop offset="1" stop-color="#6c4829"/></radialGradient>
 <g id="support">
 <path d="M-76-108H76V-96H-76Z" fill="url(#hatch)"/>
 <path d="M-76-96H76 M0-96V0" fill="none" stroke="#202622" stroke-width="3.5"/>
@@ -336,14 +354,14 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="eyebrow">Modified gravity · Brada &amp; Milgrom</div>
 <h2 id="galaxyTitle">Why would a galaxy shrink as it moves away?</h2>
 <p>In this model, a small galaxy shrinks as it moves away from its host. The AI cites gravity. Which <mark>extra assumption</mark> connects distance to size?</p>
-<div class="response" role="status" id="answer0" hidden>
+<div class="response" role="status" id="answer0">
 <div class="eyebrow">Our derivation</div>
-<p>The paper assumes the external field changes slowly. That keeps size times internal speed nearly constant. Remove that premise and gravity alone leaves the size uncertain.</p></div>
-<div class="actions"><button class="primary action" aria-controls="answer0">Find the missing step <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="galaxy">See the source</button></div>
+<p>The paper assumes the external field changes slowly. Then size × internal speed stays nearly constant. In this regime, doubling the distance halves the size. Remove that premise and gravity alone leaves the size uncertain.</p></div>
+<div class="actions"><button class="quiet" data-page="galaxy">See the source</button></div>
 </div>
 <figure class="plate probe">
 <svg id="galaxyDrawing" viewBox="0 0 480 310" role="img"></svg>
-<figcaption><label for="galaxyRange">Host distance</label><input type="range" id="galaxyRange" min="100" max="200" value="150"><output id="galaxyValue" for="galaxyRange"></output></figcaption>
+<figcaption><label for="galaxyRange">Distance</label><input type="range" id="galaxyRange" min="100" max="200" value="150"><output id="galaxyValue" for="galaxyRange"></output><button id="galaxyPlay">Move</button></figcaption>
 </figure>
 </section>
 <section class="sample" id="slitsStory" aria-labelledby="slitsTitle" hidden>
@@ -351,14 +369,14 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="eyebrow">Quantum physics · Brukner &amp; Zeilinger</div>
 <h2 id="slitsTitle">Where did the factor of two come from?</h2>
 <p>A paper uses bright and dark stripes to measure interference. Both AI reviews flagged a mismatch between <mark>the integral</mark> and its stated value. Can we reproduce it?</p>
-<div class="response" role="status" id="answer1" hidden>
-<div class="eyebrow">Our calculation at equal weights</div>
+<div class="response" role="status" id="answer1">
+<div class="eyebrow">Our derivation</div>
 <p>With equal weights, the printed integral gives 2 and the stated formula gives 1. Adjust the balance to see when the gap disappears. The intended normalization remains open.</p></div>
-<div class="actions"><button class="primary action" aria-controls="answer1">Run the integral <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="slits">See the source</button></div>
+<div class="actions"><button class="quiet" data-page="slits">See the source</button></div>
 </div>
 <figure class="plate probe">
 <svg id="slitsDrawing" viewBox="0 0 480 310" role="img"></svg>
-<figcaption><label for="slitsRange">Left path weight</label><input type="range" id="slitsRange" min="0" max="100" value="50"><output id="slitsValue" for="slitsRange"></output></figcaption>
+<figcaption><label for="slitsRange">Left weight</label><input type="range" id="slitsRange" min="0" max="100" value="50"><output id="slitsValue" for="slitsRange"></output><button id="slitsPlay">Vary</button></figcaption>
 </figure>
 </section>
 <section class="sample" id="ballStory" aria-labelledby="ballTitle" hidden>
@@ -366,70 +384,93 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="eyebrow">Gravity &nbsp; · &nbsp; Aguiar &amp; Laudares, line 96</div>
 <h2 id="ballTitle">Does the AI’s prediction follow?</h2>
 <p>Researchers estimate gravity by timing a ball’s bounces. The AI says air resistance will raise the estimate, but keeps <mark>the same timings</mark> and drop height.</p>
-<div class="response" role="status" id="answer2" hidden>
-<div class="eyebrow">Our check &nbsp; · &nbsp; Missing evidence</div>
-<p>With the same inputs and formula, the estimate <b>stays the same</b>. To test the effect of drag, we need new timings or a model that predicts them.</p>
+<div class="response" role="status" id="answer2">
+<div class="eyebrow">Our derivation</div>
+<p>With the same inputs, <i>g</i> = 8<i>h</i> / T₀² <b>stays the same</b>. To test the effect of drag, we need new timings or a model that predicts them.</p>
 </div>
-<div class="actions"><button class="primary action" aria-controls="answer2">Test the prediction <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="bounce">Read the AI note</button></div>
+<div class="actions"><button class="quiet" data-page="bounce">See the source</button></div>
 </div>
 <figure class="plate">
 <svg id="ballDrawing" viewBox="0 0 480 300" role="img" aria-label="A schematic bounce sequence. The spacing of successive impacts gives the times used to estimate gravity.">
 <defs><radialGradient id="redBall" cx=".31" cy=".22" r=".83"><stop stop-color="#f2b5a2"/><stop offset=".32" stop-color="#b14b4a"/><stop offset=".8" stop-color="#7d2136"/><stop offset="1" stop-color="#451829"/></radialGradient></defs>
-<text x="240" y="27" class="ballText" text-anchor="middle" id="recordTitle">One set of timings</text>
+<text x="240" y="27" class="ballText" text-anchor="middle" id="recordTitle">Same timing input · h = 0.794 m</text>
 <path d="M30 182H450v8H30Z" fill="url(#hatch)"/><path d="M30 182H450" stroke="#554936" stroke-width="1.7"/>
 <path class="guide" id="bounceArc"/>
 <g id="impacts"></g>
 <circle id="bouncing" cx="36" cy="51" r="11" fill="url(#redBall)" stroke="#561a24" stroke-width="1.5"/>
-<g id="signalOne"></g><g id="signalTwo" visibility="hidden"></g>
+<g id="signalOne"></g><g id="signalTwo"></g>
 <text x="240" y="288" text-anchor="middle" class="ballTime" id="compareLabel">Time between impacts</text>
 </svg>
-<figcaption><span>Illustrated timing trace</span><button id="replayBall">Replay the bounces <svg class="icon"><use href="#arrow"/></svg></button></figcaption>
+<figcaption><label for="fitTime">Fitted T₀</label><input type="range" id="fitTime" min="700" max="950" value="804"><output for="fitTime" id="fitValue"></output><button id="replayBall">Bounce</button></figcaption>
 </figure>
 </section>
 <section class="sample" id="spinStory" aria-labelledby="spinTitle" hidden>
 <div class="story">
 <div class="eyebrow">Statistical physics &nbsp; · &nbsp; Wang et al., line 95</div>
 <h2 id="spinTitle">What if we open the ring?</h2>
-<p>Each magnet in this ring has two neighbours. Physics Review suggests removing <mark>one connection</mark>. Would flipping the marked magnet still take the same energy?</p>
-<div class="response" role="status" id="answer3" hidden>
-<div class="eyebrow">Our test of the AI’s suggestion</div>
-<p>The marked magnet now has one neighbour. Flipping it from the aligned position disturbs one pair instead of two, so it costs <b>half the energy</b>.</p>
+<p>Each magnet in this ring has two neighbours. Physics Review suggests removing <mark>one connection</mark>. Would flipping the red magnet still take the same energy?</p>
+<div class="response" role="status" id="answer3">
+<div class="eyebrow">Our derivation</div>
+<p>Opening the ring leaves the red magnet with one neighbour. Flipping it from the aligned position disturbs one pair instead of two, so it costs <b>half the energy</b>. Here <i>J</i> measures the strength of each link.</p>
 </div>
-<div class="actions"><button class="primary action" aria-controls="answer3">Open the ring <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="chain">See the reasoning</button></div>
+<div class="actions"><button class="quiet" data-page="chain">See the source</button></div>
 </div>
 <figure class="plate">
-<svg id="magnetDrawing" viewBox="0 0 480 304" role="img" aria-label="A closed ring of six aligned spins.">
-<defs><linearGradient id="needle" x2="1" y2=".4"><stop stop-color="#65182b"/><stop offset=".5" stop-color="#c05759"/><stop offset="1" stop-color="#7e253b"/></linearGradient>
-<radialGradient id="enamel" cx=".35" cy=".2" r=".85"><stop stop-color="#fffffc"/><stop offset=".8" stop-color="#f5edd8"/><stop offset="1" stop-color="#c3b28d"/></radialGradient>
-<g id="compass"><circle r="29" fill="url(#wheel)" stroke="#51402b" stroke-width="1.6"/><circle r="25" fill="url(#enamel)" stroke="#876e45"/>
-<path d="M-21 0H21M0 -22V22" stroke="#a69777" stroke-width="1"/>
-<path d="M0-22 7 0 0 4-7 0Z" fill="url(#needle)" stroke="#78223a"/><path d="M-7 0 0 22 7 0Z" fill="url(#steel)" stroke="#3c4541"/><circle r="3.5" fill="url(#cap)" stroke="#53432a"/></g>
+<svg id="magnetDrawing" viewBox="0 0 480 310" role="img">
+<defs>
+<g id="spinDisc">
+<circle r="26" fill="#f8f5ec" stroke="currentColor" stroke-width="1.7"/>
+<circle r="22" fill="currentColor"/><circle r="21" fill="url(#massHatch)"/>
+<path d="M-24 0h4M20 0h4M0 -24v4M0 20v4" stroke="#fffaf0" stroke-width="1.5"/>
+</g>
+<path id="spinArrow" d="M0 14V-14M-8-5L0-14L8-5" stroke="#fffaf0" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/>
 </defs>
-<g id="magnets"></g></svg>
-<figcaption><span id="ringCaption">Six linked spins</span><button id="toggleBond" hidden>Reconnect the ends</button><button id="flip">Flip the marked magnet</button></figcaption>
+<circle cx="240" cy="155" r="120" fill="none" stroke="#a8a496" stroke-dasharray="2 6"/>
+<g class="bond">
+<path class="bond leftLink" d="M120 155L180 51"/>
+<path class="bond rightLink affected" d="M360 155L300 51"/>
+<path d="M120 155L180 259H300L360 155"/>
+<path class="bond break affected" d="M180 51H300"/>
+</g>
+<g class="cut" fill="var(--wine)"><text x="240" y="47" font-size="18" font-style="italic">Link removed</text>
+<path d="M229 57h22" stroke="currentColor" stroke-dasharray="2 4"/></g>
+<g transform="translate(180 51)"><g class="site leftEnd"><use href="#spinDisc"/><use href="#spinArrow"/></g></g>
+<g transform="translate(300 51)"><g class="site rightEnd marked">
+<circle class="markedHalo" r="32" stroke="currentColor" stroke-width="1.7" fill="none" stroke-dasharray="3 4"/>
+<use href="#spinDisc"/><g class="markedArrow"><use href="#spinArrow"/></g></g></g>
+<g class="site" transform="translate(120 155)"><use href="#spinDisc"/><use href="#spinArrow"/></g>
+<g class="site" transform="translate(360 155)"><use href="#spinDisc"/><use href="#spinArrow"/></g>
+<g class="site" transform="translate(180 259)"><use href="#spinDisc"/><use href="#spinArrow"/></g>
+<g class="site" transform="translate(300 259)"><use href="#spinDisc"/><use href="#spinArrow"/></g>
+<text x="240" y="112" font-size="20" id="neighbours" fill="var(--teal)"></text>
+<text x="240" y="158" font-size="35" fill="var(--wine)" id="spinCost"></text>
+<path d="M200 171h80" stroke="#b8b3a6"/>
+<text x="240" y="196" font-size="18" fill="#565546" id="spinLabel" font-style="italic"></text>
+</svg>
+<figcaption><button id="toggleBond">Remove link</button><button id="flip">Flip red spin</button></figcaption>
 </figure>
 </section>
 <section class="sample" id="pulleyStory" aria-labelledby="pulleyTitle" hidden>
 <div class="story">
 <div class="eyebrow">Mechanics &nbsp; · &nbsp; Lemos, line 185</div>
-<h2 id="pulleyTitle" hidden>Does the string really weigh 84 grams?</h2>
+<h2 id="pulleyTitle">Does the string really weigh 84 grams?</h2>
 <p>The paper reports <mark>84 g</mark>. Physics Review points back to the string length and mass per metre given just above. Do those numbers agree?</p>
-<div class="response" role="status" id="answer4" hidden>
-<div class="eyebrow">AI finding &nbsp; · &nbsp; Checked against the paper</div>
-<p>The printed values give <b>81.57 g</b>. Rounding may explain the gap. We tried both masses and got the same fall time to one decimal place.</p>
+<div class="response" role="status" id="answer4">
+<div class="eyebrow">Our derivation</div>
+<p>The hanging length plus half the wheel’s circumference gives 20 × (4 + π × 0.025) ≈ <b>81.57 g</b>. Rounding may explain the gap. We tried both masses and got the same fall time to one decimal place.</p>
 </div>
-<div class="actions"><button class="primary action" aria-controls="answer4">Check the calculation <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="source">See the source</button></div>
+<div class="actions"><button class="quiet" data-page="source">See the source</button></div>
 </div>
 <figure class="plate">
 <svg id="introPulley" viewBox="0 0 480 310" role="img" aria-label="A 200 gram mass descends as a 100 gram mass rises. The wheel is enlarged for clarity.">
 <g transform="translate(240 79)">
 <g transform="scale(.68)"><use href="#support"/><g id="miniWheel"><use href="#rim"/></g><use href="#hub"/></g>
 <path id="miniCord" class="filament"/>
-<path id="highlightCord" stroke="#8b283b" fill="none" stroke-width="3.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+<path id="highlightCord" stroke="#8b283b" fill="none" stroke-width="3.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
 <g id="heavy"><use href="#weight" color="#8b283b" transform="scale(.81)"/><text x="-42" y="43" text-anchor="end" fill="#8b283b">200 g</text></g>
 <g id="light"><use href="#weight" color="#17665f" transform="scale(.65)"/><text x="39" y="36" fill="#17665f">100 g</text></g>
 <path d="M-54 26H-88L-110 4H-184" class="dist"/>
-<text x="-184" y="-6" class="label">String mass</text><text id="gramReadout" class="massValue" x="-184" y="34">84 g?</text>
+<text x="-184" y="-6" class="label">String mass</text><text id="gramReadout" class="massValue" x="-184" y="34">81.57 g</text>
 <path class="dist" d="M63 0H88L106-18H179"/>
 <text x="106" y="-27" class="label">Fall time</text><text id="dropTime" x="106" y="12" fill="#17665f" style="font-size:23px;font-variant-numeric:tabular-nums"></text>
 <g stroke="#827e70" stroke-width="1"><path d="M-5 66h12"/><path d="M-5 73.5h6"/><path d="M-5 81h6"/><path d="M-5 88.5h6"/><path d="M-5 96h6"/><path d="M-5 103.5h12"/><path d="M-5 111h6"/><path d="M-5 118.5h6"/><path d="M-5 126h6"/><path d="M-5 133.5h6"/><path d="M-5 141h12"/><path d="M-5 148.5h6"/><path d="M-5 156h6"/><path d="M-5 163.5h6"/><path d="M-5 171h6"/><path d="M-5 178.5h12"/><path d="M-5 186h6"/><path d="M-5 193.5h6"/><path d="M-5 201h6"/><path d="M-5 208.5h6"/><path d="M-5 216h12"/></g>
@@ -442,10 +483,10 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="eyebrow">Mechanics · Lima &amp; Arun</div>
 <h2 id="periodTitle">How far can a simple formula go?</h2>
 <p>A pendulum takes longer to swing through a wider arc. Can a shortcut predict the period to within <mark>0.25%</mark> at 90°?</p>
-<div class="response" role="status" id="answer5" hidden>
-<div class="eyebrow">Our calculation at 90°</div>
-<p>At 90° the error is just under 0.25%. Move the angle past 90° to see how quickly the gap grows. One passing test cannot establish accuracy at every angle.</p></div>
-<div class="actions"><button class="primary action" aria-controls="answer5">Compare the periods <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="period">See the source</button></div>
+<div class="response" role="status" id="answer5">
+<div class="eyebrow">Our derivation</div>
+<p>At 90° the logarithmic formula overshoots the exact period by <b>0.249%</b>. Move the angle past 90° to see how quickly the gap grows. One passing test cannot establish accuracy at every angle.</p></div>
+<div class="actions"><button class="quiet" data-page="period">See the source</button></div>
 </div>
 <figure class="plate probe">
 <svg id="periodDrawing" viewBox="0 0 480 310" role="img"></svg>
@@ -466,17 +507,17 @@ td:not(:first-child){font:21px var(--serif)}
 <p class="lede">A physics paper puts the string’s mass at <b>84 grams</b>. Follow a real Physics Review comment from the printed claim to a test you can run.</p>
 <div class="excerpt">
 <div class="eyebrow">From the paper &nbsp; · &nbsp; TeX line 185</div>
-<blockquote>“it follows that <i>m</i><sub>s</sub> = <i>λ</i> (ℓ + π<i>R</i>) = <mark><button id="mass" aria-controls="review" aria-expanded="false">0.084 kg</button></mark>.”</blockquote>
+<blockquote>“it follows that <i>m</i><sub>s</sub> = <i>λ</i> (ℓ + π<i>R</i>) = <mark>0.084 kg</mark>.”</blockquote>
 <a class="source" href="https://arxiv.org/abs/1710.01263v1" target="_blank" rel="noopener noreferrer">N. A. Lemos, Atwood’s machine with a massive string <svg class="icon"><use href="#ext"/></svg></a>
 </div>
-<div id="review" class="note" hidden>
+<div id="review" class="note">
 <div class="eyebrow">Recorded AI review &nbsp; · &nbsp; Gemini 3.6 Flash</div>
 <h3>“Calculated string mass does not match parameter values”</h3>
 <p>Each metre of string has a mass of 20 grams. Add the 4 metres hanging down to the half circle around the pulley.</p>
 <div class="calc">20 × (4 + π × 0.025) ≈ <strong id="result"></strong></div>
 <small>The printed inputs leave a <span id="difference"></span> gap. Their precision may matter.</small>
 </div>
-<div class="actions"><button id="inspect" class="primary">Reveal the review <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="source">See the inputs</button></div>
+<div class="actions"><button class="quiet" data-page="source">See the source</button></div>
 </section>
 <section class="scene" id="investigate" hidden>
 <h1 tabindex="-1">Does <i>2.43 grams</i><br>change the result?</h1>
@@ -490,7 +531,7 @@ td:not(:first-child){font:21px var(--serif)}
 <div id="timeline" aria-hidden="true"><div class="track"></div><div class="interval"></div><div id="cursor" hidden></div><div class="legend"><span>1.178 s</span><strong id="tinyGap"></strong><span>1.188 s</span></div></div>
 </div>
 <p class="finding">The recalculated system finishes <strong id="smallGap"></strong> earlier. At the paper’s precision, both times round to <b>1.2 seconds</b>.</p>
-<div class="actions"><button class="primary" data-step="2">Change the experiment <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="math">Show the maths</button></div>
+<div class="actions"><button class="quiet" data-page="math">Show the maths</button></div>
 </section>
 <section class="scene" id="explore" hidden>
 <h1 tabindex="-1">When does the<br><i>string</i> matter?</h1>
@@ -503,7 +544,7 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="row"><span>81.57 g string</span><b id="realTime"></b></div>
 </div>
 <p class="finding" aria-live="polite">Gap <strong id="largeGap"></strong> <span id="insight"></span></p>
-<div class="actions"><button class="primary" data-page="about">Inside Physics Review <svg class="icon"><use href="#arrow"/></svg></button><button class="quiet" data-page="math">Show the maths</button></div>
+<div class="actions"><button class="quiet" data-page="math">Show the maths</button></div>
 </section>
 </article>
 <figure>
@@ -685,14 +726,6 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 $('seal').innerHTML=repeat(22,i=>'<ellipse rx="23" ry="11" transform="rotate('+i*8.1818+')" fill="none" stroke="currentColor" stroke-width=".78"/>');
 $('result').textContent=(computed*1000).toFixed(2)+' g';
 $('difference').textContent=((reported-computed)*1000).toFixed(2)+' g';
-function reveal(){
-  $('review').hidden=false;
-  $('mass').setAttribute('aria-expanded','true');
-  $('inspect').firstChild.data='Does it matter? ';
-  $('inspect').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-}
-$('mass').onclick=reveal;
-$('inspect').onclick=()=>{if($('review').hidden)reveal();else chapter(1)};
 function builtRig(i){
   const pair=step>0, cx=pair?130+i*260:260,cy=pair?115:117,r=pair?48:74;
   const color=pair?(i?wine:teal):wine;
@@ -897,37 +930,22 @@ modes.forEach((mode,i)=>mode.onclick=()=>{
 });
 const selectors=[...document.querySelectorAll('[data-case]')];
 const tour=selectors.map(button=>$(button.getAttribute('aria-controls')));
-const actions=tour.map(section=>section.querySelector('.action'));
-const ringIndex=tour.indexOf($('spinStory'));
-const initialLabels=actions.map(b=>b.firstChild.data);
-const opened=tour.map(()=>false);
-let selected=0,flipped=false,bounceFrame=0;
+let selected=0,flipped=false,ringOpen=false;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const chainState=(open,flip)=>({count:open?5:6,cost:flip?(open?2:4):0});
 const estimate=(height,referenceTime)=>8*height/referenceTime**2;
 function drawRing(){
-  const open=opened[ringIndex];
-  const pts=Array.from({length:6},(_,i)=>{
-    const angle=(i-1)*Math.PI/3;
-    return [240+126*Math.cos(angle),152+126*Math.sin(angle)];
-  });
-  const {cost}=chainState(open,flipped);
-  const links=pts.map(([x,y],i)=>{
-    const [u,v]=pts[(i+1)%6];
-    const style=i===5&&open?'broken':(i===5||i===0&&flipped)?'highlight':'';
-    return '<path class="link '+style+'" d="M'+x+' '+y+' L'+u+' '+v+'"/>';
-  }).join('');
-  const spins=pts.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')">'+
-    (i===0?'<circle r="35" fill="none" stroke="'+wine+'" stroke-width="1.6" stroke-dasharray="3 3"/>':'')+
-    '<use href="#compass" transform="rotate('+(i===0&&flipped?180:0)+')"/></g>').join('');
+  const open=ringOpen,svg=$('magnetDrawing');
+  const {cost}=chainState(open,true);
   const num=open?'1 neighbour':'2 neighbours';
-  $('magnets').innerHTML=links+
-    (open?'<path d="M230 32l7 19m4-19 7 19" stroke="'+wine+'" stroke-width="3"/>':'')+
-    spins+'<text class="ringCount" x="240" y="151" text-anchor="middle">'+num+'</text>'+
-    '<text class="hint" x="240" y="176" text-anchor="middle">'+(flipped?cost/2+' opposed pair'+(cost===2?'':'s'):'at the marked spin')+'</text>';
-  $('toggleBond').hidden=!open;$('ringCaption').hidden=open;
-  $('flip').textContent=flipped?'Flip it back':'Flip the marked magnet';
-  $('magnetDrawing').setAttribute('aria-label',(open?'An open chain':'A closed ring')+' of six spins. The marked spin has '+num+' and points '+(flipped?'down':'up')+'.');
+  svg.classList.toggle('open',open);
+  svg.classList.toggle('flipped',flipped);
+  $('neighbours').textContent=num;
+  $('spinCost').textContent=(flipped?'+' : '')+cost+' J';
+  $('spinLabel').textContent=flipped?(open?'1 opposed pair':'2 opposed pairs'):'cost to flip';
+  $('toggleBond').textContent=open?'Reconnect ends':'Remove link';
+  $('flip').textContent=flipped?'Flip it back':'Flip red spin';
+  svg.setAttribute('aria-label',(open?'Open chain':'Closed ring')+'. The red spin has '+num+' and points '+(flipped?'down':'up')+'. Flipping it from alignment costs '+cost+' times the coupling strength.');
 }
 function periodError(degrees){
   const a=Math.cos(degrees*Math.PI/360);
@@ -982,7 +1000,7 @@ function animatePlate(button,duration,paint,elapsed=0){
   tick(start);
 }
 function dropPreview(play){
-  const s=system(2,opened[tour.indexOf($('pulleyStory'))]?computed:reported);
+  const s=system(2,computed);
   function paint(f){
     const t=s.finish*f,dy=31*(s.at(t)-2);
     const path='M-49 '+(96+dy)+'V0 A49 49 0 0 1 49 0V'+(96-dy);
@@ -1008,7 +1026,17 @@ function swingPreview(play){
   if(play&&angle)animatePlate($('swingPlay'),2600*cycle.ratio*2,f=>paint((f*2)%1));
   else paint(0);
 }
-for(const [name,play] of [['dropPlay',dropPreview],['swingPlay',swingPreview]]){
+function sweep(id){
+  const input=$(id+'Range'),base=Number(input.value);
+  const lo=Number(input.min),hi=Number(input.max);
+  const stops=[base,base>(lo+hi)/2?lo:hi,base>(lo+hi)/2?hi:lo,base];
+  animatePlate($(id+'Play'),5800,f=>{
+    const i=Math.min(2,Math.floor(f*3)),t=(1-Math.cos(Math.PI*(f*3-i)))/2;
+    const next=Math.round(stops[i]+(stops[i+1]-stops[i])*t);
+    if(next!==Number(input.value)){input.value=next;illustrate(id)}
+  });
+}
+for(const [name,play] of [['galaxyPlay',()=>sweep('galaxy')],['slitsPlay',()=>sweep('slits')],['replayBall',()=>playBounce(true)],['dropPlay',dropPreview],['swingPlay',swingPreview]]){
   const btn=$(name);
   btn.dataset.play=btn.textContent;
   btn.onclick=()=>{
@@ -1021,12 +1049,27 @@ for(const [name,play] of [['dropPlay',dropPreview],['swingPlay',swingPreview]]){
 function startPreview(automatic=true){
   stopIllustration();
   const play=automatic&&!reduced();
-  if(tour[selected]===$('periodStory'))swingPreview(play);
+  const id=tour[selected].id.replace('Story','');
+  if(id==='galaxy'||id==='slits'){illustrate(id);if(play)sweep(id)}
+  if(id==='ball')playBounce(play);
+  if(id==='spin'){
+    drawRing();
+    if(play&&!flipped&&!ringOpen){
+      const start=performance.now();
+      const step=now=>{
+        if(now-start>650&&!flipped){flipped=true;drawRing()}
+        if(now-start>2200){ringOpen=true;drawRing()}
+        else motionFrame=requestAnimationFrame(step);
+      };
+      motionFrame=requestAnimationFrame(step);
+    }
+  }
+  if(id==='period'){illustrate('period');swingPreview(play)}
   if(tour[selected]===$('pulleyStory'))dropPreview(play);
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopIllustration()});
 $('info').addEventListener('beforetoggle',stopIllustration);
-function illustrate(id,show){
+function illustrate(id){
   const control=$(id+'Range'), value=Number(control.value);
   const label=(x,y,t,color='var(--ink)',size=20)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-size="'+size+'">'+t+'</text>';
   const line=(x,y,u,v,c,width=2)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+width+'"/>';
@@ -1035,15 +1078,24 @@ function illustrate(id,show){
   if(id==='galaxy'){
     const d=value/100;
     unit=d.toFixed(2)+'×';
+    const svg=$('galaxyDrawing');
+    if(!svg.firstChild){
     const stars=(x,r,color)=>Array.from({length:335},(_,k)=>{
       const a=k*2.4,b=r*(k/335)**1.5;
       return '<circle cx="'+(x+b*Math.cos(a))+'" cy="'+(138+b*Math.sin(a)*.78)+'" r="'+(k%4===0?1.9:1.1)+'" fill="'+color+'" opacity=".72"/>';
     }).join('');
+    svg.innerHTML=label(100,39,'Host galaxy')+stars(100,91,green)
+      +'<g class="satellite">'+label(0,39,'Satellite')+'<g class="cluster">'+stars(0,56,burgundy)+'</g>'+line(0,219,0,231,'#968a75')+'</g>'
+      +line(100,219,100,231,'#968a75')+'<path class="distance" stroke="#968a75" stroke-width="2"/>'
+      +label(240,250,'')+label(240,293,'',burgundy,19);
+    }
     const end=100+150*d;
-    picture=label(100,39,'Host galaxy')+label(end,39,'Satellite')+stars(100,91,green)+stars(end,56/(show?d:1),burgundy)
-      +line(100,225,end,225,'#968a75')+line(100,219,100,231,'#968a75')+line(end,219,end,231,'#968a75')
-      +label((100+end)/2,250,'Distance × '+unit.slice(0,-1));
-    result=show?'Relative size × '+(1/d).toFixed(2)+'   ·   Internal speed × '+unit.slice(0,-1):'What determines the satellite’s size?';
+    svg.querySelector('.satellite').setAttribute('transform','translate('+end+' 0)');
+    svg.querySelector('.cluster').setAttribute('transform','translate(0 138) scale('+(1/d)+') translate(0 -138)');
+    svg.querySelector('.distance').setAttribute('d','M100 225H'+end);
+    svg.lastElementChild.previousElementSibling.textContent='Distance × '+d.toFixed(2);
+    result='Relative size × '+(1/d).toFixed(2)+'   ·   Internal speed × '+d.toFixed(2);
+    svg.lastElementChild.textContent=result;
   }else if(id==='period'){
     unit=value+'°';
     const a=value*Math.PI/180,point=t=>[240+128*Math.sin(t),137+128*Math.cos(t)];
@@ -1067,61 +1119,37 @@ function illustrate(id,show){
       '<circle cx="240" cy="137" r="7" fill="#f5f1e6" stroke="#202622" stroke-width="2"/><circle cx="240" cy="137" r="3" fill="#202622"/>'+
       label(49,129,unit,burgundy,23)+label(49,150,'release',green,17);
     const err=periodError(value);
-    result=show?'Period error '+err.toFixed(3)+'%  ·  '+(err<=.25?'within':'above')+' 0.25%':'How close is the shortcut?';
+    result='Period error '+err.toFixed(3)+'%  ·  '+(err<=.25?'within':'above')+' 0.25%';
   }else{
     unit=value+'%';
     const [c,sum,stated]=slitValues(value/100);
-    picture=label(240,40,'Interference pattern')+Array.from({length:400},(_,k)=>{
-      const f=(1+c*Math.cos(k*Math.PI/40))/2;
-      return '<rect x="'+(40+k)+'" y="62" width="1.1" height="82" fill="#253e3d" opacity="'+f+'"/>';
-    }).join('');
+    picture=label(240,40,'Interference pattern')+'<defs><linearGradient id="fringes" gradientUnits="userSpaceOnUse" x1="40" x2="120" spreadMethod="repeat">'+Array.from({length:41},(_,k)=>{
+      const f=(1+c*Math.cos(k*Math.PI/20))/2;
+      return '<stop offset="'+(k/40)+'" stop-color="#253e3d" stop-opacity="'+f+'"/>';
+    }).join('')+'</linearGradient></defs><rect x="40" y="62" width="400" height="82" fill="url(#fringes)"/>';
     for(const [i,n,col,title] of [[0,sum,burgundy,'Integral'],[1,stated,green,'Paper']]){
       const y=191+i*46;
-      picture+=label(77,y+6,title)+line(135,y,382,y,'#e1dbc9',12)+line(135,y,135+(show||i?n:0)*123,y,col,12)+label(424,y+6,show||i?n.toFixed(2):'?',col);
+      picture+=label(77,y+6,title)+line(135,y,382,y,'#e1dbc9',12)+line(135,y,135+n*123,y,col,12)+label(424,y+6,n.toFixed(2),col);
     }
-    result=show?(stated?'The integral gives twice the stated value.':'Both vanish for a single path.'):'Do the two values agree?';
+    result=(stated?'The integral gives twice the stated value.':'Both vanish for a single path.');
   }
   $(id+'Value').textContent=unit;
   const svg=$(id+'Drawing');
-  svg.innerHTML=picture+label(240,293,result,burgundy,19);
+  if(id!=='galaxy')svg.innerHTML=picture+label(240,293,result,burgundy,19);
   svg.setAttribute('aria-label',unit+' · '+result);
 }
 for(const input of document.querySelectorAll('.probe input')){
-  const i=tour.indexOf(input.closest('.sample'));
-  input.oninput=()=>{illustrate(input.id.replace('Range',''),opened[i]);if(input.id==='periodRange')startPreview(false)};
+  input.oninput=()=>{stopIllustration();if(input.id==='periodRange')startPreview(false);else illustrate(input.id.replace('Range',''))};
   if(input.id==='periodRange')input.onchange=()=>startPreview();
 }
-function changeOutcome(i,show){
-  opened[i]=show;
-  $('answer'+i).hidden=!show;
-  if(show){
-    actions[i].removeAttribute('aria-expanded');
-    actions[i].setAttribute('aria-controls',tour[(i+1)%tour.length].id);
-  }else{
-    actions[i].setAttribute('aria-expanded','false');
-    actions[i].setAttribute('aria-controls','answer'+i);
-  }
-  actions[i].firstChild.data=show?(i===tour.length-1?'Back to the start ':'Next example '):initialLabels[i];
-  if(tour[i]===$('pulleyStory')){
-    $('gramReadout').textContent=show?(computed*1000).toFixed(2)+' g':'84 g?';
-    $('highlightCord').setAttribute('stroke-dashoffset',show?'0':'1');
-    if(show&&!reduced())$('highlightCord').animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:700});
-  }else if(i===ringIndex)drawRing();
-  else if(tour[i].querySelector('.probe'))illustrate(tour[i].id.replace('Story',''),show);
-  else{
-    $('signalTwo').setAttribute('visibility',show?'visible':'hidden');
-    $('recordTitle').textContent=show?'Same fit, same estimate':'One set of timings';
-    $('compareLabel').textContent=show?'Both give '+estimate(.794,.804).toFixed(2)+' m/s²':'Time between impacts';
-  }
-}
 function choose(i,focus=false){
-  cancelAnimationFrame(bounceFrame);
+
   selected=i;
   tour.forEach((el,k)=>{
     el.hidden=k!==i;
     selectors[k].setAttribute('aria-pressed',String(k===i));
   });
-  if(tour[i]===$('ballStory'))playBounce(false);
+
   startPreview();
   if(focus){
     selectors[i].focus({preventScroll:true});
@@ -1129,18 +1157,11 @@ function choose(i,focus=false){
   }
 }
 selectors.forEach((b,i)=>b.onclick=()=>choose(i));
-actions.forEach((b,i)=>b.onclick=()=>{
-  if(opened[i]){
-    if(i===tour.length-1)$('homeButton').click();
-    else choose(i+1,true);
-    return;
-  }
-  changeOutcome(i,!opened[i]);
-  startPreview();
-  if(tour[i]===$('ballStory'))playBounce(false);
-});
-$('toggleBond').onclick=()=>{changeOutcome(ringIndex,false);actions[ringIndex].focus({preventScroll:true})};
-$('flip').onclick=()=>{flipped=!flipped;drawRing()};
+$('toggleBond').onclick=()=>{stopIllustration();ringOpen=!ringOpen;drawRing()};
+$('flip').onclick=()=>{stopIllustration();flipped=!flipped;drawRing()};
+// Only the fitted time changes. The two traces share a normalized time axis.
+$('fitTime').oninput=()=>playBounce(false);
+$('fitTime').onchange=()=>playBounce(!reduced());
 // Equal horizontal increments represent equal times. A bounce has a parabolic
 // trajectory in this height/time schematic, with each flight shortened by e.
 const epsilon=.9544;
@@ -1158,11 +1179,20 @@ $('impacts').innerHTML=impacts.map(x=>'<path d="M'+x+' 181v82" stroke="#bdb29c" 
 const pulse='M35 0 '+impacts.map(x=>'L'+(x-9)+' 0l3-5 3 14 3-24 3 28 3-16 3 3').join(' ')+' H456';
 $('signalOne').innerHTML='<path class="signal" transform="translate(0 218)" d="'+pulse+'"/>';
 $('signalTwo').innerHTML='<path class="compare" transform="translate(0 253)" d="'+pulse+'"/>';
-function playBounce(explicit){
-  cancelAnimationFrame(bounceFrame);
-  const start=performance.now();
-  function advance(now){
-    const f=Math.min(1,Math.max(0,(now-start)/3000));
+function playBounce(play){
+  stopIllustration();
+  const t=Number($('fitTime').value)/1000;
+  $('fitValue').textContent=t.toFixed(3)+' s';
+  const g=estimate(.794,t).toFixed(2);
+  $('compareLabel').textContent='Paper '+g+'   ·   AI’s fixed inputs '+g+' m/s²';
+  function paint(f){
+    for(const id of ['signalOne','signalTwo']){
+      const path=$(id).firstElementChild;
+      path.setAttribute('pathLength',1);
+      path.setAttribute('stroke-dasharray','1');
+      path.style.strokeDasharray='1';
+      path.style.strokeDashoffset=1-f;
+    }
     const x=36+406*f;
     let y=51+120*((x-36)/(impacts[0]-36))**2;
     if(x>=impacts[0]){
@@ -1175,14 +1205,12 @@ function playBounce(explicit){
     }
     $('bouncing').setAttribute('cx',x);
     $('bouncing').setAttribute('cy',y);
-    if(f<1)bounceFrame=requestAnimationFrame(advance);
   }
-  if(reduced()&&!explicit)advance(start+3000);
-  else bounceFrame=requestAnimationFrame(advance);
+  if(play)animatePlate($('replayBall'),3000*t/.804,paint);
+  else paint(1);
 }
-$('replayBall').onclick=()=>playBounce(true);
 function switchLab(on){
-  stop();stopIllustration();cancelAnimationFrame(bounceFrame);
+  stop();stopIllustration();
   $('lab').hidden=!on;$('overview').hidden=on;
   $('back').hidden=!on;
   $('footerMethod').hidden=!on;
@@ -1198,13 +1226,11 @@ $('fullLab').onclick=()=>switchLab(true);
 $('homeButton').onclick=()=>{
   flipped=false;selected=0;
   document.querySelectorAll('.probe input').forEach(el=>el.value=el.defaultValue);
-  actions.forEach((b,i)=>changeOutcome(i,false));
-  $('review').hidden=true;$('mass').setAttribute('aria-expanded','false');
-  $('inspect').firstChild.data='Reveal the review ';$('height').value=2;
+  ringOpen=false;$('fitTime').value=804;$('height').value=2;
   slow=false;$('speed').setAttribute('aria-pressed','false');
   switchLab(false);
 };
-actions.forEach((b,i)=>changeOutcome(i,false));
+choose(0);
 
 </script>
 </body>
