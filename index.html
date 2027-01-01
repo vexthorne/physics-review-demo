@@ -302,6 +302,20 @@ td:not(:first-child){font:21px var(--serif)}
 #overview .story .actions{margin-top:13px}
 @media(max-width:540px){#overview .plate figcaption:has(input){padding-inline:7px;gap:5px;font-size:13px}#overview figcaption:has(input) label{font-size:13px}}
 @media(max-width:780px){.sample .story{display:contents}.sample .plate{order:1}.sample .response{order:2;margin:0}.sample .actions{order:3;margin:0!important}.sample .story>h2,.sample .story>.eyebrow{margin:0}}
+#overview .story .actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+#overview .story .actions>*{font:14px/1.4 var(--sans);padding:9px 0;text-underline-offset:4px}
+#overview .story .actions button{font-weight:550;color:var(--teal);text-decoration:none}
+#overview .story .actions button::after{content:" →"}
+#overview .story .actions button:hover{text-decoration:underline}
+#overview .story .actions a{color:var(--mute)}
+.proof{line-height:1.48}
+.proof .record{font:500 13px/1.5 var(--sans);color:var(--teal);margin:12px 0 22px}
+.proof .equations{font:normal 1.04em/1.75 var(--serif);font-variant-numeric:tabular-nums;border-color:var(--teal);overflow-wrap:normal}
+.proof .equations b{color:var(--wine);font-weight:500}
+.proof .limit{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.proof .limit strong{color:var(--wine)}
+.proof table{font-variant-numeric:tabular-nums}
+@media(max-width:460px){.proof{font-size:17px}.proof .equations{padding:10px;font-size:16px}.proof table{font-size:13px}.proof td,.proof th{padding:9px 2px}#overview .story .actions{gap:0 13px}#overview .story .actions>*{font-size:13px}}
 </style>
 </head>
 <body>
@@ -353,11 +367,11 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="story">
 <div class="eyebrow">Modified gravity · Brada &amp; Milgrom</div>
 <h2 id="galaxyTitle">Why would a galaxy shrink as it moves away?</h2>
-<p>In this model, a small galaxy shrinks as it moves away from its host. The AI cites gravity. Which <mark>extra assumption</mark> connects distance to size?</p>
-<div class="response" role="status" id="answer0">
-<div class="eyebrow">Our derivation</div>
-<p>The paper assumes the external field changes slowly. Then size × internal speed stays nearly constant. In this regime, doubling the distance halves the size. Remove that premise and gravity alone leaves the size uncertain.</p></div>
-<div class="actions"><button class="quiet" data-page="galaxy">See the source</button></div>
+<p>The AI predicts a smaller satellite farther from its host. Which <mark>assumption</mark> makes that prediction possible?</p>
+<div class="response" id="answer0">
+<div class="eyebrow">Core finding</div>
+<p>In the paper’s model, doubling the distance roughly <b>halves the size</b> if the external field dominates and changes slowly. The AI skipped a step that the authors gave.</p></div>
+<div class="actions"><button class="quiet" data-page="galaxy" aria-haspopup="dialog">See the detailed explanation</button><a class="quiet" href="https://arxiv.org/abs/astro-ph/0005194v2" target="_blank" rel="noopener noreferrer">See the source</a></div>
 </div>
 <figure class="plate probe">
 <svg id="galaxyDrawing" viewBox="0 0 480 310" role="img"></svg>
@@ -368,11 +382,11 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="story">
 <div class="eyebrow">Quantum physics · Brukner &amp; Zeilinger</div>
 <h2 id="slitsTitle">Where did the factor of two come from?</h2>
-<p>A paper uses bright and dark stripes to measure interference. Both AI reviews flagged a mismatch between <mark>the integral</mark> and its stated value. Can we reproduce it?</p>
-<div class="response" role="status" id="answer1">
-<div class="eyebrow">Our derivation</div>
-<p>With equal weights, the printed integral gives 2 and the stated formula gives 1. Adjust the balance to see when the gap disappears. The intended normalization remains open.</p></div>
-<div class="actions"><button class="quiet" data-page="slits">See the source</button></div>
+<p>Two reviews of the same double-slit paper flagged a mismatch. What happens when we evaluate <mark>the printed integral</mark>?</p>
+<div class="response" id="answer1">
+<div class="eyebrow">Core finding</div>
+<p>With equal path weights the integral gives <b>2</b>. The next paragraph gives <b>1</b>. Both the direct prompt and Physics Review caught the discrepancy.</p></div>
+<div class="actions"><button class="quiet" data-page="slits" aria-haspopup="dialog">See the detailed explanation</button><a class="quiet" href="https://arxiv.org/abs/quant-ph/0201026v2" target="_blank" rel="noopener noreferrer">See the source</a></div>
 </div>
 <figure class="plate probe">
 <svg id="slitsDrawing" viewBox="0 0 480 310" role="img"></svg>
@@ -383,12 +397,11 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="story">
 <div class="eyebrow">Gravity &nbsp; · &nbsp; Aguiar &amp; Laudares, line 96</div>
 <h2 id="ballTitle">Does the AI’s prediction follow?</h2>
-<p>Researchers estimate gravity by timing a ball’s bounces. The AI says air resistance will raise the estimate, but keeps <mark>the same timings</mark> and drop height.</p>
-<div class="response" role="status" id="answer2">
-<div class="eyebrow">Our derivation</div>
-<p>With the same inputs, <i>g</i> = 8<i>h</i> / T₀² <b>stays the same</b>. To test the effect of drag, we need new timings or a model that predicts them.</p>
-</div>
-<div class="actions"><button class="quiet" data-page="bounce">See the source</button></div>
+<p>An AI review predicts that drag will bias a gravity estimate upward. It also holds the <mark>measured bounce times</mark> and drop height fixed.</p>
+<div class="response" id="answer2">
+<div class="eyebrow">Core finding</div>
+<p>Using the same data and fit gives <b>the same estimate</b>. The AI has yet to show how drag would change the measured times.</p></div>
+<div class="actions"><button class="quiet" data-page="bounce" aria-haspopup="dialog">See the detailed explanation</button><a class="quiet" href="https://arxiv.org/abs/physics/0210092v1" target="_blank" rel="noopener noreferrer">See the source</a></div>
 </div>
 <figure class="plate">
 <svg id="ballDrawing" viewBox="0 0 480 300" role="img" aria-label="A schematic bounce sequence. The spacing of successive impacts gives the times used to estimate gravity.">
@@ -408,12 +421,11 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="story">
 <div class="eyebrow">Statistical physics &nbsp; · &nbsp; Wang et al., line 95</div>
 <h2 id="spinTitle">What if we open the ring?</h2>
-<p>Each magnet in this ring has two neighbours. Physics Review suggests removing <mark>one connection</mark>. Would flipping the red magnet still take the same energy?</p>
-<div class="response" role="status" id="answer3">
-<div class="eyebrow">Our derivation</div>
-<p>Opening the ring leaves the red magnet with one neighbour. Flipping it from the aligned position disturbs one pair instead of two, so it costs <b>half the energy</b>. Here <i>J</i> measures the strength of each link.</p>
-</div>
-<div class="actions"><button class="quiet" data-page="chain">See the source</button></div>
+<p>The paper joins the ends of a spin chain. The AI asks about <mark>removing that link</mark>. What would it cost to flip the red spin?</p>
+<div class="response" id="answer3">
+<div class="eyebrow">Core finding</div>
+<p>Starting with all spins aligned and no external field, the flip costs <b>4<i>J</i> on the ring</b> and <b>2<i>J</i> at the open end</b>. Each affected bond costs 2<i>J</i>.</p></div>
+<div class="actions"><button class="quiet" data-page="chain" aria-haspopup="dialog">See the detailed explanation</button><a class="quiet" href="https://arxiv.org/abs/1907.11701v1" target="_blank" rel="noopener noreferrer">See the source</a></div>
 </div>
 <figure class="plate">
 <svg id="magnetDrawing" viewBox="0 0 480 310" role="img">
@@ -453,13 +465,12 @@ td:not(:first-child){font:21px var(--serif)}
 <section class="sample" id="pulleyStory" aria-labelledby="pulleyTitle" hidden>
 <div class="story">
 <div class="eyebrow">Mechanics &nbsp; · &nbsp; Lemos, line 185</div>
-<h2 id="pulleyTitle">Does the string really weigh 84 grams?</h2>
-<p>The paper reports <mark>84 g</mark>. Physics Review points back to the string length and mass per metre given just above. Do those numbers agree?</p>
-<div class="response" role="status" id="answer4">
-<div class="eyebrow">Our derivation</div>
-<p>The hanging length plus half the wheel’s circumference gives 20 × (4 + π × 0.025) ≈ <b>81.57 g</b>. Rounding may explain the gap. We tried both masses and got the same fall time to one decimal place.</p>
-</div>
-<div class="actions"><button class="quiet" data-page="source">See the source</button></div>
+<h2 id="pulleyTitle">Do the inputs give a mass of 84 grams?</h2>
+<p>The paper reports a string mass of <mark>84 g</mark>. Physics Review pointed to the length, pulley radius and mass per metre. Do they agree?</p>
+<div class="response" id="answer4">
+<div class="eyebrow">Core finding</div>
+<p>The printed inputs give <b>81.57 g</b>. Rounding could explain the gap. In our timing check, both mass values give <b>1.2 s</b> to one decimal place.</p></div>
+<div class="actions"><button class="quiet" data-page="source" aria-haspopup="dialog">See the detailed explanation</button><a class="quiet" href="https://arxiv.org/abs/1710.01263v1" target="_blank" rel="noopener noreferrer">See the source</a></div>
 </div>
 <figure class="plate">
 <svg id="introPulley" viewBox="0 0 480 310" role="img" aria-label="A 200 gram mass descends as a 100 gram mass rises. The wheel is enlarged for clarity.">
@@ -482,11 +493,11 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="story">
 <div class="eyebrow">Mechanics · Lima &amp; Arun</div>
 <h2 id="periodTitle">How far can a simple formula go?</h2>
-<p>A pendulum takes longer to swing through a wider arc. Can a shortcut predict the period to within <mark>0.25%</mark> at 90°?</p>
-<div class="response" role="status" id="answer5">
-<div class="eyebrow">Our derivation</div>
-<p>At 90° the logarithmic formula overshoots the exact period by <b>0.249%</b>. Move the angle past 90° to see how quickly the gap grows. One passing test cannot establish accuracy at every angle.</p></div>
-<div class="actions"><button class="quiet" data-page="period">See the source</button></div>
+<p>How accurate is a shortcut for the pendulum period? We chose a <mark>0.25% error limit</mark> and compared two nearby angles.</p>
+<div class="response" id="answer5">
+<div class="eyebrow">Core finding</div>
+<p>The shortcut overestimates the exact period by <b>0.249% at 90°</b> and <b>0.261% at 91°</b>. The second angle falls outside the paper’s comparison range.</p></div>
+<div class="actions"><button class="quiet" data-page="period" aria-haspopup="dialog">See the detailed explanation</button><a class="quiet" href="https://arxiv.org/abs/physics/0510206v3" target="_blank" rel="noopener noreferrer">See the source</a></div>
 </div>
 <figure class="plate probe">
 <svg id="periodDrawing" viewBox="0 0 480 310" role="img"></svg>
@@ -517,7 +528,7 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="calc">20 × (4 + π × 0.025) ≈ <strong id="result"></strong></div>
 <small>The printed inputs leave a <span id="difference"></span> gap. Their precision may matter.</small>
 </div>
-<div class="actions"><button class="quiet" data-page="source">See the source</button></div>
+<div class="actions"><button class="quiet" data-page="source">See the detailed explanation</button></div>
 </section>
 <section class="scene" id="investigate" hidden>
 <h1 tabindex="-1">Does <i>2.43 grams</i><br>change the result?</h1>
@@ -530,12 +541,12 @@ td:not(:first-child){font:21px var(--serif)}
 <div class="legend"><span>Finish window · 10 ms</span><button id="zoom">Replay at 1/400 speed</button></div>
 <div id="timeline" aria-hidden="true"><div class="track"></div><div class="interval"></div><div id="cursor" hidden></div><div class="legend"><span>1.178 s</span><strong id="tinyGap"></strong><span>1.188 s</span></div></div>
 </div>
-<p class="finding">The recalculated system finishes <strong id="smallGap"></strong> earlier. At the paper’s precision, both times round to <b>1.2 seconds</b>.</p>
+<p class="finding">The model using 81.57 g finishes <strong id="smallGap"></strong> earlier. At the paper’s precision, both times round to <b>1.2 seconds</b>.</p>
 <div class="actions"><button class="quiet" data-page="math">Show the maths</button></div>
 </section>
 <section class="scene" id="explore" hidden>
 <h1 tabindex="-1">When does the<br><i>string</i> matter?</h1>
-<p class="lede">Now let one string be weightless. Can you raise the 200 g weights until the finish times differ by half a second?</p>
+<p class="lede">Now let one string be weightless. Can you raise the 200 g weights until the finish times differ by at least half a second?</p>
 <div class="slider"><label for="height">String length on the 200 g side <output id="heightLabel" for="height">2.00 m</output></label>
 <input id="height" type="range" min=".5" max="2" step=".05" value="2">
 <div class="legend"><span>0.50 m · higher</span><span>2.00 m · lower</span></div></div>
@@ -581,18 +592,21 @@ td:not(:first-child){font:21px var(--serif)}
 <p class="mini">Each AI note is a paraphrase. We wrote the checks for this guide. Some are proposed tests, and none certify an entire paper. Line numbers refer to the version of the TeX source we reviewed.</p>
 <button data-page="study">How we compared the reviews →</button>
 </div>
-<div class="details" id="source" hidden>
-<h2>Start with the printed numbers.</h2>
-<p>Nivaldo A. Lemos, <i>Atwood’s machine with a massive string</i>. The line numbers here refer to the TeX source used in our review.</p>
-<a href="https://arxiv.org/abs/1710.01263v1" target="_blank" rel="noopener noreferrer">Read the original preprint on arXiv ↗</a>
-<h3>Lines 182–184 · Inputs</h3>
-<p>The two bodies have masses of 0.20 kg and 0.10 kg. The string has linear density λ = 0.02 kg/m. Its hanging sections total ℓ = 4.0 m. The pulley radius is R = 2.5 cm, or 0.025 m.</p>
-<h3>Line 185 · Claim</h3>
-<blockquote>“it follows that <i>m</i><sub>s</sub> = λ (ℓ + π<i>R</i>) = 0.084 kg.”</blockquote>
-<h3>Recorded AI review · Gemini 3.6 Flash</h3>
-<blockquote>“Using λ = 0.02 kg/m, ℓ = 4.0 m, and R = 0.025 m from lines 182-184, <i>m</i><sub>s</sub> = 0.02 × (4.0 + π × 0.025) = 0.08157 kg, whereas the text reports 0.084 kg.”</blockquote>
-<p>The review is typeset from a saved response. The author’s unrounded inputs are unknown. For example, a density of about 0.02060 kg/m would give 84 g and could itself be printed as 0.02 kg/m.</p>
+<div class="details proof" id="source" hidden>
+<h2>Recalculate the string mass</h2>
+<p class="record">Nivaldo A. Lemos · p. 4, before Eq. (17) · Gemini 3.6 Flash</p>
+<h3>Include the string on the wheel</h3>
+<p>The two hanging sections total ℓ = 4.0 m. The string also wraps halfway around a pulley of radius R = 2.5 cm = 0.025 m. Its linear density is λ = 0.02 kg/m. The paper gives the formula and reports 0.084 kg.</p>
+<div class="equations">Length = ℓ + πR ≈ 4.07854 m<br>mₛ = 0.02 × (4.0 + π × 0.025) kg<br><b>≈ 81.5708 g</b><br>84 g − 81.5708 g ≈ 2.4292 g</div>
+<h3>Could the inputs have been rounded?</h3>
+<p>Yes. Keeping the geometry fixed, a density of about 0.02060 kg/m would yield 84 g and could be printed as 0.02 kg/m. The discrepancy is reproducible from the published numbers. We do not know the unrounded inputs.</p>
+<h3>Does the difference matter?</h3>
+<p>We released the model from rest with 2 m of string on each side and calculated when the 200 g side reaches 4 m. The other mass is 100 g. We used g = 9.81 m/s² and the paper’s pulley inertia. Only the string mass in the inertia term changes.</p>
+<table><thead><tr><th>Mass input</th><th>Predicted time</th><th>Rounded</th></tr></thead><tbody><tr><td>84 g</td><td>1.18449 s</td><td>1.2 s</td></tr><tr><td>81.5708 g</td><td>1.18077 s</td><td>1.2 s</td></tr></tbody></table>
+<p>The unrounded times differ by about 3.72 ms. The animation on the main page uses the recalculated mass. Open the experiment to compare both clocks.</p>
 <p><button data-page="math">Reproduce the timing calculation →</button></p>
+<p class="limit"><strong>Scope.</strong> This is a sensitivity test. With length and density fixed, a real uniform string has only one mass. The extra digits show numerical sensitivity, not measurement precision.</p>
+<a href="https://arxiv.org/abs/1710.01263v1" target="_blank" rel="noopener noreferrer">Read arXiv 1710.01263v1 ↗</a>
 </div>
 <div class="details" id="math" hidden>
 <h2>One equation, two questions.</h2>
@@ -626,31 +640,34 @@ td:not(:first-child){font:21px var(--serif)}
 <p>The pulley example was selected because anyone can check the arithmetic. Both first observations in that pair met the reasoning criterion. The direct response examined the motion equation.</p>
 <button data-page="source">Inspect the example →</button>
 </div>
-<div class="details" id="chain" hidden>
-<h2>What changes at the ends?</h2>
-<p>W. Wang, R. Díaz-Méndez and R. Capdevila study a chain of spins. In the paper’s setup, the last spin interacts with the first, closing the ring.</p>
-<a href="https://arxiv.org/abs/1907.11701v1" target="_blank" rel="noopener noreferrer">Read the Ising chain paper ↗</a>
-<h3>TeX lines 90–95 · The premise</h3>
-<blockquote>“Periodic boundary conditions are imposed by setting <i>S</i><sub>N+1</sub> ≡ <i>S</i><sub>1</sub>.”</blockquote>
-<p class="record">Saved investigation · GPT-4.1 Mini</p>
-<blockquote>“Does the matrix recurrence generalize to open boundary conditions?”</blockquote>
-<p>The AI proposed removing the coupling between the two ends. The paper itself discusses free boundaries later. We chose a simpler question for this illustration. What does it cost to flip one end spin?</p>
-<h3>Our check · One configuration</h3>
-<p>Start with six spins pointing up, identical ferromagnetic couplings <i>J</i> &gt; 0 and zero external field. Each link contributes −<i>J</i> for two aligned spins and +<i>J</i> for opposite spins.</p>
-<p>Flipping the marked spin changes two links in the ring, costing 4<i>J</i>. In the open chain it changes just one, costing 2<i>J</i>. An interior spin still has two neighbours. This example leaves the full matrix question open.</p>
+<div class="details proof" id="chain" hidden>
+<h2>Count the bonds that change</h2>
+<p class="record">Wang, Díaz-Méndez &amp; Capdevila · Eq. (1) · GPT-4.1 Mini</p>
+<h3>Change one boundary condition</h3>
+<p>In the paper, spin N couples back to spin 1. The AI asked whether the matrix recurrence extends to open boundaries. The authors also mention free boundaries. We chose a narrower test that can be checked by counting neighbouring pairs.</p>
+<p>Take six spins Sᵢ = ±1. Start with all six pointing up. Hold the ferromagnetic coupling J &gt; 0 fixed and set the external field h to zero. In the Hamiltonian below, each linked pair appears once.</p>
+<div class="equations">H = −J ∑<sub>pairs</sub> Sᵢ Sⱼ − h ∑ᵢ Sᵢ</div>
+<h3>Flip the same spin in each system</h3>
+<p>An aligned pair contributes −J. An opposed pair contributes +J. Reversing one member of an aligned pair raises the energy by J − (−J) = 2J. Here J denotes the coupling energy.</p>
+<table><thead><tr><th>Geometry</th><th>Before</th><th>After</th><th>ΔE</th></tr></thead><tbody><tr><td>Ring · 6 bonds</td><td>−6J</td><td>−2J</td><td>4J</td></tr><tr><td>Open · 5 bonds</td><td>−5J</td><td>−3J</td><td>2J</td></tr></tbody></table>
+<p>On the ring, two bonds change sign. At the open end only one does. Reconnect the ends while the red spin points down to see the second opposed pair return.</p>
+<p class="limit"><strong>Scope.</strong> Each change is measured against the aligned state of its own geometry. Cutting the link is a separate operation. An interior spin still costs 4J to flip. This calculation leaves the full matrix recurrence question open.</p>
+<a href="https://arxiv.org/abs/1907.11701v1" target="_blank" rel="noopener noreferrer">Read arXiv 1907.11701v1 ↗</a>
 </div>
-<div class="details" id="bounce" hidden>
-<h2>Check the reviewer’s assumptions.</h2>
-<p>C. E. Aguiar and F. Laudares use the sound of a bouncing ball to estimate gravity. Lines 49 and 96 describe the negligible-drag assumption and the estimator.</p>
-<a href="https://arxiv.org/abs/physics/0210092v1" target="_blank" rel="noopener noreferrer">Read the bouncing ball paper ↗</a>
-<p class="record">Saved investigation · Gemini 3 Flash Preview</p>
-<blockquote>“How does aerodynamic drag bias the calculated value of <i>g</i>?”</blockquote>
-<p>The AI holds “Initial height <i>h</i> and the sequence of measured <i>T</i><sub>n</sub>” fixed. It then predicts a systematically high estimate under linear drag.</p>
-<h3>The missing step</h3>
-<p>The authors fit a reference time <i>T</i>₀ from the recorded bounce intervals. Keeping the intervals and fit unchanged keeps <i>T</i>₀ unchanged. The original formula has no separate air resistance input.</p>
-<div class="equations">g<sub>estimate</sub> = 8h / T₀²<br>8 × 0.794 / 0.804² ≈ 9.83 m/s²</div>
-<p>These are the rounded inputs on lines 129 and 145. Adding drag to a physical experiment could change the bounce times. To establish a bias, predict or measure those times under drag, fit them again and compare the resulting estimate with a known gravity value.</p>
-<p class="mini">The diagram shows a schematic sequence using the fitted bounce ratio. It contains no original audio. The objection here is our analysis of the AI output, not a finding against the paper.</p>
+<div class="details proof" id="bounce" hidden>
+<h2>Can the estimate move if the data stay fixed?</h2>
+<p class="record">Aguiar &amp; Laudares · Eqs. (3)–(6) · Gemini 3 Flash Preview</p>
+<h3>How a sound recording gives gravity</h3>
+<p>Each impact produces a pulse. The authors measure successive intervals Tₙ and fit a straight line to their logarithms. In their negligible-drag model with constant restitution ε, its intercept determines a reference time T₀.</p>
+<div class="equations">Tₙ = T₀ εⁿ<br>ln Tₙ = ln T₀ + n ln ε<br>ĝ = 8h / T₀²</div>
+<h3>Repeat the calculation</h3>
+<p>The ball fell from 79.4 ± 0.1 cm. The fit gave T₀ = 0.804 ± 0.001 s and ε = 0.9544 ± 0.0002. Substituting the displayed central values gives</p>
+<div class="equations">ĝ = 8 × 0.794 / (0.804)²<br><b>≈ 9.82649 m/s²</b></div>
+<p>The paper reports 9.82 ± 0.03 m/s². The value from the rounded inputs lies inside that interval. In the demo, both traces use the same fitted time. Moving the slider changes that input for both calculations. Only 0.804 s represents the paper’s reported central value.</p>
+<h3>Where the AI argument breaks</h3>
+<p>The AI kept the recorded intervals fixed but argued that drag reduces the fitted T₀. An unchanged fit to unchanged intervals cannot move its intercept. The AI also carried the drag-free flight-time relation into a model with drag without deriving it again.</p>
+<p class="limit"><strong>What would settle it?</strong> Simulate or measure new impact times with drag at known gravity. Fit the original estimator to those times and compare with the known value. The two schematic traces illustrate the fixed-input check only. They contain no recorded audio and establish no direction of bias.</p>
+<a href="https://arxiv.org/abs/physics/0210092v1" target="_blank" rel="noopener noreferrer">Read arXiv physics/0210092v1 ↗</a>
 </div>
 <div class="details" id="about" hidden>
 <h2>From a passage to a test.</h2>
@@ -673,23 +690,53 @@ td:not(:first-child){font:21px var(--serif)}
 <p>Created by <b>M. Fatih Öner</b> · Physics, İzmir Institute of Technology</p>
 <button data-page="study">See the blind comparison →</button>
 </div>
-<div class="details" id="galaxy" hidden>
-<h2>Follow the assumption</h2>
-<p class="record">Saved review · Gemini 3.1 Flash Lite</p><p>The saved review links the size prediction to the strength of gravity. The paper supplies a second relation that the AI skipped in its derivation.</p>
-<h3>TeX lines 137, 155–173</h3><p>In the external-field dominated regime, effective gravity scales with host distance R. At fixed mass, v² ∝ R/r. Line 166 adds vr ≈ constant for slow changes. Together they give r ∝ 1/R and v ∝ R.</p><p>The illustration uses ratios to an initial state. It assumes the same regime holds throughout. Rapid changes or strong internal gravity require a different calculation.</p>
-<a href="https://arxiv.org/abs/astro-ph/0005194v2" target="_blank" rel="noopener noreferrer">Read the paper on arXiv ↗</a>
+<div class="details proof" id="galaxy" hidden>
+<h2>The step between gravity and size</h2>
+<p class="record">Brada &amp; Milgrom · pp. 3–4 · Gemini 3.1 Flash Lite</p>
+<h3>What the paper assumes</h3>
+<p>Imagine following the same dwarf galaxy along its orbit. Let <i>R</i> be its distance from the host, <i>r</i> its mean radius and <i>v</i> a typical internal speed. The paper considers a regime of modified gravity in which the host’s field dominates the dwarf’s own field.</p>
+<p>In the host’s nearly flat rotation curve region, the external acceleration falls as 1/<i>R</i>. In this low-acceleration regime the effective gravitational constant <i>G</i>ₑ grows in proportion to <i>R</i>. For a fixed dwarf mass <i>M</i>, the virial estimate gives</p>
+<div class="equations">v² ≈ Gₑ M / r &nbsp; ⇒ &nbsp; v²r ∝ R</div>
+<h3>One relation, two unknowns</h3>
+<p>That relation alone allows many combinations of speed and size. The AI named the adiabatic regime but skipped the second relation in its argument. The authors explain it just after Eq. (3). If the field varies slowly compared with the dwarf’s internal motion, the product <i>vr</i> stays approximately constant.</p>
+<div class="equations">vr ≈ C &nbsp; ⇒ &nbsp; v ≈ C / r<br>v²r ≈ C² / r ∝ R<br><b>r ∝ 1/R &nbsp; and &nbsp; v ∝ R</b></div>
+<h3>Try doubling the distance</h3>
+<p>Relative to the starting state, the radius falls to ½ and the internal speed doubles. Their product stays at 1. The dots illustrate the scaling and do not simulate individual stellar orbits.</p>
+<p class="limit"><strong>Scope.</strong> The authors supply the missing step. If the field changes quickly or the dwarf’s own gravity takes over, this argument no longer fixes its size.</p>
+<a href="https://arxiv.org/abs/astro-ph/0005194v2" target="_blank" rel="noopener noreferrer">Read arXiv astro-ph/0005194v2 ↗</a>
 </div>
-<div class="details" id="period" hidden>
-<h2>Compare two predictions</h2>
-<p class="record">Saved review · GPT-4.1 Mini and Gemini 3 Flash Preview</p><p>The saved reviews identify the exact period and explain how a straight-line approximation gives a logarithm. We compared the two in the browser.</p>
-<h3>TeX lines 122, 150–162</h3><p>Let a = cos(θ/2). In units of the small-angle period, the approximation is −ln(a)/(1 − a). The exact ratio is 1/AGM(1, a), where AGM is the arithmetic–geometric mean. Both approach 1 at zero angle.</p><p>The display shows the absolute difference divided by the exact period. We chose the 0.25% threshold to probe the approximation. The calculation assumes an ideal pendulum with no damping.</p>
-<a href="https://arxiv.org/abs/physics/0510206v3" target="_blank" rel="noopener noreferrer">Read the paper on arXiv ↗</a>
+<div class="details proof" id="period" hidden>
+<h2>A quarter of a percent, tested twice</h2>
+<p class="record">Lima &amp; Arun · Eqs. (5), (9) and (10) · GPT-4.1 Mini and Gemini 3 Flash Preview</p>
+<h3>Compare the same pendulum</h3>
+<p>Consider a point mass on a rigid, massless rod released from rest without damping. Write θ for its release angle from the downward vertical. Divide both periods by the small-angle period T₀ = 2π√(L/g) so length and gravity cancel.</p>
+<div class="equations">a = cos(θ/2) &nbsp; · &nbsp; k = sin(θ/2)<br>T<sub>log</sub> / T₀ = −ln(a) / (1 − a)<br>T<sub>exact</sub> / T₀ = 2K(k) / π</div>
+<p>K uses the elliptic modulus k. To reproduce it, integrate 1/√(1 − k² sin² φ) from 0 to π/2. Libraries that use the parameter m expect m = k².</p>
+<h3>Check the boundary</h3>
+<p>At 90°, a = 1/√2. The shortcut gives 1.18327625 times T₀, while the integral gives 1.18034060 times T₀. The error is relative to the exact period.</p>
+<div class="equations">Error = 100 × |T<sub>log</sub> / T<sub>exact</sub> − 1| %</div>
+<table><thead><tr><th>Release</th><th>Error</th><th>Our 0.25% test</th></tr></thead><tbody><tr><td>90°</td><td>0.248712%</td><td>Within</td></tr><tr><td>91°</td><td>0.261426%</td><td>Above</td></tr></tbody></table>
+<p>The demo evaluates the exact ratio as 1/AGM(1, a), using the arithmetic–geometric mean. We cross-checked both angles by direct numerical integration. At zero amplitude the display uses the small-angle limit. A pendulum released exactly at rest at the bottom stays there.</p>
+<p class="limit"><strong>Scope.</strong> The authors compare approximations through 90°. We chose the tolerance and extended the calculation to 91°. Crossing our threshold there is consistent with the paper.</p>
+<a href="https://arxiv.org/abs/physics/0510206v3" target="_blank" rel="noopener noreferrer">Read arXiv physics/0510206v3 ↗</a>
 </div>
-<div class="details" id="slits" hidden>
-<h2>Check the normalization</h2>
-<p class="record">Saved review · Gemini 3 Flash Preview</p><p>Both the direct prompt and Physics Review flagged this step. The extension showed it as a question. We tested the printed expressions independently.</p>
-<h3>TeX lines 421–452</h3><p>Set the fringe period to 1 and write p(y) = 1 + 2ab cos(2πy), with a² + b² = 1. We numerically sum 2[p(y) − p(y + ½)]² over half a period using 512 midpoint samples.</p><p>That integral gives 8a²b². The paper reports 4a²b². The difference vanishes when one path has zero weight. This checks the printed normalization in the linked version only.</p>
-<a href="https://arxiv.org/abs/quant-ph/0201026v2" target="_blank" rel="noopener noreferrer">Read the paper on arXiv ↗</a>
+<div class="details proof" id="slits" hidden>
+<h2>A factor of two in Eq. (14)</h2>
+<p class="record">Brukner &amp; Zeilinger · Eqs. (13)–(14) · Gemini 3 Flash Preview</p>
+<h3>Start with the printed density</h3>
+<p>Let <i>Y</i> be one fringe period. The two paths have real amplitudes <i>a</i> and <i>b</i> with a² + b² = 1. Write the phase as φ = 2πy/Y + χ. Equation (13) gives a probability density normalized over one period.</p>
+<div class="equations">p(y) = [1 + 2ab cos φ] / Y</div>
+<p>A displacement of half a period adds π to the phase and reverses the cosine. Subtract the two densities.</p>
+<div class="equations">Δp = p(y) − p(y + Y/2)<br>Δp = (4ab / Y) cos φ</div>
+<h3>Evaluate the integral on page 5</h3>
+<p>Equation (14) multiplies the integral by 2Y. Squaring the difference gives a cosine squared whose average is ½ over this interval, regardless of χ. Its integral over a length Y/2 is Y/4.</p>
+<div class="equations">I = 2Y ∫₀<sup>Y/2</sup> (Δp)² dy<br>= 2Y × (16a²b² / Y²) × (Y/4)<br><b>= 8a²b²</b></div>
+<p>The text immediately after Eq. (14) gives 4a²b². The demo uses Y = 1, χ = 0 and 512 midpoint samples. Slide the left path weight a² to compare the two expressions.</p>
+<table><thead><tr><th>Left weight</th><th>Integral</th><th>Text</th></tr></thead><tbody><tr><td>0%</td><td>0</td><td>0</td></tr><tr><td>25%</td><td>1.5</td><td>0.75</td></tr><tr><td>50%</td><td>2</td><td>1</td></tr></tbody></table>
+<h3>Check the proposed fix too</h3>
+<p>The saved AI review correctly found the factor of two, then suggested coefficients that do not generally recover the stated value. Holding Eq. (13) and the integration limits fixed, replacing 2Y with <b>Y</b> would halve the result. The suggested Y/2 would instead give 2a²b².</p>
+<p class="limit"><strong>Scope.</strong> This identifies an inconsistency in the printed normalization of arXiv v2. We cannot infer the authors’ intended correction or invalidate the broader complementarity argument from this step alone.</p>
+<a href="https://arxiv.org/abs/quant-ph/0201026v2" target="_blank" rel="noopener noreferrer">Read arXiv quant-ph/0201026v2 ↗</a>
 </div>
 </dialog>
 <script>
@@ -852,7 +899,7 @@ const readings=[
 {"field": "Special relativity", "question": "How far can a slow-mirror argument go?", "note": "The AI questions using a low-speed derivation for light reflected from a fast mirror.", "check": "At normal incidence, take a receding mirror with negligible recoil. Compare the frequency ratio (1 − v/c)/(1 + v/c) with the paper’s result. A weak derivation can still lead to a valid limiting formula.", "paper": "Reflection from a moving mirror - a simple derivation using the photon model of light", "model": "Gemini 3.1 Flash Lite", "line": 61, "arxiv": "1207.0998v2"},
 {"field": "Modified dynamics", "question": "What changes if we rewrite a rule of motion?", "note": "The AI highlights a model where the Poisson bracket of position and momentum depends on both quantities.", "check": "Set both deformation parameters to zero to recover the ordinary rule. Then turn one back on. At fixed energy function, both rates of motion acquire the same position- or momentum-dependent factor.", "paper": "The damped harmonic oscillator at the classical limit of the Snyder-de Sitter space", "model": "GPT-4.1 Mini", "line": 136, "arxiv": "2101.01223v2"},
 {"field": "Statistical mechanics", "question": "What does it cost to add one magnet to a ring?", "note": "The review accounts for the original link that disappears when a new magnet joins the ring.", "check": "Insert a down spin between two up spins. Removing one aligned bond costs J. Adding two opposed bonds adds another 2J. At zero field, the energy rises by 3J.", "paper": "Solving the one-dimensional Ising chain via mathematical induction: An intuitive approach to the transfer matrix", "model": "Gemini 3 Flash Preview", "line": 254, "arxiv": "1907.11701v1"},
-{"field": "Analytical mechanics", "question": "Does the string really weigh 84 grams?", "note": "Physics Review finds a gap between the mass reported in the paper and the mass calculated from its stated inputs.", "check": "Multiply 0.02 kg/m by (4 + 0.025π) m to get 81.57 g. Rounded inputs could explain the gap. Both masses predict a fall time that rounds to 1.2 s.", "paper": "Atwood's machine with a massive string", "model": "Gemini 3.6 Flash", "line": 185, "arxiv": "1710.01263v1"},
+{"field": "Analytical mechanics", "question": "Do the inputs give a mass of 84 grams?", "note": "Physics Review finds a gap between the mass reported in the paper and the mass calculated from its stated inputs.", "check": "Multiply 0.02 kg/m by (4 + 0.025π) m to get 81.57 g. Rounded inputs could explain the gap. Both masses predict a fall time that rounds to 1.2 s.", "paper": "Atwood's machine with a massive string", "model": "Gemini 3.6 Flash", "line": 185, "arxiv": "1710.01263v1"},
 {"field": "Newtonian mechanics", "question": "Can you measure gravity by listening to a ball?", "note": "The AI relates the initial drop height to a reference time inferred from the sound of successive bounces.", "check": "Use 8 times the height divided by the squared reference time. With 0.794 m and 0.804 s the estimate is 9.83 m/s². Keeping both fixed cannot change this estimate.", "paper": "Listening to the coefficient of restitution and the gravitational acceleration of a bouncing ball", "model": "Gemini 3 Flash Preview", "line": 96, "arxiv": "physics/0210092v1"},
 {"field": "Hamiltonian mechanics", "question": "Why does an ideal orbit keep pointing the same way?", "note": "The AI notes that the paper cites conservation of the Runge–Lenz vector, which tracks the orientation of a Kepler orbit.", "check": "Differentiate the vector using the inverse-square force. The two terms should cancel. Add a small extra radial force and check whether that cancellation survives.", "paper": "Dynamical symmetries of the Kepler problem", "model": "GPT-4.1 Mini", "line": 172, "arxiv": "1309.6913v1"},
 {"field": "Analytical mechanics", "question": "Can shaking a pendulum sideways tilt its resting position?", "note": "The AI identifies a balance between gravity and the average torque produced by a rapidly moving support.", "check": "Set the drive amplitude to zero. The downward equilibrium should return. With the drive restored, a zero of the torque still needs a stability check after a small displacement.", "paper": "The Driven Pendulum at Arbitrary Drive Angle", "model": "Gemini 3.1 Flash Lite", "line": 547, "arxiv": "physics/0211047v3"},
@@ -904,7 +951,7 @@ $('area').onchange=refreshReadings;
 $('term').oninput=refreshReadings;
 $('clearFilters').onclick=()=>{$('term').value='';$('area').value='';refreshReadings();$('term').focus()};
 refreshReadings();
-const titles={galaxy:'Trace a premise',period:'Test a limit',slits:'Reproduce a finding',archive:'Review archive',chain:'Opening the ring',bounce:'Questioning an AI prediction',about:'How it works',study:'Blind pilot · Benchmark 04',source:'Source & method',math:'Reproduce the calculation'};
+const titles={galaxy:'Trace a premise',period:'Test a limit',slits:'Reproduce a finding',archive:'Review archive',chain:'Change a rule',bounce:'Question the AI',about:'How it works',study:'Blind pilot · Benchmark 04',source:'Check a number',math:'Reproduce the calculation'};
 document.querySelectorAll('[data-page]').forEach(button=>button.onclick=()=>{
   stop();draw();
   const id=button.dataset.page;
@@ -941,7 +988,7 @@ function drawRing(){
   svg.classList.toggle('open',open);
   svg.classList.toggle('flipped',flipped);
   $('neighbours').textContent=num;
-  $('spinCost').textContent=(flipped?'+' : '')+cost+' J';
+  $('spinCost').textContent=(flipped?'+' : '')+cost+'J';
   $('spinLabel').textContent=flipped?(open?'1 opposed pair':'2 opposed pairs'):'cost to flip';
   $('toggleBond').textContent=open?'Reconnect ends':'Remove link';
   $('flip').textContent=flipped?'Flip it back':'Flip red spin';
@@ -1119,7 +1166,7 @@ function illustrate(id){
       '<circle cx="240" cy="137" r="7" fill="#f5f1e6" stroke="#202622" stroke-width="2"/><circle cx="240" cy="137" r="3" fill="#202622"/>'+
       label(49,129,unit,burgundy,23)+label(49,150,'release',green,17);
     const err=periodError(value);
-    result='Period error '+err.toFixed(3)+'%  ·  '+(err<=.25?'within':'above')+' 0.25%';
+    result=(value?'Period error ':'Limit at 0° · ')+err.toFixed(3)+'%  ·  '+(err<=.25?'within':'above')+' 0.25%';
   }else{
     unit=value+'%';
     const [c,sum,stated]=slitValues(value/100);
@@ -1183,8 +1230,9 @@ function playBounce(play){
   stopIllustration();
   const t=Number($('fitTime').value)/1000;
   $('fitValue').textContent=t.toFixed(3)+' s';
+  $('recordTitle').textContent=(t===.804?'Reported fit':'Trial fit')+' · h = 0.794 m';
   const g=estimate(.794,t).toFixed(2);
-  $('compareLabel').textContent='Paper '+g+'   ·   AI’s fixed inputs '+g+' m/s²';
+  $('compareLabel').textContent='Same fit in both traces · ĝ = '+g+' m/s²';
   function paint(f){
     for(const id of ['signalOne','signalTwo']){
       const path=$(id).firstElementChild;
